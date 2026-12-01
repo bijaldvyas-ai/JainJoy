@@ -126,6 +126,27 @@ button:disabled{opacity:.6}
 </div>
 </fieldset>
 
+<fieldset id="q4">
+<legend><p class="qt"><span class="qn">4</span>Which language do you use JainJoy in?</p></legend>
+<p class="gu qg">તમે JainJoy કઈ ભાષામાં વાપરો છો?</p>
+<div class="two">
+<label class="opt"><input type="radio" name="lang" value="English"><span>English</span></label>
+<label class="opt"><input type="radio" name="lang" value="Hindi"><span>Hindi <span class="gu" style="display:inline">/ હિન્દી</span></span></label>
+<label class="opt"><input type="radio" name="lang" value="Gujarati"><span>Gujarati <span class="gu" style="display:inline">/ ગુજરાતી</span></span></label>
+<label class="opt"><input type="radio" name="lang" value="Mixed"><span>More than one <span class="gu" style="display:inline">/ એકથી વધુ</span></span></label>
+</div>
+</fieldset>
+
+<fieldset id="q5">
+<legend><p class="qt"><span class="qn">5</span>Would you pay a small amount (₹49–99/month) for extra features?</p></legend>
+<p class="gu qg">વધારાની સુવિધાઓ માટે શું તમે નાની રકમ (₹49–99/મહિને) ચૂકવશો?</p>
+<div class="two" style="grid-template-columns:1fr 1fr 1fr">
+<label class="opt"><input type="radio" name="pay" value="Yes"><span>Yes <span class="gu" style="display:inline">/ હા</span></span></label>
+<label class="opt"><input type="radio" name="pay" value="Maybe"><span>Maybe <span class="gu" style="display:inline">/ કદાચ</span></span></label>
+<label class="opt"><input type="radio" name="pay" value="No"><span>No <span class="gu" style="display:inline">/ ના</span></span></label>
+</div>
+</fieldset>
+
 <fieldset>
 <label class="f" for="comments">Anything else you want to tell us? <span class="gu">બીજું કંઈ કહેવું છે? (optional)</span></label>
 <textarea id="comments" name="comments"></textarea>
@@ -159,10 +180,13 @@ form.addEventListener('submit', function (e) {
   if (!fd.getAll('liked').length) return showErr('Please tick at least one thing you liked. / કૃપા કરીને ઓછામાં ઓછું એક પસંદ કરો.', 'q2');
   if (!fd.get('improve')) return showErr('Please choose one thing to improve. / કૃપા કરીને સુધારવાની એક વસ્તુ પસંદ કરો.', 'q2b');
   if (!fd.get('recommend')) return showErr('Please answer question 3. / કૃપા કરીને પ્રશ્ન 3 નો જવાબ આપો.', 'q3');
+  if (!fd.get('lang')) return showErr('Please answer question 4. / કૃપા કરીને પ્રશ્ન 4 નો જવાબ આપો.', 'q4');
+  if (!fd.get('pay')) return showErr('Please answer question 5. / કૃપા કરીને પ્રશ્ન 5 નો જવાબ આપો.', 'q5');
   if (!SHEET_URL) return showErr('The feedback form is not connected yet. Please try again later. / ફોર્મ હજુ તૈયાર નથી, થોડી વાર પછી ફરી પ્રયાસ કરો.');
   var body = new URLSearchParams({
     name: fd.get('name') || '', city: fd.get('city') || '', mobile: mob, contactok: fd.get('contactok') ? 'Yes' : 'No', rating: fd.get('rating'),
     liked: fd.getAll('liked').join(', '), improve: fd.get('improve'), recommend: fd.get('recommend'),
+    'App language': fd.get('lang'), 'Would pay ₹49-99/month': fd.get('pay'),
     comments: fd.get('comments') || '', device: navigator.userAgent.slice(0, 120)
   });
   btn.disabled = true; btn.textContent = 'Sending… / મોકલી રહ્યા છીએ…';
