@@ -7,13 +7,14 @@
  *    Execute as: Me.   Who has access: Anyone.   Click Deploy and Allow.
  * 4. Copy the "Web app URL" (ends with /exec) and send it to be added to feedback/index.html.
  */
+var SHEET_ID = '1yPuliEEtbGOiWEviyPmwBQmOS0I-NBtGN-UhlToNHwo'; // the JainJoy Feedback sheet
 var HEADERS = ['Date & time', 'Name', 'City', 'Rating (1-5)', 'Liked most', 'Improve', 'Recommend', 'Comments', 'Device'];
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+    var sheet = SpreadsheetApp.openById(SHEET_ID).getSheets()[0];
     if (sheet.getLastRow() === 0) {
       sheet.appendRow(HEADERS);
       sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');

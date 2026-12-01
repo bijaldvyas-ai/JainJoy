@@ -136,7 +136,7 @@ button:disabled{opacity:.6}
 
 <script>
 /* Answers go to the owner's Google Sheet through a Google Apps Script web app (feedback/sheet-script.gs). */
-var SHEET_URL = ''; // paste the Web app URL here after the one-time setup
+var SHEET_URL = 'https://script.google.com/macros/s/AKfycbwGjIadw7ZaXFyF4un8sPKWdYie0rjzOksc3Me5cn_LU3LBWo0C8ryjDZ0HHw0ltAM/exec';
 
 var form = document.getElementById('fb'), err = document.getElementById('err'), btn = document.getElementById('send');
 function showErr(m, id) { err.textContent = m; err.style.display = 'block'; if (id) document.getElementById(id).scrollIntoView({behavior: 'smooth', block: 'center'}); }
