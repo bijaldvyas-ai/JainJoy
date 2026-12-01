@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JainJoy Feedback</title>
+<meta name="description" content="Share your feedback on JainJoy, the Jain meal planner. Takes 1 minute.">
+<meta property="og:title" content="JainJoy Feedback / પ્રતિસાદ">
+<meta property="og:description" content="Jai Jinendra 🙏 Please share your feedback. It takes just 1 minute.">
+<link rel="icon" href="../icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=DM+Sans:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;600&display=swap">
+<style>
+:root{--bg:#FBF6EF;--card:#FFFDF9;--ink:#26245E;--text:#4D4A6B;--muted:#7C789A;--pink:#D81B60;--gold:#E08A12;--line:#E9E1D6;--ok:#1E8A4C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 'DM Sans','Noto Sans Gujarati',system-ui,sans-serif}
+.gu{font-family:'Noto Sans Gujarati','DM Sans',sans-serif;color:var(--muted);font-size:14px}
+.wrap{max-width:640px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left)) 40px}
+header{background:var(--ink);color:#FBF6EF;border-radius:20px;padding:20px;margin-bottom:14px}
+header h1{font-family:'Fraunces',Georgia,serif;font-size:28px;margin:4px 0 6px}
+header p{margin:0;color:#D9D6F0}header .gu{color:#C9C5E6}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#F4A6C4;font-weight:700}
+fieldset{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:16px;margin:0 0 12px}
+legend{display:contents}
+.qt{font-weight:700;color:var(--ink);margin:0 0 2px;display:flex;gap:8px}
+.qn{flex:none;background:var(--pink);color:#fff;border-radius:99px;width:24px;height:24px;font-size:13px;display:grid;place-items:center}
+.qg{margin:0 0 10px 32px}
+.hint{font-size:13px;color:var(--muted);margin:0 0 8px 32px}
+.stars{display:flex;gap:6px;margin-left:28px;flex-direction:row-reverse;justify-content:flex-end}
+.stars input{position:absolute;opacity:0;pointer-events:none}
+.stars label{font-size:40px;line-height:1;color:#D8CFC2;cursor:pointer;padding:2px}
+.stars input:checked~label,.stars label:hover,.stars label:hover~label{color:var(--gold)}
+.stars input:focus-visible+label{outline:2px solid var(--pink);border-radius:6px}
+.scale{display:flex;justify-content:space-between;margin:2px 0 0 32px;font-size:12px;color:var(--muted)}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:0 0 8px;cursor:pointer;background:#fff}
+.opt input{margin-top:3px;width:18px;height:18px;accent-color:var(--pink);flex:none}
+.opt:has(input:checked){border-color:var(--pink);background:#FFF2F7}
+.opt .gu{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two .opt{margin:0}
+input[type=text],textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label.f{font-size:14px;font-weight:600;color:var(--ink);display:block;margin-bottom:4px}
+.sub{border-top:1px dashed var(--line);margin-top:12px;padding-top:12px}
+button{width:100%;font:700 18px 'DM Sans',sans-serif;background:var(--pink);color:#fff;border:0;border-radius:16px;padding:16px;cursor:pointer}
+button:disabled{opacity:.6}
+.err{color:#B3261E;font-weight:600;margin:0 0 10px;display:none}
+.done{display:none;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px 20px}
+.done h2{font-family:'Fraunces',Georgia,serif;color:var(--ink);font-size:28px;margin:8px 0}
+.done a{color:var(--pink);font-weight:700}
+.big{font-size:48px}
+@media (max-width:420px){.two,.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="eyebrow">Jai Jinendra 🙏</div>
+<h1>JainJoy Feedback</h1>
+<p>Thank you for using JainJoy. It takes just 1 minute.</p>
+<p class="gu">JainJoy પ્રતિસાદ ફોર્મ · ફક્ત 1 મિનિટ લાગશે</p>
+</header>
+
+<form id="fb" novalidate>
+<fieldset>
+<div class="row">
+<div><label class="f" for="name">Name / નામ <span class="gu">(optional)</span></label><input type="text" id="name" name="name" autocomplete="name"></div>
+<div><label class="f" for="city">City / શહેર <span class="gu">(optional)</span></label><input type="text" id="city" name="city" autocomplete="address-level2"></div>
+</div>
+</fieldset>
+
+<fieldset id="q1">
+<legend><p class="qt"><span class="qn">1</span>How useful is the meal plan + tithi/Navkarsi/Pachkhan rules? Did it solve your daily “what to cook” problem?</p></legend>
+<p class="gu qg">મીલ પ્લાન + તિથિ/નવકારસી/પચ્ચક્ખાણ નિયમો કેટલા ઉપયોગી છે? શું તમારી રોજની “શું રાંધવું” ની સમસ્યા હલ થઈ?</p>
+<div class="stars">
+<input type="radio" id="s5" name="rating" value="5"><label for="s5" title="5">★</label>
+<input type="radio" id="s4" name="rating" value="4"><label for="s4" title="4">★</label>
+<input type="radio" id="s3" name="rating" value="3"><label for="s3" title="3">★</label>
+<input type="radio" id="s2" name="rating" value="2"><label for="s2" title="2">★</label>
+<input type="radio" id="s1" name="rating" value="1"><label for="s1" title="1">★</label>
+</div>
+<div class="scale"><span>Not useful / ઉપયોગી નથી</span><span>Very useful / ખૂબ ઉપયોગી</span></div>
+</fieldset>
+
+<fieldset id="q2">
+<legend><p class="qt"><span class="qn">2</span>What did you like most about JainJoy?</p></legend>
+<p class="gu qg">JainJoy માં તમને સૌથી વધુ શું ગમ્યું?</p>
+<p class="hint">Select all that apply / બધા પસંદ કરી શકો</p>
+<label class="opt"><input type="checkbox" name="liked" value="Daily 4 meal plans"><span>Daily 4 meal plans<span class="gu">રોજના 4 મીલ પ્લાન</span></span></label>
+<label class="opt"><input type="checkbox" name="liked" value="Tithi / Aatham / Chaudas / Parva rules"><span>Tithi / Aatham / Chaudas / Parva rules<span class="gu">તિથિના નિયમો</span></span></label>
+<label class="opt"><input type="checkbox" name="liked" value="Navkarsi & Chauvihar / Pachkhan timings"><span>Navkarsi &amp; Chauvihar / Pachkhan timings<span class="gu">નવકારસી અને પચ્ચક્ખાણ સમય</span></span></label>
+<label class="opt"><input type="checkbox" name="liked" value="Ready grocery list"><span>Ready grocery list<span class="gu">તૈયાર કરેલી ગ્રોસરી લિસ્ટ</span></span></label>
+<label class="opt"><input type="checkbox" name="liked" value="Regional cuisine options"><span>Regional cuisine options<span class="gu">પ્રાદેશિક રસોઈ વિકલ્પો</span></span></label>
+<label class="opt"><input type="checkbox" name="liked" value="Easy to use"><span>Easy to use<span class="gu">વાપરવામાં સરળ</span></span></label>
+
+<div class="sub" id="q2b">
+<p class="qt" style="margin-left:32px">What one thing should we improve?</p>
+<p class="gu qg">એક વસ્તુ શું સુધારવી જોઈએ?</p>
+<p class="hint">Select one / એક પસંદ કરો</p>
+<label class="opt"><input type="radio" name="improve" value="More recipe variety"><span>More recipe variety<span class="gu">વધુ વાનગીઓ</span></span></label>
+<label class="opt"><input type="radio" name="improve" value="Better grocery list"><span>Better grocery list<span class="gu">વધુ સારી ગ્રોસરી લિસ્ટ</span></span></label>
+<label class="opt"><input type="radio" name="improve" value="More language support"><span>More language support<span class="gu">વધુ ભાષા સપોર્ટ</span></span></label>
+<label class="opt"><input type="radio" name="improve" value="Better mobile experience"><span>Better mobile experience<span class="gu">મોબાઇલ અનુભવ સુધારો</span></span></label>
+<label class="opt"><input type="radio" name="improve" value="Add weekly meal plan"><span>Add weekly meal plan<span class="gu">સાપ્તાહિક પ્લાન ઉમેરો</span></span></label>
+<label class="opt"><input type="radio" name="improve" value="Nothing, it's perfect"><span>Nothing, it’s perfect<span class="gu">કંઈ નહીં, પરફેક્ટ છે</span></span></label>
+</div>
+</fieldset>
+
+<fieldset id="q3">
+<legend><p class="qt"><span class="qn">3</span>Are you a happy client? Will you recommend JainJoy to others?</p></legend>
+<p class="gu qg">શું તમે ખુશ ક્લાયન્ટ છો? શું તમે JainJoy ની ભલામણ કરશો?</p>
+<div class="two">
+<label class="opt"><input type="radio" name="recommend" value="Yes"><span>Yes <span class="gu" style="display:inline">/ હા</span></span></label>
+<label class="opt"><input type="radio" name="recommend" value="No"><span>No <span class="gu" style="display:inline">/ ના</span></span></label>
+</div>
+</fieldset>
+
+<fieldset>
+<label class="f" for="comments">Anything else you want to tell us? <span class="gu">બીજું કંઈ કહેવું છે? (optional)</span></label>
+<textarea id="comments" name="comments"></textarea>
+</fieldset>
+
+<p class="err" id="err"></p>
+<button type="submit" id="send">Submit / મોકલો</button>
+</form>
+
+<div class="done" id="done">
+<div class="big">🙏</div>
+<h2>Thank you!</h2>
+<p>Your feedback has been saved. Jai Jinendra!</p>
+<p class="gu">તમારા પ્રતિસાદ બદલ આભાર! જય જિનેન્દ્ર</p>
+<p><a href="../">Open JainJoy ›</a></p>
+</div>
+</div>
+
+<script>
+/* Answers go to the owner's Google Sheet through a Google Apps Script web app (feedback/sheet-script.gs). */
+var SHEET_URL = ''; // paste the Web app URL here after the one-time setup
+
+var form = document.getElementById('fb'), err = document.getElementById('err'), btn = document.getElementById('send');
+function showErr(m, id) { err.textContent = m; err.style.display = 'block'; if (id) document.getElementById(id).scrollIntoView({behavior: 'smooth', block: 'center'}); }
+form.addEventListener('submit', function (e) {
+  e.preventDefault(); err.style.display = 'none';
+  var fd = new FormData(form);
+  if (!fd.get('rating')) return showErr('Please choose the stars in question 1. / કૃપા કરીને પ્રશ્ન 1 માં સ્ટાર પસંદ કરો.', 'q1');
+  if (!fd.getAll('liked').length) return showErr('Please tick at least one thing you liked. / કૃપા કરીને ઓછામાં ઓછું એક પસંદ કરો.', 'q2');
+  if (!fd.get('improve')) return showErr('Please choose one thing to improve. / કૃપા કરીને સુધારવાની એક વસ્તુ પસંદ કરો.', 'q2b');
+  if (!fd.get('recommend')) return showErr('Please answer question 3. / કૃપા કરીને પ્રશ્ન 3 નો જવાબ આપો.', 'q3');
+  if (!SHEET_URL) return showErr('The feedback form is not connected yet. Please try again later. / ફોર્મ હજુ તૈયાર નથી, થોડી વાર પછી ફરી પ્રયાસ કરો.');
+  var body = new URLSearchParams({
+    name: fd.get('name') || '', city: fd.get('city') || '', rating: fd.get('rating'),
+    liked: fd.getAll('liked').join(', '), improve: fd.get('improve'), recommend: fd.get('recommend'),
+    comments: fd.get('comments') || '', device: navigator.userAgent.slice(0, 120)
+  });
+  btn.disabled = true; btn.textContent = 'Sending… / મોકલી રહ્યા છીએ…';
+  fetch(SHEET_URL, {method: 'POST', mode: 'no-cors', body: body}).then(function () {
+    form.style.display = 'none'; document.getElementById('done').style.display = 'block'; window.scrollTo(0, 0);
+  }).catch(function () {
+    btn.disabled = false; btn.textContent = 'Submit / મોકલો';
+    showErr('Could not send. Please check your internet and try again. / મોકલી શકાયું નહીં, ઇન્ટરનેટ ચેક કરી ફરી પ્રયાસ કરો.');
+  });
+});
+</script>
+</body>
+</html>
