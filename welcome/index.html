@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JainJoy – Free Jain Meal Planner | Tithi-wise daily menu</title>
+<meta name="description" content="JainJoy plans breakfast, lunch, snack and dinner every day as per tithi. Aatham, Chaudas and Parva menus, Navkarsi and Chauvihar timings, and a weekly grocery list. Free, no sign-up. English, Hindi, Gujarati.">
+<meta name="keywords" content="Jain meal planner, Jain recipes, tithi menu, Aatham Chaudas food, Chauvihar time, Navkarsi time, Jain food app, જૈન ભોજન, જૈન મેનુ, जैन भोजन">
+<link rel="canonical" href="https://bijaldvyas-ai.github.io/JainJoy/welcome/">
+<meta name="theme-color" content="#e5195b">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JainJoy">
+<meta property="og:title" content="JainJoy – Your daily Jain meal planner">
+<meta property="og:description" content="Tithi-wise menus every day, Pachkhan timings for your city, and a ready grocery list. Free, no sign-up.">
+<meta property="og:url" content="https://bijaldvyas-ai.github.io/JainJoy/welcome/">
+<meta property="og:image" content="https://bijaldvyas-ai.github.io/JainJoy/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JainJoy lotus logo - Jain Meal Planner">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bijaldvyas-ai.github.io/JainJoy/og-image.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "JainJoy",
+  "url": "https://bijaldvyas-ai.github.io/JainJoy/",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any (web browser)",
+  "inLanguage": ["en", "hi", "gu"],
+  "description": "Jain meal planner with tithi-aware daily menus, Pachkhan timings and a 7-day grocery list.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+  "creator": { "@type": "Organization", "name": "BiNaiSa" }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Mukta+Vaani:wght@400;600;700&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --pink:#e5195b; --pink-dark:#b80f45; --pink-soft:#fde4ec;
+    --cream:#fff8f1; --paper:#ffffff; --ink:#2a1420; --muted:#6e5a63;
+    --saffron:#f2a33a; --leaf:#3f8f5a; --line:#f0dfe4;
+    --radius:20px;
+    --head:'Fraunces','Mukta Vaani','Mukta',Georgia,serif;
+    --body:'Mukta Vaani','Mukta',system-ui,-apple-system,'Segoe UI',sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0}
+  h2{font-size:clamp(28px,4vw,40px);font-weight:700;text-align:center;margin-bottom:12px}
+  .lede{text-align:center;color:var(--muted);max-width:560px;margin:0 auto 40px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(255,248,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+  .brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:var(--head);font-size:24px;font-weight:700}
+  .brand em{color:var(--pink);font-style:italic}
+  .nav-right{display:flex;align-items:center;gap:10px}
+  .langs{display:flex;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px}
+  .langs button{border:0;background:none;font:600 14px var(--body);color:var(--muted);padding:5px 11px;border-radius:999px;cursor:pointer}
+  .langs button[aria-pressed="true"]{background:var(--pink);color:#fff}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font:700 17px var(--body);border-radius:999px;padding:14px 26px;transition:transform .15s,background .15s;cursor:pointer;border:0}
+  .btn:active{transform:scale(.97)}
+  .btn-primary{background:var(--pink);color:#fff;box-shadow:0 8px 24px rgba(229,25,91,.28)}
+  .btn-primary:hover{background:var(--pink-dark)}
+  .btn-small{padding:8px 16px;font-size:15px;box-shadow:none}
+  .btn-wa{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+  .btn-wa:hover{border-color:#25d366}
+  .btn-wa svg{color:#25d366}
+
+  /* hero */
+  .hero{padding:56px 0 72px;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  .kicker{display:inline-block;background:var(--pink-soft);color:var(--pink-dark);font-weight:600;padding:4px 14px;border-radius:999px;margin-bottom:18px}
+  .hero h1{font-size:clamp(36px,5.6vw,60px);font-weight:700;margin-bottom:18px}
+  .hero h1 .q{color:var(--pink)}
+  .hero p.sub{font-size:19px;color:var(--muted);margin:0 0 28px;max-width:520px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .note{margin-top:14px;font-size:15px;color:var(--muted)}
+
+  /* phone mockup */
+  .phone{justify-self:center;width:300px;background:var(--ink);border-radius:42px;padding:12px;box-shadow:0 30px 60px rgba(42,20,32,.25);transform:rotate(2deg);position:relative}
+  .phone::before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:84px;height:20px;border-radius:12px;background:#000}
+  .screen{background:var(--cream);border-radius:32px;padding:44px 16px 18px;min-height:520px}
+  .s-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .s-brand{font:700 18px var(--head)}.s-brand em{color:var(--pink)}
+  .s-day{font-size:13px;color:var(--muted)}
+  .s-date{font:700 22px var(--head);margin:2px 0 8px}
+  .chip{display:inline-block;font-size:12px;font-weight:700;background:var(--saffron);color:#3b2200;padding:3px 10px;border-radius:999px;margin-bottom:14px}
+  .meal{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:9px}
+  .meal small{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--pink)}
+  .meal span{font-size:15px;font-weight:600}
+  .s-time{display:flex;justify-content:space-between;background:var(--pink);color:#fff;border-radius:14px;padding:10px 12px;font-size:13px;font-weight:600;margin-top:12px}
+  .s-tag{position:absolute;bottom:-14px;left:-18px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-size:12px;color:var(--muted);transform:rotate(-2deg)}
+
+  /* steps */
+  section{padding:72px 0}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:step}
+  .step{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;position:relative}
+  .step::before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--pink);color:#fff;font:700 20px var(--head);margin-bottom:14px}
+  .step h3{font-size:21px;margin-bottom:6px}
+  .step p{margin:0;color:var(--muted)}
+
+  /* features */
+  .features{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .feat{border-radius:var(--radius);padding:24px;background:var(--cream);border:1px solid var(--line)}
+  .feat .ic{font-size:28px;line-height:1;margin-bottom:12px}
+  .feat h3{font-size:20px;margin-bottom:6px}
+  .feat p{margin:0;color:var(--muted)}
+
+  /* install */
+  .install{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px;margin:0 auto}
+  .inst{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;font-weight:600}
+  .inst b{display:block;color:var(--pink);font-size:14px;letter-spacing:.04em;margin-bottom:4px}
+
+  /* faq */
+  .faq{max-width:720px;margin:0 auto}
+  details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:0 22px;margin-bottom:12px}
+  summary{cursor:pointer;list-style:none;font-weight:700;font-size:18px;padding:18px 0;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--pink);font-size:24px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{margin:0 0 18px;color:var(--muted)}
+
+  /* final */
+  .final{background:var(--pink);color:#fff;text-align:center;border-radius:32px;padding:56px 24px;margin:0 20px}
+  .final h2{color:#fff}
+  .final p{opacity:.9;margin:0 0 28px}
+  .final .btn-primary{background:#fff;color:var(--pink);box-shadow:none}
+  .final .btn-wa{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+  .final .btn-wa svg{color:#fff}
+  .final .cta-row{justify-content:center}
+  footer{text-align:center;color:var(--muted);font-size:15px;padding:40px 20px 56px}
+
+  @media (max-width:860px){
+    .hero .wrap{grid-template-columns:1fr;text-align:center}
+    .hero p.sub{margin-left:auto;margin-right:auto}
+    .cta-row{justify-content:center}
+    .phone{width:270px;margin-top:12px}
+    .steps,.grid{grid-template-columns:1fr}
+    .install{grid-template-columns:1fr}
+  }
+  @media (max-width:480px){
+    .nav-open{display:none}
+    .hero{padding-top:36px}
+    section{padding:56px 0}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="JainJoy home">
+      <img src="../icon-192.png" width="32" height="32" alt="" style="border-radius:8px">
+      <span>Jain<em>Joy</em></span>
+    </a>
+    <div class="nav-right">
+      <div class="langs" role="group" aria-label="Language">
+        <button data-lang="en" aria-pressed="true">EN</button>
+        <button data-lang="hi" aria-pressed="false">हिं</button>
+        <button data-lang="gu" aria-pressed="false">ગુ</button>
+      </div>
+      <a class="btn btn-primary btn-small nav-open" href="https://bijaldvyas-ai.github.io/JainJoy/" data-i18n="nav.open">Open app</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="kicker" data-i18n="hero.kicker">Jai Jinendra 🙏</span>
+      <h1 data-i18n-html="hero.title">No more <span class="q">“What do I cook today?”</span></h1>
+      <p class="sub" data-i18n="hero.sub">JainJoy plans breakfast, lunch, snack and dinner for you every day, as per the tithi. On Aatham, Chaudas and Parva days the menu changes on its own.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://bijaldvyas-ai.github.io/JainJoy/" data-i18n="cta.primary">Open JainJoy — it's free</a>
+        <a class="btn btn-wa js-share" href="#" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+          <span data-i18n="cta.share">Share on WhatsApp</span>
+        </a>
+      </div>
+      <div class="note" data-i18n="cta.note">No sign-up · Works on any phone</div>
+    </div>
+
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <div class="s-top"><span class="s-brand">Jain<em>Joy</em></span><span class="s-day" data-i18n="m.today">Today</span></div>
+        <div class="s-date">Sud 8 · Aatham</div>
+        <span class="chip" data-i18n="m.parva">Parva day · no green veg</span>
+        <div class="meal"><small data-i18n="m.bf">Breakfast</small><span>Sada khakhra &amp; chai</span></div>
+        <div class="meal"><small data-i18n="m.lu">Lunch</small><span>Rotli, tuvar dal, gatta nu shaak, bhaat</span></div>
+        <div class="meal"><small data-i18n="m.sn">Snack</small><span>Mamra chevdo</span></div>
+        <div class="meal"><small data-i18n="m.di">Dinner</small><span>Dal dhokli</span></div>
+        <div class="s-time"><span>☀️ Navkarsi</span><span>🌅 Chauvihar</span></div>
+      </div>
+      <div class="s-tag" data-i18n="m.sample">Sample menu</div>
+    </div>
+  </div>
+</header>
+
+<section id="how">
+  <div class="wrap">
+    <h2 data-i18n="how.h">How it works</h2>
+    <p class="lede" data-i18n="how.lede">Three steps, and the daily question is gone.</p>
+    <div class="steps">
+      <div class="step"><h3 data-i18n="s1.h">Pick your city and language</h3><p data-i18n="s1.p">Takes ten seconds. Timings are set for where you live.</p></div>
+      <div class="step"><h3 data-i18n="s2.h">Open it each morning</h3><p data-i18n="s2.p">Today's four meals are ready, as per the tithi.</p></div>
+      <div class="step"><h3 data-i18n="s3.h">Shop once a week</h3><p data-i18n="s3.p">The grocery list for the next 7 days is made for you.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="wrap">
+    <h2 data-i18n="f.h">Everything a Jain kitchen needs</h2>
+    <p class="lede" data-i18n="f.lede">Made for families who follow Jain food rules every day.</p>
+    <div class="grid">
+      <div class="feat"><div class="ic">🪷</div><h3 data-i18n="f1.h">Tithi-wise menus</h3><p data-i18n="f1.p">Four meals a day, planned around the Jain calendar.</p></div>
+      <div class="feat"><div class="ic">🌙</div><h3 data-i18n="f2.h">Parva days handled</h3><p data-i18n="f2.p">Aatham, Chaudas and Parva menus switch automatically.</p></div>
+      <div class="feat"><div class="ic">⏰</div><h3 data-i18n="f3.h">Pachkhan timings</h3><p data-i18n="f3.p">Navkarsi, Chauvihar and Pachkhan times for your city.</p></div>
+      <div class="feat"><div class="ic">🛒</div><h3 data-i18n="f4.h">Ready grocery list</h3><p data-i18n="f4.p">Know what to buy for the week. No last-minute runs.</p></div>
+      <div class="feat"><div class="ic">🗣️</div><h3 data-i18n="f5.h">Your language</h3><p data-i18n="f5.p">Use it in English, Hindi or Gujarati.</p></div>
+      <div class="feat"><div class="ic">🎁</div><h3 data-i18n="f6.h">Free, no sign-up</h3><p data-i18n="f6.p">Open the link and start. Nothing to fill in.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2 data-i18n="i.h">Keep JainJoy on your home screen</h2>
+    <p class="lede" data-i18n="i.lede">It opens like an app, with no download from the store.</p>
+    <div class="install">
+      <div class="inst"><b>ANDROID · CHROME</b><span data-i18n="i.android">Tap ⋮, then “Add to Home screen”</span></div>
+      <div class="inst"><b>IPHONE · SAFARI</b><span data-i18n="i.iphone">Tap Share, then “Add to Home Screen”</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <h2 data-i18n="faq.h">Questions</h2>
+    <div class="faq" style="margin-top:32px">
+      <details><summary data-i18n="q1">Is JainJoy really free?</summary><p data-i18n="a1">Yes. Open the link and use it. No payment, no sign-up.</p></details>
+      <details><summary data-i18n="q2">Do I need to download anything?</summary><p data-i18n="a2">No. It opens in your phone's browser. You can add it to your home screen like an app.</p></details>
+      <details><summary data-i18n="q3">How does it know the tithi?</summary><p data-i18n="a3">JainJoy follows the Jain Panchang and sets each day's menu. On Aatham, Chaudas and Parva days you get suitable dishes automatically.</p></details>
+      <details><summary data-i18n="q4">Can I share it with family?</summary><p data-i18n="a4">Please do. Tap “Share on WhatsApp” below.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="final">
+  <h2 data-i18n="end.h">Tomorrow's menu is already waiting</h2>
+  <p data-i18n="end.p">Open JainJoy once and you'll never plan alone again.</p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="https://bijaldvyas-ai.github.io/JainJoy/" data-i18n="cta.primary">Open JainJoy — it's free</a>
+    <a class="btn btn-wa js-share" href="#" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+      <span data-i18n="cta.share">Share on WhatsApp</span>
+    </a>
+  </div>
+</div>
+
+<footer>Made with 🪷 by BiNaiSa · <a href="https://bijaldvyas-ai.github.io/JainJoy/">bijaldvyas-ai.github.io/JainJoy</a></footer>
+
+<script>
+(function(){
+  var APP = "https://bijaldvyas-ai.github.io/JainJoy/";
+  var T = {
+    en:{
+      "nav.open":"Open app",
+      "hero.kicker":"Jai Jinendra 🙏",
+      "hero.title":"No more <span class=\"q\">“What do I cook today?”</span>",
+      "hero.sub":"JainJoy plans breakfast, lunch, snack and dinner for you every day, as per the tithi. On Aatham, Chaudas and Parva days the menu changes on its own.",
+      "cta.primary":"Open JainJoy — it's free",
+      "cta.share":"Share on WhatsApp",
+      "cta.note":"No sign-up · Works on any phone",
+      "m.today":"Today","m.parva":"Parva day · no green veg","m.bf":"Breakfast","m.lu":"Lunch","m.sn":"Snack","m.di":"Dinner","m.sample":"Sample menu",
+      "how.h":"How it works","how.lede":"Three steps, and the daily question is gone.",
+      "s1.h":"Pick your city and language","s1.p":"Takes ten seconds. Timings are set for where you live.",
+      "s2.h":"Open it each morning","s2.p":"Today's four meals are ready, as per the tithi.",
+      "s3.h":"Shop once a week","s3.p":"The grocery list for the next 7 days is made for you.",
+      "f.h":"Everything a Jain kitchen needs","f.lede":"Made for families who follow Jain food rules every day.",
+      "f1.h":"Tithi-wise menus","f1.p":"Four meals a day, planned around the Jain calendar.",
+      "f2.h":"Parva days handled","f2.p":"Aatham, Chaudas and Parva menus switch automatically.",
+      "f3.h":"Pachkhan timings","f3.p":"Navkarsi, Chauvihar and Pachkhan times for your city.",
+      "f4.h":"Ready grocery list","f4.p":"Know what to buy for the week. No last-minute runs.",
+      "f5.h":"Your language","f5.p":"Use it in English, Hindi or Gujarati.",
+      "f6.h":"Free, no sign-up","f6.p":"Open the link and start. Nothing to fill in.",
+      "i.h":"Keep JainJoy on your home screen","i.lede":"It opens like an app, with no download from the store.",
+      "i.android":"Tap ⋮, then “Add to Home screen”","i.iphone":"Tap Share, then “Add to Home Screen”",
+      "faq.h":"Questions",
+      "q1":"Is JainJoy really free?","a1":"Yes. Open the link and use it. No payment, no sign-up.",
+      "q2":"Do I need to download anything?","a2":"No. It opens in your phone's browser. You can add it to your home screen like an app.",
+      "q3":"How does it know the tithi?","a3":"JainJoy follows the Jain Panchang and sets each day's menu. On Aatham, Chaudas and Parva days you get suitable dishes automatically.",
+      "q4":"Can I share it with family?","a4":"Please do. Tap “Share on WhatsApp” below.",
+      "end.h":"Tomorrow's menu is already waiting","end.p":"Open JainJoy once and you'll never plan alone again.",
+      "share":"Jai Jinendra 🙏\nNo more “What do I cook today?” — JainJoy gives a daily Jain menu as per tithi, Pachkhan timings and a grocery list. Free, no sign-up 🪷\n"
+    },
+    hi:{
+      "nav.open":"ऐप खोलें",
+      "hero.kicker":"जय जिनेन्द्र 🙏",
+      "hero.title":"<span class=\"q\">“आज क्या बनाऊँ?”</span> — अब रोज़ की चिंता ख़त्म",
+      "hero.sub":"JainJoy हर दिन तिथि के अनुसार नाश्ता, दोपहर का खाना, स्नैक और रात का खाना तय करता है। आठम, चौदस और पर्व के दिन मेनू अपने आप बदल जाता है।",
+      "cta.primary":"JainJoy खोलें — बिल्कुल फ्री",
+      "cta.share":"WhatsApp पर शेयर करें",
+      "cta.note":"कोई साइन-अप नहीं · हर फ़ोन पर चलता है",
+      "m.today":"आज","m.parva":"पर्व · हरी सब्ज़ी नहीं","m.bf":"नाश्ता","m.lu":"दोपहर","m.sn":"स्नैक","m.di":"रात","m.sample":"नमूना मेनू",
+      "how.h":"कैसे काम करता है","how.lede":"तीन कदम, और रोज़ का सवाल ख़त्म।",
+      "s1.h":"अपना शहर और भाषा चुनें","s1.p":"बस दस सेकंड। समय आपके शहर के हिसाब से।",
+      "s2.h":"हर सुबह खोलें","s2.p":"आज के चारों भोजन तिथि के अनुसार तैयार।",
+      "s3.h":"हफ़्ते में एक बार ख़रीदारी","s3.p":"अगले 7 दिनों की किराना सूची तैयार मिलती है।",
+      "f.h":"जैन रसोई के लिए सब कुछ","f.lede":"उन परिवारों के लिए जो रोज़ जैन आहार नियमों का पालन करते हैं।",
+      "f1.h":"तिथि के अनुसार मेनू","f1.p":"जैन पंचांग के हिसाब से दिन के चार भोजन।",
+      "f2.h":"पर्व के दिन की चिंता नहीं","f2.p":"आठम, चौदस और पर्व पर मेनू अपने आप बदलता है।",
+      "f3.h":"पच्चक्खाण का समय","f3.p":"आपके शहर के लिए नवकारसी, चौविहार और पच्चक्खाण का समय।",
+      "f4.h":"तैयार किराना सूची","f4.p":"हफ़्ते का सामान पहले से पता। आख़िरी समय की भागदौड़ नहीं।",
+      "f5.h":"आपकी भाषा में","f5.p":"अंग्रेज़ी, हिंदी या गुजराती में इस्तेमाल करें।",
+      "f6.h":"फ्री, साइन-अप नहीं","f6.p":"लिंक खोलें और शुरू करें। कुछ भरना नहीं।",
+      "i.h":"JainJoy को होम स्क्रीन पर रखें","i.lede":"यह ऐप की तरह खुलता है, स्टोर से डाउनलोड की ज़रूरत नहीं।",
+      "i.android":"⋮ दबाएँ, फिर “Add to Home screen”","i.iphone":"Share दबाएँ, फिर “Add to Home Screen”",
+      "faq.h":"सवाल-जवाब",
+      "q1":"क्या JainJoy सच में फ्री है?","a1":"हाँ। लिंक खोलें और इस्तेमाल करें। कोई पेमेंट नहीं, कोई साइन-अप नहीं।",
+      "q2":"क्या कुछ डाउनलोड करना होगा?","a2":"नहीं। यह फ़ोन के ब्राउज़र में खुलता है। आप इसे ऐप की तरह होम स्क्रीन पर रख सकते हैं।",
+      "q3":"इसे तिथि कैसे पता चलती है?","a3":"JainJoy जैन पंचांग के अनुसार हर दिन का मेनू तय करता है। आठम, चौदस और पर्व के दिन आपको उचित व्यंजन अपने आप मिलते हैं।",
+      "q4":"क्या परिवार के साथ शेयर कर सकते हैं?","a4":"ज़रूर। नीचे “WhatsApp पर शेयर करें” दबाएँ।",
+      "end.h":"कल का मेनू तैयार है","end.p":"एक बार JainJoy खोलिए, फिर रोज़ सोचना नहीं पड़ेगा।",
+      "share":"जय जिनेन्द्र 🙏\n“आज क्या बनाऊँ?” — JainJoy देता है तिथि के अनुसार रोज़ का जैन मेनू, पच्चक्खाण का समय और किराना सूची। बिल्कुल फ्री, कोई साइन-अप नहीं 🪷\n"
+    },
+    gu:{
+      "nav.open":"ઍપ ખોલો",
+      "hero.kicker":"જય જિનેન્દ્ર 🙏",
+      "hero.title":"<span class=\"q\">“આજે શું બનાવું?”</span> — હવે રોજની ચિંતા ખતમ",
+      "hero.sub":"JainJoy દરરોજ તિથિ મુજબ નાસ્તો, બપોરનું જમણ, સ્નેક અને રાતનું જમણ નક્કી કરે છે. આઠમ, ચૌદસ અને પર્વના દિવસે મેનુ આપોઆપ બદલાઈ જાય છે.",
+      "cta.primary":"JainJoy ખોલો — બિલકુલ ફ્રી",
+      "cta.share":"WhatsApp પર શેર કરો",
+      "cta.note":"કોઈ સાઇન-અપ નહીં · દરેક ફોન પર ચાલે",
+      "m.today":"આજે","m.parva":"પર્વ · લીલોતરી નહીં","m.bf":"નાસ્તો","m.lu":"બપોર","m.sn":"સ્નેક","m.di":"રાત","m.sample":"નમૂનાનું મેનુ",
+      "how.h":"કેવી રીતે ચાલે છે","how.lede":"ત્રણ પગલાં, અને રોજનો સવાલ ખતમ.",
+      "s1.h":"તમારું શહેર અને ભાષા પસંદ કરો","s1.p":"ફક્ત દસ સેકન્ડ. સમય તમારા શહેર પ્રમાણે.",
+      "s2.h":"દરરોજ સવારે ખોલો","s2.p":"આજનાં ચારેય ભોજન તિથિ મુજબ તૈયાર.",
+      "s3.h":"અઠવાડિયે એક વાર ખરીદી","s3.p":"આવતા 7 દિવસનું કરિયાણાનું લિસ્ટ તૈયાર મળે છે.",
+      "f.h":"જૈન રસોડા માટે બધું જ","f.lede":"રોજ જૈન આહારના નિયમો પાળતા પરિવારો માટે.",
+      "f1.h":"તિથિ મુજબ મેનુ","f1.p":"જૈન પંચાંગ પ્રમાણે દિવસનાં ચાર ભોજન.",
+      "f2.h":"પર્વના દિવસની ચિંતા નહીં","f2.p":"આઠમ, ચૌદસ અને પર્વે મેનુ આપોઆપ બદલાય.",
+      "f3.h":"પચ્ચક્ખાણનો સમય","f3.p":"તમારા શહેર માટે નવકારસી, ચોવિહાર અને પચ્ચક્ખાણનો સમય.",
+      "f4.h":"તૈયાર કરિયાણાનું લિસ્ટ","f4.p":"અઠવાડિયાનો સામાન પહેલેથી ખબર. છેલ્લી ઘડીની દોડધામ નહીં.",
+      "f5.h":"તમારી ભાષામાં","f5.p":"અંગ્રેજી, હિન્દી કે ગુજરાતીમાં વાપરો.",
+      "f6.h":"ફ્રી, સાઇન-અપ નહીં","f6.p":"લિંક ખોલો અને શરૂ કરો. કંઈ ભરવાનું નહીં.",
+      "i.h":"JainJoy ને હોમ સ્ક્રીન પર રાખો","i.lede":"એ ઍપની જેમ ખૂલે છે, સ્ટોરમાંથી ડાઉનલોડની જરૂર નથી.",
+      "i.android":"⋮ દબાવો, પછી “Add to Home screen”","i.iphone":"Share દબાવો, પછી “Add to Home Screen”",
+      "faq.h":"સવાલ-જવાબ",
+      "q1":"શું JainJoy ખરેખર ફ્રી છે?","a1":"હા. લિંક ખોલો અને વાપરો. કોઈ પેમેન્ટ નહીં, કોઈ સાઇન-અપ નહીં.",
+      "q2":"શું કંઈ ડાઉનલોડ કરવું પડશે?","a2":"ના. એ ફોનના બ્રાઉઝરમાં ખૂલે છે. તમે એને ઍપની જેમ હોમ સ્ક્રીન પર રાખી શકો.",
+      "q3":"એને તિથિ કેવી રીતે ખબર પડે?","a3":"JainJoy જૈન પંચાંગ પ્રમાણે દરરોજનું મેનુ ગોઠવે છે. આઠમ, ચૌદસ અને પર્વના દિવસે યોગ્ય વાનગીઓ આપોઆપ મળે છે.",
+      "q4":"શું પરિવાર સાથે શેર કરી શકાય?","a4":"જરૂર. નીચે “WhatsApp પર શેર કરો” દબાવો.",
+      "end.h":"કાલનું મેનુ તૈયાર છે","end.p":"એક વાર JainJoy ખોલો, પછી રોજ વિચારવું નહીં પડે.",
+      "share":"જય જિનેન્દ્ર 🙏\n“આજે શું બનાવું?” — JainJoy આપે છે તિથિ મુજબ રોજનું જૈન મેનુ, પચ્ચક્ખાણનો સમય અને કરિયાણાનું લિસ્ટ. બિલકુલ ફ્રી, કોઈ સાઇન-અપ નહીં 🪷\n"
+    }
+  };
+
+  function setLang(l){
+    if(!T[l]) l = "en";
+    var d = T[l];
+    document.documentElement.lang = l;
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var k = el.getAttribute("data-i18n"); if(d[k]) el.textContent = d[k];
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(function(el){
+      var k = el.getAttribute("data-i18n-html"); if(d[k]) el.innerHTML = d[k];
+    });
+    document.querySelectorAll(".langs button").forEach(function(b){
+      b.setAttribute("aria-pressed", b.dataset.lang === l ? "true" : "false");
+    });
+    var wa = "https://wa.me/?text=" + encodeURIComponent(d.share + APP);
+    document.querySelectorAll(".js-share").forEach(function(a){ a.href = wa; });
+    try { localStorage.setItem("jj-lang", l); } catch(e){}
+  }
+
+  document.querySelectorAll(".langs button").forEach(function(b){
+    b.addEventListener("click", function(){ setLang(b.dataset.lang); });
+  });
+
+  // Language: ?lang=gu in the link wins, then the visitor's last choice, then phone language
+  var start = "en";
+  try {
+    var q = new URLSearchParams(location.search).get("lang");
+    var saved = localStorage.getItem("jj-lang");
+    var nav = (navigator.language || "").slice(0,2);
+    start = (q && T[q]) ? q : (saved && T[saved]) ? saved : (T[nav] ? nav : "en");
+  } catch(e){}
+  setLang(start);
+})();
+</script>
+</body>
+</html>
