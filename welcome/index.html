@@ -167,6 +167,8 @@
     section{padding:56px 0}
   }
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Rasa:ital,wght@0,500;0,700;1,500&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site-theme.css">
 </head>
 <body>
 
@@ -190,7 +192,8 @@
 </nav>
 
 <header class="hero" id="top">
-  <div class="wrap">
+  <div class="toran" aria-hidden="true"></div>
+  <div class="wrap folio">
     <div>
       <span class="kicker" data-i18n="hero.kicker">Jai Jinendra 🙏</span>
       <h1 data-i18n-html="hero.title">No more <span class="q">“What do I cook today?”</span></h1>
@@ -248,6 +251,14 @@
   </div>
 </section>
 
+<section id="food">
+  <div class="wrap">
+    <h2 data-i18n="gal.h">Real Gujarati Jain food, planned for you</h2>
+    <p class="lede" data-i18n="gal.p">A few of the home-style dishes JainJoy plans, made without onion, garlic or root vegetables.</p>
+    <div class="gallery"><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Dal_dhokli.JPG/960px-Dal_dhokli.JPG" alt="Dal dhokli" loading="lazy"><figcaption>Dal dhokli</figcaption></figure><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/KHAMAN_DHOKLA-HOMEMADE%2CCHANDRAPURA-JHARKHAND-2020002.jpg/500px-KHAMAN_DHOKLA-HOMEMADE%2CCHANDRAPURA-JHARKHAND-2020002.jpg" alt="Khaman dhokla" loading="lazy"><figcaption>Khaman dhokla</figcaption></figure><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Handvo_Gujarati_Food.jpg/500px-Handvo_Gujarati_Food.jpg" alt="Handvo" loading="lazy"><figcaption>Handvo</figcaption></figure><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Khandvi%2C_Gujarati_snack.jpg/500px-Khandvi%2C_Gujarati_snack.jpg" alt="Khandvi" loading="lazy"><figcaption>Khandvi</figcaption></figure><figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Masala_thepla_with_Methi_kela.JPG/500px-Masala_thepla_with_Methi_kela.JPG" alt="Masala thepla" loading="lazy"><figcaption>Masala thepla</figcaption></figure></div>
+  </div>
+</section>
+
 <section id="install">
   <div class="wrap">
     <h2 data-i18n="i.h">Keep JainJoy on your home screen</h2>
@@ -294,13 +305,15 @@
   </div>
 </div>
 
-<footer>Made with 🪷 by BiNaiSa<br><a href="../science/" data-i18n="nav.sci">Science of Jain Food</a>·<a href="../about/" data-i18n="nav.about">About</a>·<a href="../Science-of-Jain-Food.pdf" download>PDF</a>·<a href="../feedback/" data-i18n="nav.fb">Give feedback</a>·<a href="../" data-i18n="nav.open">Open app</a></footer>
+<footer>Made with 🪷 by BiNaiSa<br><a href="../science/" data-i18n="nav.sci">Science of Jain Food</a>·<a href="../about/" data-i18n="nav.about">About</a>·<a href="../Science-of-Jain-Food.pdf" download>PDF</a>·<a href="../feedback/" data-i18n="nav.fb">Give feedback</a>·<a href="../" data-i18n="nav.open">Open app</a><br><span class="credits" style="display:block">Food photos from Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Dal_dhokli.JPG">Dal dhokli</a> by Kanikatwl (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>); <a href="https://commons.wikimedia.org/wiki/File:KHAMAN_DHOKLA-HOMEMADE%2CCHANDRAPURA-JHARKHAND-2020002.jpg">Khaman dhokla</a> by Namrata Osta (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Handvo_Gujarati_Food.jpg">Handvo</a> by KartikMistry (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Khandvi%2C_Gujarati_snack.jpg">Khandvi</a> by Kirti Poddar (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Masala_thepla_with_Methi_kela.JPG">Masala thepla</a> by Rupasree (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</span></footer>
 
 <script>
 (function(){
   var APP = "https://bijaldvyas-ai.github.io/JainJoy/";
   var T = {
     en:{
+      "gal.h":"Real Gujarati Jain food, planned for you",
+      "gal.p":"A few of the home-style dishes JainJoy plans, made without onion, garlic or root vegetables.",
       "nav.sci":"Science of Jain Food",
       "nav.about":"About",
       "nav.fb":"Give feedback",
@@ -342,6 +355,8 @@
       "share":"Jai Jinendra 🙏\nNo more “What do I cook today?” — JainJoy gives a daily Jain menu as per tithi, Pachkhan timings and a grocery list. Free, no sign-up 🪷\n"
     },
     hi:{
+      "gal.h":"असली गुजराती जैन भोजन, आपके लिए तय",
+      "gal.p":"JainJoy द्वारा तय किए जाने वाले कुछ घरेलू व्यंजन, बिना प्याज़, लहसुन या कंदमूल के।",
       "nav.sci":"जैन भोजन का विज्ञान",
       "nav.about":"हमारे बारे में",
       "nav.fb":"सुझाव दें",
@@ -383,6 +398,8 @@
       "share":"जय जिनेन्द्र 🙏\n“आज क्या बनाऊँ?” — JainJoy देता है तिथि के अनुसार रोज़ का जैन मेनू, पच्चक्खाण का समय और किराना सूची। बिल्कुल फ्री, कोई साइन-अप नहीं 🪷\n"
     },
     gu:{
+      "gal.h":"સાચું ગુજરાતી જૈન ભોજન, તમારા માટે નક્કી",
+      "gal.p":"JainJoy નક્કી કરે છે તેવી કેટલીક ઘરગથ્થુ વાનગીઓ, ડુંગળી, લસણ કે કંદમૂળ વગર.",
       "nav.sci":"જૈન ભોજનનું વિજ્ઞાન",
       "nav.about":"અમારા વિશે",
       "nav.fb":"સૂચન આપો",

@@ -1,0 +1,121 @@
+/* JainJoy website theme: "Kalpasutra folio"
+   Colours from Gujarat Jain manuscript painting: sindoor red, lapis, gold leaf, on derasar marble. */
+:root{
+  --sindoor:#A3201C; --sindoor-dark:#861914; --lapis:#1E3378; --gold:#C59A2C; --gold-light:#F2C14E;
+  --marble:#FCFAF6; --parchment:#F6EBD3; --ink:#2A1A12; --leaf:#2F6B3A;
+  --pink:#A3201C; --pink-dark:#861914; --pink-soft:#F6E3DC;
+  --cream:#FCFAF6; --paper:#FFFFFF; --muted:#6B5A4E; --line:#E9DDC4;
+  --radius:6px;
+  --head:'Rozha One','Rasa','Mukta',Georgia,serif;
+  --body:'Mukta Vaani','Mukta',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+body{background:var(--marble);color:var(--ink)}
+h1,h2,h3{font-family:var(--head);font-weight:400;letter-spacing:.005em}
+:lang(gu) h1,:lang(gu) h2,:lang(gu) h3{font-family:'Rasa',var(--head);font-weight:700}
+a{color:var(--sindoor)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* nav */
+nav{background:rgba(252,250,246,.94)!important;border-bottom:1px solid var(--line)!important}
+.brand{font-family:var(--head)!important;font-weight:400!important}
+.brand em{color:var(--sindoor)!important}
+.langs{border-color:var(--line)!important}
+.langs button[aria-pressed="true"]{background:var(--lapis)!important}
+
+/* buttons */
+.btn-primary,.btn:not(.btn-wa):not(.btn-ghost){background:var(--sindoor);color:#fff;box-shadow:none!important}
+.btn-primary:hover,.btn:not(.btn-wa):not(.btn-ghost):hover{background:var(--sindoor-dark)}
+.btn{border-radius:4px!important}
+.btn-wa,.btn-ghost{border-color:var(--line)!important}
+
+/* ---------- the folio: manuscript-style hero ---------- */
+.toran{height:50px;margin:18px 16px 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='50' viewBox='0 0 64 50'%3E%3Cpath d='M0 7 Q32 15 64 7' fill='none' stroke='%23C59A2C' stroke-width='2'/%3E%3Cpath d='M32 13 C43 23 41 39 32 49 C23 39 21 23 32 13Z' fill='%232F6B3A'/%3E%3Cpath d='M32 16 V46' stroke='%2364A36F' stroke-width='1.2'/%3E%3Ccircle cx='32' cy='12' r='5.5' fill='%23E8892B'/%3E%3Ccircle cx='32' cy='12' r='2.4' fill='%23F2C14E'/%3E%3Ccircle cx='0' cy='7' r='3' fill='%23C59A2C'/%3E%3Ccircle cx='64' cy='7' r='3' fill='%23C59A2C'/%3E%3C/svg%3E") repeat-x top center;position:relative;z-index:2}
+.folio{background:var(--sindoor)!important;color:var(--marble);border-radius:4px;margin-top:-30px!important;
+  box-shadow:inset 0 0 0 10px var(--sindoor),inset 0 0 0 12px var(--gold),inset 0 0 0 18px var(--sindoor),inset 0 0 0 21px var(--lapis),inset 0 0 0 24px var(--sindoor),inset 0 0 0 25px var(--gold)}
+.hero{padding-top:0!important;background:transparent}
+.hero .folio{padding:72px 56px 60px!important;max-width:1080px}
+.folio h1,.folio h2{color:var(--marble)!important}
+.folio h1 .q{color:var(--gold-light)!important}
+.folio h1 em{color:var(--marble)!important;font-style:normal!important}
+.folio p,.folio .sub,.folio .note{color:rgba(252,250,246,.88)!important}
+.folio .quote{color:var(--gold-light)!important;font-family:'Rasa',Georgia,serif!important}
+.folio .kicker,.folio .eyebrow{background:transparent!important;color:var(--gold-light)!important;border:1px solid rgba(242,193,78,.6);border-radius:3px!important;font-weight:600}
+.folio .btn-primary,.folio .btn:not(.btn-wa){background:var(--gold-light)!important;color:var(--ink)!important}
+.folio .btn-primary:hover{background:#F7D27A!important}
+.folio .btn-wa{background:transparent!important;color:var(--marble)!important;border-color:rgba(252,250,246,.5)!important}
+.folio .btn-wa svg{color:var(--marble)!important}
+.folio .toc a{background:rgba(252,250,246,.08)!important;border-color:rgba(242,193,78,.45)!important;color:var(--marble)!important;border-radius:3px!important}
+.folio .toc a:hover{background:rgba(252,250,246,.16)!important}
+.folio .dl{background:transparent!important;color:var(--gold-light)!important;border-color:rgba(242,193,78,.6)!important;border-radius:3px!important}
+.folio .phone{box-shadow:0 24px 50px rgba(30,10,5,.45)!important}
+.folio .s-tag{color:var(--muted)}
+.folio .phone .meal small{color:var(--sindoor)}
+.folio .phone .s-time{background:var(--lapis)}
+.folio .phone .s-brand em{color:var(--sindoor)}
+
+/* ---------- one ornament: gold rule with a lotus bud, under section headings ---------- */
+.orn::after,section > .wrap > h2::after,.sec-head h2::after{content:"";display:block;width:120px;height:14px;margin:12px auto 0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14'%3E%3Cpath d='M0 7H46M74 7H120' stroke='%23C59A2C' stroke-width='1.2'/%3E%3Cpath d='M60 1 C64 5 64 9 60 13 C56 9 56 5 60 1Z' fill='%23C59A2C'/%3E%3Cpath d='M52 9 C55 6 58 7 60 12 C55 12 53 11 52 9Z M68 9 C65 6 62 7 60 12 C65 12 67 11 68 9Z' fill='%23C59A2C' opacity='.7'/%3E%3C/svg%3E") no-repeat center}
+
+/* ---------- surfaces: manuscript borders instead of soft cards ---------- */
+.alt,.features{background:var(--paper)!important;border-color:var(--line)!important}
+.step,.feat,.inst,.lcard,details,.fcard,.fc,.init,figure,.meal,.card.meaning{border-radius:var(--radius)!important;border-color:var(--line)!important;box-shadow:none!important}
+.feat,.fcard,.fc{background:var(--marble)!important}
+.step::before{background:var(--lapis)!important;font-family:var(--head)!important;font-weight:400!important}
+.feat .ic,.lcard > div:first-child{filter:saturate(.85)}
+summary::after{color:var(--sindoor)!important}
+.lede,.sec-head p{color:var(--muted)!important}
+
+/* science page */
+.practice .num{color:var(--lapis)!important;text-transform:none!important;letter-spacing:0!important;font-family:'Rasa',Georgia,serif!important;font-size:18px!important;font-style:italic;font-weight:600!important}
+.practice h2{color:var(--ink)}
+.card{border-radius:var(--radius)!important}
+.card .lbl{text-transform:none!important;letter-spacing:0!important;font-size:16px!important;font-family:'Rasa',Georgia,serif!important}
+.dharma{background:var(--parchment)!important;border-color:#E3CD9C!important}
+.dharma .lbl{color:#7A4E0A!important}
+.science{background:#EEF1F8!important;border-color:#C9D1E8!important}
+.science .lbl{color:var(--lapis)!important}
+.meaning .lbl{color:var(--sindoor)!important}
+.line{color:var(--sindoor)!important;border-left-color:var(--gold)!important;font-family:'Rasa',Georgia,serif!important}
+.fcard .n{color:var(--gold)!important;font-family:var(--head)!important;font-weight:400!important;font-size:20px!important;letter-spacing:0!important}
+.note{border-radius:var(--radius)!important}
+sup a{color:var(--lapis)!important}
+
+/* about page */
+.vows span{border-radius:3px!important;background:var(--parchment)!important;border-color:#E3CD9C!important;color:#7A4E0A!important}
+.tag{text-transform:none!important;letter-spacing:0!important;border-radius:3px!important;font-size:14px!important}
+
+/* closing band: a second, smaller folio */
+.final,.belief,.band{background:var(--sindoor)!important;border-radius:4px!important;
+  box-shadow:inset 0 0 0 8px var(--sindoor),inset 0 0 0 10px var(--gold),inset 0 0 0 14px var(--sindoor),inset 0 0 0 16px var(--lapis)!important}
+.final .btn-primary,.belief .btn,.band .btn{background:var(--gold-light)!important;color:var(--ink)!important}
+.pillars span{border-radius:3px!important;border-color:rgba(242,193,78,.5)!important}
+
+/* ---------- photos ---------- */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:14px;max-width:1040px;margin:0 auto}
+.gallery figure{margin:0;position:relative;overflow:hidden;border-radius:4px!important;border:0!important;background:var(--parchment);padding:0!important;position:relative!important;top:auto!important}
+.gallery figure:first-child{grid-column:span 2;grid-row:span 2}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 8px;margin:0!important;text-align:left!important;color:#fff!important;font:600 17px 'Rasa',Georgia,serif!important;background:linear-gradient(transparent,rgba(30,12,6,.72))}
+.gallery figure:first-child figcaption{font-size:22px!important}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.strip figure{margin:0;border:0!important;padding:0!important;background:none!important;position:static!important}
+.strip img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;display:block}
+.strip figcaption{font:600 16px 'Rasa',Georgia,serif;margin-top:6px;color:var(--ink);text-align:left}
+.credits{font-size:12.5px;color:var(--muted);max-width:820px;margin:14px auto 0;line-height:1.5}
+.credits a{color:var(--muted)}
+
+@media (max-width:860px){
+  .toran{margin:12px 0 0}
+  .hero .folio{padding:56px 26px 44px!important;border-radius:0}
+  .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+  .strip{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* fixes */
+.toran{max-width:1080px;margin-left:auto;margin-right:auto}
+.folio .phone,.folio .phone p{color:var(--ink)!important}
+.folio .phone .s-day{color:var(--muted)!important}
+.folio h1 .q{color:var(--marble)!important}
+@media (max-width:860px){.toran{margin:12px 0 0;max-width:none}}
