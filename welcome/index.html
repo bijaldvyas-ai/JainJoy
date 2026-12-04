@@ -66,6 +66,14 @@
   .brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:var(--head);font-size:24px;font-weight:700}
   .brand em{color:var(--pink);font-style:italic}
   .nav-right{display:flex;align-items:center;gap:10px}
+  .navlink{text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);white-space:nowrap}
+  .navlink:hover{color:var(--pink)}
+  .learn{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:900px;margin:0 auto}
+  .lcard{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column}
+  .lcard h3{font-size:22px;margin-bottom:6px}
+  .lcard p{margin:0 0 18px;color:var(--muted)}
+  .lcard .btn{align-self:flex-start;margin-top:auto}
+  footer a{margin:0 5px}
   .langs{display:flex;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px}
   .langs button{border:0;background:none;font:600 14px var(--body);color:var(--muted);padding:5px 11px;border-radius:999px;cursor:pointer}
   .langs button[aria-pressed="true"]{background:var(--pink);color:#fff}
@@ -144,6 +152,8 @@
   footer{text-align:center;color:var(--muted);font-size:15px;padding:40px 20px 56px}
 
   @media (max-width:860px){
+    .navlink{display:none}
+    .learn{grid-template-columns:1fr}
     .hero .wrap{grid-template-columns:1fr;text-align:center}
     .hero p.sub{margin-left:auto;margin-right:auto}
     .cta-row{justify-content:center}
@@ -167,6 +177,8 @@
       <span>Jain<em>Joy</em></span>
     </a>
     <div class="nav-right">
+      <a class="navlink" href="../science/" data-i18n="nav.sci">Science of Jain Food</a>
+      <a class="navlink" href="../about/" data-i18n="nav.about">About</a>
       <div class="langs" role="group" aria-label="Language">
         <button data-lang="en" aria-pressed="true">EN</button>
         <button data-lang="hi" aria-pressed="false">हिं</button>
@@ -247,6 +259,17 @@
   </div>
 </section>
 
+<section id="learn" style="padding-top:0">
+  <div class="wrap">
+    <h2 data-i18n="learn.h">Why Jain food? The science behind it</h2>
+    <p class="lede" data-i18n="learn.p">Ancient wisdom, explained simply with modern research.</p>
+    <div class="learn">
+      <div class="lcard"><div style="font-size:30px;margin-bottom:8px">🔬</div><h3 data-i18n="l1.h">Science of Jain Food</h3><p data-i18n="l1.p">Eating before sunset, boiled water, no root vegetables, tithi fasting: what Jain Dharma says, and what science is finding.</p><a class="btn btn-primary btn-small" href="../science/" data-i18n="l1.btn">Read the page</a></div>
+      <div class="lcard"><div style="font-size:30px;margin-bottom:8px">📘</div><h3 data-i18n="l2.h">Free 4-page booklet</h3><p data-i18n="l2.p">The same content with infographics, ready to print or share on WhatsApp.</p><a class="btn btn-primary btn-small" href="../Science-of-Jain-Food.pdf" download data-i18n="l2.btn">Download PDF</a></div>
+    </div>
+  </div>
+</section>
+
 <section id="faq" style="padding-top:0">
   <div class="wrap">
     <h2 data-i18n="faq.h">Questions</h2>
@@ -271,13 +294,24 @@
   </div>
 </div>
 
-<footer>Made with 🪷 by BiNaiSa · <a href="https://bijaldvyas-ai.github.io/JainJoy/">bijaldvyas-ai.github.io/JainJoy</a></footer>
+<footer>Made with 🪷 by BiNaiSa<br><a href="../science/" data-i18n="nav.sci">Science of Jain Food</a>·<a href="../about/" data-i18n="nav.about">About</a>·<a href="../Science-of-Jain-Food.pdf" download>PDF</a>·<a href="../feedback/" data-i18n="nav.fb">Give feedback</a>·<a href="../" data-i18n="nav.open">Open app</a></footer>
 
 <script>
 (function(){
   var APP = "https://bijaldvyas-ai.github.io/JainJoy/";
   var T = {
     en:{
+      "nav.sci":"Science of Jain Food",
+      "nav.about":"About",
+      "nav.fb":"Give feedback",
+      "learn.h":"Why Jain food? The science behind it",
+      "learn.p":"Ancient wisdom, explained simply with modern research.",
+      "l1.h":"Science of Jain Food",
+      "l1.p":"Eating before sunset, boiled water, no root vegetables, tithi fasting: what Jain Dharma says, and what science is finding.",
+      "l1.btn":"Read the page",
+      "l2.h":"Free 4-page booklet",
+      "l2.p":"The same content with infographics, ready to print or share on WhatsApp.",
+      "l2.btn":"Download PDF",
       "nav.open":"Open app",
       "hero.kicker":"Jai Jinendra 🙏",
       "hero.title":"No more <span class=\"q\">“What do I cook today?”</span>",
@@ -308,6 +342,17 @@
       "share":"Jai Jinendra 🙏\nNo more “What do I cook today?” — JainJoy gives a daily Jain menu as per tithi, Pachkhan timings and a grocery list. Free, no sign-up 🪷\n"
     },
     hi:{
+      "nav.sci":"जैन भोजन का विज्ञान",
+      "nav.about":"हमारे बारे में",
+      "nav.fb":"सुझाव दें",
+      "learn.h":"जैन भोजन क्यों? इसके पीछे का विज्ञान",
+      "learn.p":"प्राचीन ज्ञान, आधुनिक शोध के साथ आसान भाषा में।",
+      "l1.h":"जैन भोजन का विज्ञान",
+      "l1.p":"सूर्यास्त से पहले भोजन, उबला पानी, कंदमूल त्याग, तिथि उपवास: जैन धर्म क्या कहता है और विज्ञान क्या पा रहा है।",
+      "l1.btn":"पेज पढ़ें",
+      "l2.h":"मुफ़्त 4 पेज की पुस्तिका",
+      "l2.p":"वही जानकारी चित्रों के साथ, प्रिंट करने या WhatsApp पर भेजने के लिए तैयार।",
+      "l2.btn":"PDF डाउनलोड करें",
       "nav.open":"ऐप खोलें",
       "hero.kicker":"जय जिनेन्द्र 🙏",
       "hero.title":"<span class=\"q\">“आज क्या बनाऊँ?”</span> — अब रोज़ की चिंता ख़त्म",
@@ -338,6 +383,17 @@
       "share":"जय जिनेन्द्र 🙏\n“आज क्या बनाऊँ?” — JainJoy देता है तिथि के अनुसार रोज़ का जैन मेनू, पच्चक्खाण का समय और किराना सूची। बिल्कुल फ्री, कोई साइन-अप नहीं 🪷\n"
     },
     gu:{
+      "nav.sci":"જૈન ભોજનનું વિજ્ઞાન",
+      "nav.about":"અમારા વિશે",
+      "nav.fb":"સૂચન આપો",
+      "learn.h":"જૈન ભોજન શા માટે? તેની પાછળનું વિજ્ઞાન",
+      "learn.p":"પ્રાચીન જ્ઞાન, આધુનિક સંશોધન સાથે સરળ ભાષામાં.",
+      "l1.h":"જૈન ભોજનનું વિજ્ઞાન",
+      "l1.p":"સૂર્યાસ્ત પહેલાં ભોજન, ઉકાળેલું પાણી, કંદમૂળ ત્યાગ, તિથિ ઉપવાસ: જૈન ધર્મ શું કહે છે અને વિજ્ઞાન શું શોધી રહ્યું છે.",
+      "l1.btn":"પેજ વાંચો",
+      "l2.h":"મફત 4 પાનાની પુસ્તિકા",
+      "l2.p":"એ જ માહિતી ચિત્રો સાથે, પ્રિન્ટ કરવા કે WhatsApp પર મોકલવા તૈયાર.",
+      "l2.btn":"PDF ડાઉનલોડ કરો",
       "nav.open":"ઍપ ખોલો",
       "hero.kicker":"જય જિનેન્દ્ર 🙏",
       "hero.title":"<span class=\"q\">“આજે શું બનાવું?”</span> — હવે રોજની ચિંતા ખતમ",
