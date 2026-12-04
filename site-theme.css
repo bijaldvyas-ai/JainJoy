@@ -119,3 +119,5 @@ sup a{color:var(--lapis)!important}
 .folio .phone .s-day{color:var(--muted)!important}
 .folio h1 .q{color:var(--marble)!important}
 @media (max-width:860px){.toran{margin:12px 0 0;max-width:none}}
+.practice h2::after{display:none!important}
+.practice .sub{font-family:'Rasa',Georgia,serif!important;font-style:italic;color:var(--muted)!important;font-size:20px!important}
