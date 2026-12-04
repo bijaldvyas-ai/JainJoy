@@ -1,123 +1,132 @@
-/* JainJoy website theme: "Kalpasutra folio"
-   Colours from Gujarat Jain manuscript painting: sindoor red, lapis, gold leaf, on derasar marble. */
+/* JainJoy website theme: matches the JainJoy app (css/app.css tokens). */
 :root{
-  --sindoor:#A3201C; --sindoor-dark:#861914; --lapis:#1E3378; --gold:#C59A2C; --gold-light:#F2C14E;
-  --marble:#FCFAF6; --parchment:#F6EBD3; --ink:#2A1A12; --leaf:#2F6B3A;
-  --pink:#A3201C; --pink-dark:#861914; --pink-soft:#F6E3DC;
-  --cream:#FCFAF6; --paper:#FFFFFF; --muted:#6B5A4E; --line:#E9DDC4;
-  --radius:6px;
-  --head:'Rozha One','Rasa','Mukta',Georgia,serif;
-  --body:'Mukta Vaani','Mukta',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --stage:#efe9f7; --bg:#f6f3fb; --surface:#ffffff; --surface-2:#faf8fe;
+  --fg:#1d1b40; --ink:#1d1b40; --muted:#6c6890; --line:#ebe6f4;
+  --navy:#2b2a6e; --crimson:#e5195b; --crimson-dark:#c40f4a; --pink-soft:#fde6ef;
+  --green:#1e9b56; --wa:#25c062; --green-soft:#e2f5ea;
+  --saffron:#d97800; --saffron-soft:#fff1da; --indigo:#4a42c6; --indigo-soft:#ebe9fc;
+  --shadow:0 10px 28px -16px rgba(43,42,110,.35);
+  --pink:#e5195b; --pink-dark:#c40f4a; --cream:#f6f3fb; --paper:#ffffff;
+  --radius:20px;
+  --head:"Fraunces",Georgia,serif;
+  --body:"Nunito Sans","Mukta Vaani","Mukta",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
-body{background:var(--marble);color:var(--ink)}
-h1,h2,h3{font-family:var(--head);font-weight:400;letter-spacing:.005em}
-:lang(gu) h1,:lang(gu) h2,:lang(gu) h3{font-family:'Rasa',var(--head);font-weight:700}
-a{color:var(--sindoor)}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+body{font-family:var(--body);color:var(--fg);
+  background:radial-gradient(circle at 8% 6%,var(--pink-soft),transparent 38%),radial-gradient(circle at 92% 60%,var(--green-soft),transparent 34%),radial-gradient(circle at 10% 95%,var(--indigo-soft),transparent 36%),var(--bg) fixed}
+:lang(gu) body{font-family:"Mukta Vaani","Nunito Sans",sans-serif}
+:lang(hi) body{font-family:"Mukta","Nunito Sans",sans-serif}
+h1,h2,h3{font-family:var(--head);font-weight:800;color:var(--navy);letter-spacing:-.01em;text-wrap:balance}
+:lang(gu) h1,:lang(gu) h2,:lang(gu) h3{font-family:"Mukta Vaani",var(--head);font-weight:700}
+:lang(hi) h1,:lang(hi) h2,:lang(hi) h3{font-family:"Mukta",var(--head);font-weight:700}
+a{color:var(--crimson)}
+:focus-visible{outline:3px solid var(--indigo);outline-offset:3px}
 
-/* nav */
-nav{background:rgba(252,250,246,.94)!important;border-bottom:1px solid var(--line)!important}
-.brand{font-family:var(--head)!important;font-weight:400!important}
-.brand em{color:var(--sindoor)!important}
-.langs{border-color:var(--line)!important}
-.langs button[aria-pressed="true"]{background:var(--lapis)!important}
+/* header, like the app's top bar */
+nav{background:rgba(246,243,251,.86)!important;border-bottom:1px solid var(--line)!important;backdrop-filter:blur(10px)}
+.brand{font-family:var(--head)!important;font-weight:800!important;color:var(--navy)!important}
+.brand em{color:var(--crimson)!important;font-style:normal!important}
+.brand img{border-radius:10px!important}
+.navlink,.menu a:not(.btn){color:var(--navy)!important;font-weight:700!important}
+.navlink:hover,.menu a:not(.btn):hover,.menu a[aria-current]{color:var(--crimson)!important}
+.langs{background:#fff!important;border:1px solid var(--line)!important}
+.langs button{font-weight:800!important;color:var(--navy)!important}
+.langs button[aria-pressed="true"]{background:var(--crimson)!important;color:#fff!important}
 
-/* buttons */
-.btn-primary,.btn:not(.btn-wa):not(.btn-ghost){background:var(--sindoor);color:#fff;box-shadow:none!important}
-.btn-primary:hover,.btn:not(.btn-wa):not(.btn-ghost):hover{background:var(--sindoor-dark)}
-.btn{border-radius:4px!important}
-.btn-wa,.btn-ghost{border-color:var(--line)!important}
+/* buttons, like the app */
+.btn{border-radius:16px!important;font-weight:800!important;font-family:var(--body)!important}
+.btn-primary,.btn:not(.btn-wa):not(.btn-ghost){background:var(--crimson)!important;color:#fff!important;box-shadow:0 12px 26px -12px var(--crimson)!important;border:0}
+.btn-primary:hover,.btn:not(.btn-wa):not(.btn-ghost):hover{background:var(--crimson-dark)!important}
+.btn-wa{background:var(--wa)!important;color:#fff!important;border:0!important;box-shadow:0 12px 26px -12px var(--wa)!important}
+.btn-wa svg{color:#fff!important}
+.btn-ghost{background:#fff!important;color:var(--navy)!important;border:1.5px solid var(--line)!important}
 
-/* ---------- the folio: manuscript-style hero ---------- */
-.toran{height:50px;margin:18px 16px 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='50' viewBox='0 0 64 50'%3E%3Cpath d='M0 7 Q32 15 64 7' fill='none' stroke='%23C59A2C' stroke-width='2'/%3E%3Cpath d='M32 13 C43 23 41 39 32 49 C23 39 21 23 32 13Z' fill='%232F6B3A'/%3E%3Cpath d='M32 16 V46' stroke='%2364A36F' stroke-width='1.2'/%3E%3Ccircle cx='32' cy='12' r='5.5' fill='%23E8892B'/%3E%3Ccircle cx='32' cy='12' r='2.4' fill='%23F2C14E'/%3E%3Ccircle cx='0' cy='7' r='3' fill='%23C59A2C'/%3E%3Ccircle cx='64' cy='7' r='3' fill='%23C59A2C'/%3E%3C/svg%3E") repeat-x top center;position:relative;z-index:2}
-.folio{background:var(--sindoor)!important;color:var(--marble);border-radius:4px;margin-top:-30px!important;
-  box-shadow:inset 0 0 0 10px var(--sindoor),inset 0 0 0 12px var(--gold),inset 0 0 0 18px var(--sindoor),inset 0 0 0 21px var(--lapis),inset 0 0 0 24px var(--sindoor),inset 0 0 0 25px var(--gold)}
-.hero{padding-top:0!important;background:transparent}
-.hero .folio{padding:72px 56px 60px!important;max-width:1080px}
-.folio h1,.folio h2{color:var(--marble)!important}
-.folio h1 .q{color:var(--gold-light)!important}
-.folio h1 em{color:var(--marble)!important;font-style:normal!important}
-.folio p,.folio .sub,.folio .note{color:rgba(252,250,246,.88)!important}
-.folio .quote{color:var(--gold-light)!important;font-family:'Rasa',Georgia,serif!important}
-.folio .kicker,.folio .eyebrow{background:transparent!important;color:var(--gold-light)!important;border:1px solid rgba(242,193,78,.6);border-radius:3px!important;font-weight:600}
-.folio .btn-primary,.folio .btn:not(.btn-wa){background:var(--gold-light)!important;color:var(--ink)!important}
-.folio .btn-primary:hover{background:#F7D27A!important}
-.folio .btn-wa{background:transparent!important;color:var(--marble)!important;border-color:rgba(252,250,246,.5)!important}
-.folio .btn-wa svg{color:var(--marble)!important}
-.folio .toc a{background:rgba(252,250,246,.08)!important;border-color:rgba(242,193,78,.45)!important;color:var(--marble)!important;border-radius:3px!important}
-.folio .toc a:hover{background:rgba(252,250,246,.16)!important}
-.folio .dl{background:transparent!important;color:var(--gold-light)!important;border-color:rgba(242,193,78,.6)!important;border-radius:3px!important}
-.folio .phone{box-shadow:0 24px 50px rgba(30,10,5,.45)!important}
-.folio .s-tag{color:var(--muted)}
-.folio .phone .meal small{color:var(--sindoor)}
-.folio .phone .s-time{background:var(--lapis)}
-.folio .phone .s-brand em{color:var(--sindoor)}
+/* hero: open on the lavender page, like the app's home screen */
+.toran{display:none!important}
+.hero{background:transparent!important}
+.folio{background:transparent!important;box-shadow:none!important;color:var(--fg)}
+.hero h1,.hero h1 em{color:var(--navy)!important;font-style:normal!important}
+.hero h1 .q{color:var(--crimson)!important}
+.kicker,.eyebrow{background:transparent!important;color:var(--crimson)!important;border:0!important;padding:0!important;font-weight:800!important;letter-spacing:.12em!important;text-transform:uppercase;font-size:14px!important}
+.hero p.sub,.hero p{color:var(--muted)}
+.quote{color:var(--navy)!important;font-family:var(--head)!important;font-weight:600}
+.toc a{background:#fff!important;border:1px solid var(--line)!important;border-radius:14px!important;color:var(--navy)!important;font-weight:700!important}
+.toc a:hover{border-color:var(--crimson)!important;color:var(--crimson)!important}
+.dl{background:var(--saffron-soft)!important;color:var(--saffron)!important;border:1px solid #f6ddb2!important;border-radius:16px!important;font-weight:800!important}
+.phone{background:var(--navy)!important;box-shadow:0 30px 60px -20px rgba(43,42,110,.5)!important}
+.screen{background:radial-gradient(120% 60% at 0% 0%,var(--pink-soft),transparent 60%),radial-gradient(120% 60% at 100% 100%,var(--indigo-soft),transparent 55%),var(--bg)!important}
+.s-brand,.s-date{color:var(--navy)!important}
+.s-brand em{color:var(--crimson)!important;font-style:normal}
+.chip{background:var(--saffron-soft)!important;color:var(--saffron)!important}
+.meal{border-radius:16px!important;border-color:var(--line)!important}
+.meal small{color:var(--crimson)!important}
+.meal span{color:var(--fg)}
+.s-time{background:var(--crimson)!important;border-radius:16px!important}
+.s-tag{border-radius:12px!important}
 
-/* ---------- one ornament: gold rule with a lotus bud, under section headings ---------- */
-.orn::after,section > .wrap > h2::after,.sec-head h2::after{content:"";display:block;width:120px;height:14px;margin:12px auto 0;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14'%3E%3Cpath d='M0 7H46M74 7H120' stroke='%23C59A2C' stroke-width='1.2'/%3E%3Cpath d='M60 1 C64 5 64 9 60 13 C56 9 56 5 60 1Z' fill='%23C59A2C'/%3E%3Cpath d='M52 9 C55 6 58 7 60 12 C55 12 53 11 52 9Z M68 9 C65 6 62 7 60 12 C65 12 67 11 68 9Z' fill='%23C59A2C' opacity='.7'/%3E%3C/svg%3E") no-repeat center}
-
-/* ---------- surfaces: manuscript borders instead of soft cards ---------- */
-.alt,.features{background:var(--paper)!important;border-color:var(--line)!important}
-.step,.feat,.inst,.lcard,details,.fcard,.fc,.init,figure,.meal,.card.meaning{border-radius:var(--radius)!important;border-color:var(--line)!important;box-shadow:none!important}
-.feat,.fcard,.fc{background:var(--marble)!important}
-.step::before{background:var(--lapis)!important;font-family:var(--head)!important;font-weight:400!important}
-.feat .ic,.lcard > div:first-child{filter:saturate(.85)}
-summary::after{color:var(--sindoor)!important}
+/* sections and cards */
+.alt,.features{background:rgba(255,255,255,.55)!important;border-color:var(--line)!important}
+section > .wrap > h2::after,.sec-head h2::after,.orn::after{display:none!important;content:none!important}
 .lede,.sec-head p{color:var(--muted)!important}
+.step,.feat,.inst,.lcard,details,.fcard,.fc,.init,.card,figure,.note{border-radius:var(--radius)!important;border:1px solid var(--line)!important;background:var(--surface)!important;box-shadow:var(--shadow)!important}
+.step::before{background:var(--crimson)!important;font-family:var(--body)!important;font-weight:800!important}
+.feat .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--pink-soft);font-size:24px!important}
+.inst b{color:var(--crimson)!important}
+summary{color:var(--navy)}
+summary::after{color:var(--crimson)!important}
+.fcard .n{color:var(--crimson)!important;font-family:var(--body)!important;font-weight:800!important;letter-spacing:.08em!important}
+.fc .ic{border-radius:14px!important}
+.tag{border-radius:10px!important;font-weight:800!important}
+.vows span{background:#fff!important;border:1px solid var(--line)!important;color:var(--navy)!important;border-radius:14px!important;font-weight:700}
 
-/* science page */
-.practice .num{color:var(--lapis)!important;text-transform:none!important;letter-spacing:0!important;font-family:'Rasa',Georgia,serif!important;font-size:18px!important;font-style:italic;font-weight:600!important}
-.practice h2{color:var(--ink)}
-.card{border-radius:var(--radius)!important}
-.card .lbl{text-transform:none!important;letter-spacing:0!important;font-size:16px!important;font-family:'Rasa',Georgia,serif!important}
-.dharma{background:var(--parchment)!important;border-color:#E3CD9C!important}
-.dharma .lbl{color:#7A4E0A!important}
-.science{background:#EEF1F8!important;border-color:#C9D1E8!important}
-.science .lbl{color:var(--lapis)!important}
-.meaning .lbl{color:var(--sindoor)!important}
-.line{color:var(--sindoor)!important;border-left-color:var(--gold)!important;font-family:'Rasa',Georgia,serif!important}
-.fcard .n{color:var(--gold)!important;font-family:var(--head)!important;font-weight:400!important;font-size:20px!important;letter-spacing:0!important}
-.note{border-radius:var(--radius)!important}
-sup a{color:var(--lapis)!important}
+/* science page boxes, using the app's soft tints */
+.practice .num{color:var(--crimson)!important;font-family:var(--body)!important;font-weight:800!important;font-style:normal!important;letter-spacing:.12em!important;text-transform:uppercase!important;font-size:14px!important}
+.practice h2::after{display:none!important}
+.practice .sub{font-family:var(--head)!important;font-style:italic;color:var(--muted)!important;font-size:19px!important}
+.card .lbl{text-transform:none!important;letter-spacing:0!important;font-size:15.5px!important;font-weight:800!important;font-family:var(--body)!important}
+.dharma{background:var(--saffron-soft)!important;border-color:#f6ddb2!important;box-shadow:none!important}
+.dharma .lbl{color:var(--saffron)!important}
+.science{background:var(--indigo-soft)!important;border-color:#d9d5f7!important;box-shadow:none!important}
+.science .lbl{color:var(--indigo)!important}
+.meaning{background:var(--pink-soft)!important;border-color:#f8cfdf!important;box-shadow:none!important}
+.meaning .lbl{color:var(--crimson)!important}
+.line{color:var(--navy)!important;border-left-color:var(--crimson)!important;font-family:var(--head)!important;font-weight:600}
+.honest{color:var(--muted)!important}
+sup a{color:var(--crimson)!important}
+.note{background:var(--saffron-soft)!important;border-color:#f6ddb2!important;box-shadow:none!important;color:var(--fg)!important}
 
-/* about page */
-.vows span{border-radius:3px!important;background:var(--parchment)!important;border-color:#E3CD9C!important;color:#7A4E0A!important}
-.tag{text-transform:none!important;letter-spacing:0!important;border-radius:3px!important;font-size:14px!important}
+/* closing card: a food photo with white text, like the app's "Tonight's dinner" card */
+.final,.belief,.band{border-radius:28px!important;box-shadow:var(--shadow)!important;color:#fff!important;
+  background:linear-gradient(180deg,rgba(29,27,64,.35),rgba(29,27,64,.82)),url("https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Dal_dhokli.JPG/960px-Dal_dhokli.JPG") center/cover no-repeat,var(--navy)!important}
+.final h2,.belief h2,.band h2{color:#fff!important}
+.final .btn-primary,.belief .btn,.band .btn{background:#fff!important;color:var(--crimson)!important;box-shadow:none!important}
+.final .btn-wa{background:var(--wa)!important;color:#fff!important}
+.pillars span{background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.35)!important;border-radius:14px!important}
 
-/* closing band: a second, smaller folio */
-.final,.belief,.band{background:var(--sindoor)!important;border-radius:4px!important;
-  box-shadow:inset 0 0 0 8px var(--sindoor),inset 0 0 0 10px var(--gold),inset 0 0 0 14px var(--sindoor),inset 0 0 0 16px var(--lapis)!important}
-.final .btn-primary,.belief .btn,.band .btn{background:var(--gold-light)!important;color:var(--ink)!important}
-.pillars span{border-radius:3px!important;border-color:rgba(242,193,78,.5)!important}
-
-/* ---------- photos ---------- */
+/* photos */
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:14px;max-width:1040px;margin:0 auto}
-.gallery figure{margin:0;position:relative;overflow:hidden;border-radius:4px!important;border:0!important;background:var(--parchment);padding:0!important;position:relative!important;top:auto!important}
+.gallery figure{margin:0;overflow:hidden;border-radius:24px!important;border:0!important;padding:0!important;position:relative!important;top:auto!important;box-shadow:var(--shadow)!important}
 .gallery figure:first-child{grid-column:span 2;grid-row:span 2}
 .gallery img{width:100%;height:100%;object-fit:cover;display:block}
-.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 8px;margin:0!important;text-align:left!important;color:#fff!important;font:600 17px 'Rasa',Georgia,serif!important;background:linear-gradient(transparent,rgba(30,12,6,.72))}
-.gallery figure:first-child figcaption{font-size:22px!important}
-.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
-.strip figure{margin:0;border:0!important;padding:0!important;background:none!important;position:static!important}
-.strip img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;display:block}
-.strip figcaption{font:600 16px 'Rasa',Georgia,serif;margin-top:6px;color:var(--ink);text-align:left}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 12px;margin:0!important;text-align:left!important;color:#fff!important;font:800 18px "Fraunces",Georgia,serif!important;background:linear-gradient(transparent,rgba(29,27,64,.78))}
+.gallery figure:first-child figcaption{font-size:26px!important;padding:40px 20px 16px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.strip figure{margin:0;border:0!important;padding:0!important;background:none!important;box-shadow:none!important;position:static!important}
+.strip img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;display:block;box-shadow:var(--shadow)}
+.strip figcaption{font:800 16px "Fraunces",Georgia,serif;margin-top:8px;color:var(--navy);text-align:left}
+
+/* footer signature, like the app's credit line */
+.credit{display:block;font-family:"Dancing Script","Brush Script MT",cursive;font-size:24px;font-weight:700;color:var(--muted);margin-bottom:6px}
+footer{color:var(--muted)}
+footer a{color:var(--navy)!important;font-weight:700}
 .credits{font-size:12.5px;color:var(--muted);max-width:820px;margin:14px auto 0;line-height:1.5}
-.credits a{color:var(--muted)}
+.credits a{color:var(--muted)!important;font-weight:400!important}
 
 @media (max-width:860px){
-  .toran{margin:12px 0 0}
-  .hero .folio{padding:56px 26px 44px!important;border-radius:0}
   .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
   .strip{grid-template-columns:1fr 1fr}
+  .hero .folio{padding-left:20px!important;padding-right:20px!important}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-
-/* fixes */
-.toran{max-width:1080px;margin-left:auto;margin-right:auto}
-.folio .phone,.folio .phone p{color:var(--ink)!important}
-.folio .phone .s-day{color:var(--muted)!important}
-.folio h1 .q{color:var(--marble)!important}
-@media (max-width:860px){.toran{margin:12px 0 0;max-width:none}}
-.practice h2::after{display:none!important}
-.practice .sub{font-family:'Rasa',Georgia,serif!important;font-style:italic;color:var(--muted)!important;font-size:20px!important}
+.hero .note{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;color:var(--muted)!important}
+.final .btn.btn-primary,.belief a.btn:not(.btn-wa),.band a.btn:not(.btn-wa){background:#fff!important;color:var(--crimson)!important;box-shadow:none!important}
+footer .credits a{margin:0!important}
