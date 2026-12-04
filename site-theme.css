@@ -120,7 +120,7 @@ sup a{color:var(--crimson)!important}
 
 /* closing photo card */
 .final,.belief,.band{border-radius:32px!important;box-shadow:none!important;color:#fff!important;
-  background:linear-gradient(180deg,rgba(18,22,52,.45),rgba(18,22,52,.85)),url("https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Dal_dhokli.JPG/960px-Dal_dhokli.JPG") center/cover no-repeat,var(--lapis)!important}
+  background:linear-gradient(180deg,rgba(18,22,52,.45),rgba(18,22,52,.85)),url("https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Khandvi%2C_Gujarati_snack.jpg/960px-Khandvi%2C_Gujarati_snack.jpg") center/cover no-repeat,var(--lapis)!important}
 .final h2,.belief h2,.band h2{color:#fff!important}
 .final .btn.btn-primary,.belief a.btn:not(.btn-wa),.band a.btn:not(.btn-wa){background:#fff!important;color:var(--crimson)!important;box-shadow:none!important}
 .final .btn-wa{background:transparent!important;color:#fff!important;border-color:rgba(255,255,255,.5)!important}
