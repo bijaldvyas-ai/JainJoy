@@ -267,3 +267,19 @@ sup{font-size:11px;font-weight:800;color:var(--rose-dark)}
   .hello{font-size:28px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- Jain wisdom of the day ---------- */
+.wisdom-sec{padding-top:20px}
+.wisdom{position:relative;max-width:860px;margin:0 auto;text-align:center;background:#FFF4D6;border:3px solid var(--ink);border-radius:34px 42px 30px 38px / 38px 30px 42px 34px;padding:46px 40px 36px;box-shadow:9px 9px 0 #F3A5B6;transform:rotate(-.6deg)}
+.wisdom::before,.wisdom::after{position:absolute;font:700 120px/1 "Kalam",cursive;color:var(--sun);opacity:.9}
+.wisdom::before{content:"“";left:22px;top:6px}
+.wisdom::after{content:"”";right:26px;bottom:-34px}
+.wq-label{display:flex;justify-content:center;align-items:center;gap:8px;font-size:30px;color:var(--rose);margin-bottom:12px;line-height:1.2}
+.wq-label .doodle{width:46px;height:36px}
+.wq-orig{margin:0 auto;max-width:680px;font:700 clamp(32px,4.8vw,50px)/1.3 "Kalam","Hind",cursive;color:var(--rose-dark)}
+.wq-roman{margin-top:10px;font:italic 600 17px var(--body);color:var(--ink-soft)}
+.wq-mean{margin:16px auto 0;max-width:640px;font:700 clamp(21px,2.6vw,27px)/1.4 var(--hand);color:var(--ink)}
+:lang(gu) .wq-mean{font-weight:400}
+.wq-src{display:inline-block;margin-top:20px;font:800 13.5px/1.3 var(--body);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:5px 14px;transform:rotate(1.5deg)}
+.wq-actions{justify-content:center;margin-top:22px}
+@media (max-width:520px){.wisdom{padding:40px 20px 30px}.wisdom::before{font-size:80px;left:10px}.wisdom::after{font-size:80px;right:12px;bottom:-24px}}
