@@ -4,6 +4,7 @@
   "description": "Complete support, so you never have to wonder what to cook every day.",
   "start_url": "./",
   "scope": "./",
+  "id": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#f6f3fb",

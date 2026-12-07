@@ -3,6 +3,17 @@
 'use strict';
 var K = {
 // navigation
+ins_title:['Install <em>JainJoy</em>','<em>JainJoy</em> इंस्टॉल करें','<em>JainJoy</em> ઇન્સ્ટૉલ કરો'],
+ins_sub:['Add it to your home screen. It opens like an app with the lotus logo, in one tap.','इसे होम स्क्रीन पर जोड़ें। कमल वाले लोगो के साथ, एक टैप में ऐप की तरह खुलेगा।','તેને હોમ સ્ક્રીન પર ઉમેરો. કમળના લોગો સાથે, એક ટૅપમાં ઍપની જેમ ખુલશે.'],
+ins_p1:['Opens in one tap','एक टैप में खुले','એક ટૅપમાં ખુલે'],
+ins_p2:['Works offline','बिना इंटरनेट चले','ઇન્ટરનેટ વગર ચાલે'],
+ins_p3:['Free, no app store','मुफ़्त, ऐप स्टोर की ज़रूरत नहीं','મફત, ઍપ સ્ટોરની જરૂર નથી'],
+ins_btn:['Install app','ऐप इंस्टॉल करें','ઍપ ઇન્સ્ટૉલ કરો'],
+ins_later:['Not now','अभी नहीं','હમણાં નહીં'],
+ins_ios1:['Tap the Share button {icon} in Safari','Safari में शेयर बटन {icon} दबाएँ','Safari માં શેર બટન {icon} દબાવો'],
+ins_ios2:['Choose <b>Add to Home Screen</b> {icon}','<b>Add to Home Screen</b> {icon} चुनें','<b>Add to Home Screen</b> {icon} પસંદ કરો'],
+ins_ios3:['Tap <b>Add</b>. JainJoy appears on your home screen.','<b>Add</b> दबाएँ। JainJoy आपकी होम स्क्रीन पर आ जाएगा।','<b>Add</b> દબાવો. JainJoy તમારી હોમ સ્ક્રીન પર આવી જશે.'],
+ins_done:['Done, I have added it','हो गया, मैंने जोड़ लिया','થઈ ગયું, મેં ઉમેરી દીધું'],
 dash_online:['Using now','अभी इस्तेमाल कर रहे','અત્યારે વાપરે છે'],
 dash_total:['Total users','कुल यूज़र','કુલ યુઝર'],
 dash_last:['Last {n}','पिछले {n}','છેલ્લા {n}'],
