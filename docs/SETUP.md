@@ -34,7 +34,7 @@ git push origin main
 git push origin main:gh-pages
 ```
 
-GitHub rebuilds the site in about a minute. The link stays https://bijaldvyas-ai.github.io/JainJoy/.
+GitHub rebuilds the site in about a minute. The link stays https://jainjoy.com/.
 
 A preview build is published under `/v2-preview/` on the same site so it can be checked before replacing the live app.
 

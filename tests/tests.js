@@ -488,7 +488,7 @@ deleteTestDb().then(function () { return JJ.boot(); }).then(function () {
   });
   test('A5', 'WhatsApp menu text', function () {
     var d = addDays(today, 3), txt = JJ.app.menuText(d);
-    var ok = ['Breakfast', 'Lunch', 'Snack', 'Dinner', 'Navkarsi', 'Chauvihar', 'bijaldvyas-ai.github.io/JainJoy'].every(function (w) { return txt.indexOf(w) >= 0; });
+    var ok = ['Breakfast', 'Lunch', 'Snack', 'Dinner', 'Navkarsi', 'Chauvihar', 'jainjoy.com'].every(function (w) { return txt.indexOf(w) >= 0; });
     return {ok: ok && txt.length < 1500, details: txt.replace(/\n/g, ' | ').slice(0, 300)};
   });
   test('A6', 'Auto refresh is switched on', function () {

@@ -607,7 +607,7 @@ function parvaIcs() {
     var m = menuFor(d), title = (r.parva ? r.parvaKeys.map(function (x) { return t(x); }).join(', ') + ' – ' + t('parva_no_veg') : t(p.aatham ? 'aatham' : 'chaudas') + ' – ' + t('pr_leafy')) + ' (JainJoy)';
     var desc = m ? MEALS.map(function (q) { var x = q === 'l' ? null : JJ.chosenMeal(m, q); return t('meal_' + q) + ': ' + (q === 'l' ? JJ.chosenItems(m).filter(function (it) { return it.id; }).map(function (it) { return rName(JJ.recipeFor(m, it.id)); }).join(', ') : x && x.id ? rName(JJ.recipeFor(m, x.id)) : '—'); }).join('\n') : '';
     var ds = d.replace(/-/g, ''), de = JJ.addDays(d, 1).replace(/-/g, '');
-    lines.push('BEGIN:VEVENT', 'UID:jainjoy-' + ds + '@bijaldvyas-ai.github.io', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', 'DTSTART;VALUE=DATE:' + ds, 'DTEND;VALUE=DATE:' + de,
+    lines.push('BEGIN:VEVENT', 'UID:jainjoy-' + ds + '@jainjoy.com', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', 'DTSTART;VALUE=DATE:' + ds, 'DTEND;VALUE=DATE:' + de,
       'SUMMARY:' + esc2(title), 'DESCRIPTION:' + esc2(desc), 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc2(t('tomorrow') + ': ' + title), 'TRIGGER:-PT5H', 'END:VALARM', 'END:VEVENT');
   }
   lines.push('END:VCALENDAR');
@@ -730,7 +730,7 @@ function statusPill(st) { return st === 'hist' ? '<span class="status-pill st-hi
 function qMeaning(q) { return LANG === 'hi' ? q.hi : LANG === 'gu' ? q.gu : q.en; }
 function qTheme(q) { var th = JJ.WISDOM_THEMES[q.theme] || [q.theme]; return th[LANG === 'hi' ? 1 : LANG === 'gu' ? 2 : 0] || th[0]; }
 function wisdomText(q) {
-  return '\u{1FAB7} ' + t('wisdom_title') + '\n\n“' + qMeaning(q) + '”\n— ' + q.src + '\n\nhttps://bijaldvyas-ai.github.io/JainJoy/?s=wa';
+  return '\u{1FAB7} ' + t('wisdom_title') + '\n\n“' + qMeaning(q) + '”\n— ' + q.src + '\n\nhttps://jainjoy.com/?s=wa';
 }
 /* one line: the teaching in the app's language, then a small source */
 function wisdomBody(q) {
@@ -878,7 +878,7 @@ function menuText(iso) {
   });
   festiveFor(iso).forEach(function (f) { s += '🪔 ' + t(f.k) + ': ' + f.special.concat(f.nasto).map(function (id) { return rName(JJ.catalog.byId[id]); }).join(', ') + '\n'; });
   var tm = JJ.timings(p, {navkarsi: P.navkarsi, chauvihar: P.chauvihar});
-  s += '\n' + t('navkarsi') + ' ' + hm(tm.navkarsi) + ' · ' + t('chauvihar') + ' ' + hm(tm.chauvihar) + '\n\nhttps://bijaldvyas-ai.github.io/JainJoy/?s=wa';
+  s += '\n' + t('navkarsi') + ' ' + hm(tm.navkarsi) + ' · ' + t('chauvihar') + ' ' + hm(tm.chauvihar) + '\n\nhttps://jainjoy.com/?s=wa';
   return s;
 }
 /* WhatsApp: the phone's share sheet where available, otherwise WhatsApp's own link */
@@ -1222,7 +1222,7 @@ function listText(groups) {
   sp.buy.forEach(function (g) { s += '\n🛒 ' + t('grp_' + g.group) + '\n'; g.items.forEach(function (it) { s += line(it); }); });
   // pantry staples are not bought, but listed so the family can check the stock is enough
   if (sp.home.length) { s += '\n🏠 ' + t('pantry_at_home', {n: sp.home.length}) + '\n'; sp.home.forEach(function (it) { s += line(it); }); }
-  return s + '\nhttps://bijaldvyas-ai.github.io/JainJoy/?s=wa';
+  return s + '\nhttps://jainjoy.com/?s=wa';
 }
 
 /* ---------------- Choghadiya ---------------- */
@@ -1545,7 +1545,7 @@ setInterval(function () {
 }, 30000);
 
 /* invite friends: a personal link; each friend who joins adds 7 free days (up to 28) */
-function inviteLink() { var u = JJ.account.user || {}; return 'https://bijaldvyas-ai.github.io/JainJoy/' + (u.ref_code ? '?ref=' + u.ref_code : ''); }
+function inviteLink() { var u = JJ.account.user || {}; return 'https://jainjoy.com/' + (u.ref_code ? '?ref=' + u.ref_code : ''); }
 function viewInvite() {
   var u = JJ.account.user || {};
   var b = '<div class="hero-brand" style="margin-top:6px">' + lotus(56) + '<h1 class="h1" style="font-size:24px">' + esc(t('invite_title')) + '</h1><p class="sub" style="margin:0">' + esc(t('invite_sub')) + '</p></div>' +

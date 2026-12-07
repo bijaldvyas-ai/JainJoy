@@ -1,7 +1,7 @@
 JainJoy 2.0 - Jain Meal Planner
 ===============================
 
-Live app:  https://bijaldvyas-ai.github.io/JainJoy/
+Live app:  https://jainjoy.com/
 Tests:     open tests/index.html on any web server
 
 What is inside
