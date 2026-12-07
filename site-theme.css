@@ -343,3 +343,21 @@ sup{font-size:11px;font-weight:800;color:var(--rose-dark)}
   .note,.box,.bk-fig,.bk-belief{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .bk-fig.wide{max-width:150mm;margin:10px auto 0}
 }
+
+/* ---------- contact & socials (footer) ---------- */
+.contact{max-width:520px;margin:0 auto 34px;padding:26px 24px 22px;background:#fff;border:2.5px solid var(--ink);border-radius:var(--wobble);box-shadow:6px 6px 0 var(--sage-soft);transform:rotate(-.6deg)}
+.contact-h{font-size:30px;margin-bottom:10px;color:var(--ink)}
+.mail{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--rose-dark);text-decoration:none;padding:8px 18px;border-radius:999px;background:#FFF0C7;border:2px solid var(--ink)}
+.mail svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mail:hover{background:var(--sun-soft)}
+.follow{margin:18px 0 10px;font:700 24px/1.2 "Caveat",cursive;color:var(--ink)}
+.socials{display:flex;justify-content:center;gap:16px}
+.soc{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:2.5px solid var(--ink);color:#fff;box-shadow:3px 3px 0 var(--ink);transition:transform .15s}
+.soc svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.soc-instagram{background:linear-gradient(45deg,#F9B233,#E4405F 45%,#8E3BB8)}
+.soc-youtube{background:#E62117}
+.soc-linkedin{background:#0A66C2}
+a.soc:hover{transform:translateY(-3px) rotate(-4deg)}
+.soc.soon{opacity:.55;box-shadow:none;cursor:default}
+.soc-soon{font-size:13.5px;margin-top:12px;color:var(--ink-soft)}
+.mail:focus-visible,a.soc:focus-visible{outline:3px solid var(--sky,#5BA8E0);outline-offset:3px}
