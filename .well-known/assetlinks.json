@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.jainjoy.app",
+        "sha256_cert_fingerprints": ["E0:B1:F0:EA:C5:B7:B2:6C:75:2C:2E:26:65:A9:11:D8:5C:B6:51:9D:51:D5:D2:F5:42:AE:E0:57:5C:F8:10:B8"]
+      }
+    }]
