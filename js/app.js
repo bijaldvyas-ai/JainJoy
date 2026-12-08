@@ -1669,7 +1669,7 @@ function viewVisitors() {
     b += '<p class="fine">' + esc(t('vis_privacy')) + '</p>';
   }
   b += '<div class="row" style="gap:8px;justify-content:center;margin:12px 0"><button class="btn small" data-a="visrefresh">↻ ' + esc(t('vis_refresh')) + '</button><button class="btn small" data-a="push" data-v="chpw">🔑 ' + esc(t('chpw_title')) + '</button><button class="btn small" data-a="ownerout">' + esc(t('acc_logout')) + '</button></div>';
-  return backBar(t('vis_title')) + '<main class="scroll gx" id="scroll">' + b + '</main>';
+  return backBar(t('vis_title'), '', '<button class="btn small" data-a="push" data-v="chpw" style="margin-left:auto;white-space:nowrap">🔑 ' + esc(t('chpw_title')) + '</button>') + '<main class="scroll gx" id="scroll">' + b + '</main>';
 }
 function ownerSubmit() {
   var a = ui.acc; if (a.busy) return;
