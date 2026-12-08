@@ -172,18 +172,14 @@ JJ.account = {
       });
     });
   },
-  /* change your own password: checks the current one first, then sets the new one */
-  changePassword: function (oldPw, newPw) {
+  /* change your own password while signed in: only the new one is needed */
+  changePassword: function (newPw) {
     if (!sb || !me) return Promise.resolve({errors: [{field: '', key: 'acc_err_offline'}]});
-    var e = [];
-    if (!oldPw) e.push({field: 'old', key: 'acc_err_pw_empty'});
-    if (!newPw) e.push({field: 'new', key: 'acc_err_pw_empty'});
-    else if (newPw.length < 8 || !/[A-Za-z]/.test(newPw) || !/[0-9]/.test(newPw)) e.push({field: 'new', key: 'acc_err_pw_weak'});
-    else if (newPw === oldPw) e.push({field: 'new', key: 'chpw_same'});
-    if (e.length) return Promise.resolve({errors: e});
-    return sb.auth.signInWithPassword({email: emailFor(cleanPhone(me.phone)), password: oldPw}).then(function (r) {
-      if (r.error) return {errors: [{field: 'old', key: /invalid/i.test(r.error.message) ? 'chpw_wrong_old' : errKey(r.error)}]};
-      return sb.auth.updateUser({password: newPw}).then(function (u) { return u.error ? {errors: [{field: 'new', key: errKey(u.error)}]} : {ok: true}; });
+    if (!newPw) return Promise.resolve({errors: [{field: 'new', key: 'acc_err_pw_empty'}]});
+    if (newPw.length < 8 || !/[A-Za-z]/.test(newPw) || !/[0-9]/.test(newPw)) return Promise.resolve({errors: [{field: 'new', key: 'acc_err_pw_weak'}]});
+    return sb.auth.updateUser({password: newPw}).then(function (u) {
+      if (u.error) return {errors: [{field: /different|same/i.test(u.error.message) ? 'new' : '', key: /different|same/i.test(u.error.message) ? 'chpw_same' : errKey(u.error)}]};
+      return {ok: true};
     }, function () { return {errors: [{field: '', key: 'acc_err_offline'}]}; });
   },
   signOut: function () { if (!sb) return Promise.resolve(); return sb.auth.signOut().then(function () { me = null; admin = false; clearInterval(seenT); try { localStorage.removeItem(CACHE_KEY); } catch (e) {} }); },

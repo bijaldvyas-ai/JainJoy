@@ -1558,7 +1558,7 @@ function viewChangePw() {
   var b = '<form id="chpw-form" class="card glass" novalidate>' +
     '<p class="fine" style="margin-top:0">' + esc(t('acc_signed_in', {phone: u.phone || ''})) + '</p>' +
     (g ? '<div class="alert" role="alert">' + esc(t(g.key)) + '</div>' : '') +
-    fld('old', 'chpw_old', 'current-password') + fld('new', 'chpw_new', 'new-password') +
+    fld('new', 'chpw_new', 'new-password') +
     '<p class="fine" style="margin:-4px 0 8px">' + esc(t('acc_pw_rule')) + '</p>' + fld('confirm', 'acc_confirm', 'new-password') +
     '<button class="btn primary" type="submit" style="width:100%"' + (c.busy ? ' disabled' : '') + '>' + esc(t(c.busy ? 'chpw_saving' : 'chpw_save')) + '</button></form>';
   return backBar(t('chpw_title')) + '<main class="scroll gx" id="scroll">' + b + '</main>';
@@ -1566,10 +1566,10 @@ function viewChangePw() {
 function chpwSubmit() {
   var c = ui.chpw || (ui.chpw = {errs: [], busy: false});
   if (c.busy) return;
-  var v = function (id) { return (document.getElementById('chpw-' + id) || {}).value || ''; }, o = v('old'), n = v('new'), cf = v('confirm');
+  var v = function (id) { return (document.getElementById('chpw-' + id) || {}).value || ''; }, n = v('new'), cf = v('confirm');
   if (n && cf !== n) { c.errs = [{field: 'confirm', key: 'acc_err_confirm_match'}]; render(); return; }
   c.busy = true; c.errs = []; render();
-  JJ.account.changePassword(o, n).then(function (r) {
+  JJ.account.changePassword(n).then(function (r) {
     c.busy = false;
     if (r.ok) { ui.chpw = null; stack.pop(); render(); toast(t('chpw_done')); return; }
     c.errs = r.errors || [{field: '', key: 'acc_err_generic'}]; render();
