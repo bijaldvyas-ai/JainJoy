@@ -172,6 +172,20 @@ JJ.account = {
       });
     });
   },
+  /* change your own password: checks the current one first, then sets the new one */
+  changePassword: function (oldPw, newPw) {
+    if (!sb || !me) return Promise.resolve({errors: [{field: '', key: 'acc_err_offline'}]});
+    var e = [];
+    if (!oldPw) e.push({field: 'old', key: 'acc_err_pw_empty'});
+    if (!newPw) e.push({field: 'new', key: 'acc_err_pw_empty'});
+    else if (newPw.length < 8 || !/[A-Za-z]/.test(newPw) || !/[0-9]/.test(newPw)) e.push({field: 'new', key: 'acc_err_pw_weak'});
+    else if (newPw === oldPw) e.push({field: 'new', key: 'chpw_same'});
+    if (e.length) return Promise.resolve({errors: e});
+    return sb.auth.signInWithPassword({email: emailFor(cleanPhone(me.phone)), password: oldPw}).then(function (r) {
+      if (r.error) return {errors: [{field: 'old', key: /invalid/i.test(r.error.message) ? 'chpw_wrong_old' : errKey(r.error)}]};
+      return sb.auth.updateUser({password: newPw}).then(function (u) { return u.error ? {errors: [{field: 'new', key: errKey(u.error)}]} : {ok: true}; });
+    }, function () { return {errors: [{field: '', key: 'acc_err_offline'}]}; });
+  },
   signOut: function () { if (!sb) return Promise.resolve(); return sb.auth.signOut().then(function () { me = null; admin = false; clearInterval(seenT); try { localStorage.removeItem(CACHE_KEY); } catch (e) {} }); },
   /* true once an account has been used on this phone: Sign In is shown first from then on */
   get hasAccountHere() { try { return localStorage.getItem('jainjoy.hasAccount') === '1'; } catch (e) { return false; } },

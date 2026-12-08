@@ -469,7 +469,7 @@ function render() {
   else if (locked()) body = viewPaywall(false); // trial over and not paid: only the subscription page
   else if (!P) body = viewProfile(true);
   else if (top) body = ({day: viewDayPushed, recipe: viewRecipe, thali: viewThali, profile: function () { return viewProfile(false); }, library: viewLibrary, glossary: viewGlossary,
-    admin: viewAdmin, edit: viewEdit, about: viewAbout, glists: viewSavedLists, glist: viewSavedList, pantry: viewPantry, account: viewAccount, subscribe: function () { return viewPaywall(true); }, legal: viewLegal, wisdom: viewWisdom, invite: viewInvite, visitors: viewVisitors})[top.k](top);
+    admin: viewAdmin, edit: viewEdit, about: viewAbout, glists: viewSavedLists, glist: viewSavedList, pantry: viewPantry, account: viewAccount, subscribe: function () { return viewPaywall(true); }, legal: viewLegal, chpw: viewChangePw, wisdom: viewWisdom, invite: viewInvite, visitors: viewVisitors})[top.k](top);
   else body = tab === 'today' ? viewToday() : tab === 'explore' ? viewExplore() : tab === 'cal' ? viewCal() : tab === 'pan' ? viewPan() : tab === 'chog' ? viewChog() : tab === 'pk' ? viewPachkhan() : tab === 'shop' ? viewShop() : viewProfileHome();
   var view = !P ? 'onb' : top ? top.k : tab, hasNav = P && !gate && !locked() && JJ.account.known;
   app.innerHTML = '<div class="phone' + (hasNav ? ' has-nav' : '') + '" data-view="' + view + '">' + withCredit(body) + (P && !gate && !locked() && JJ.account.known ? tabbar() : '') + sheetHTML() + '</div>';
@@ -1290,6 +1290,7 @@ function accountCard() {
     return '<div class="card glass acc-card"><span class="ficon">👤</span><span class="mtxt grow"><b>' + esc(u.name || '') + '</b><small>' + esc(t('acc_signed_in', {phone: u.phone || ''})) + '</small><small class="plan-line">' + esc(plan) + '</small></span><button class="btn small" data-a="logout">' + esc(t('acc_logout')) + '</button>' +
       '<div class="acc-actions">' + (a.state === 'trial' || a.state === 'paid' ? '<button class="btn small primary" data-a="push" data-v="subscribe">' + esc(t(a.state === 'paid' ? 'sub_manage' : 'subscribe_short', {price: rupees(JJ.CONFIG.price)})) + '</button>' : '') +
       (a.state !== 'admin' ? '<button class="btn small" data-a="push" data-v="invite">🎁 ' + esc(t('invite_title')) + '</button>' : '') +
+      '<button class="btn small" data-a="push" data-v="chpw">🔑 ' + esc(t('chpw_title')) + '</button>' +
       (installEvt ? '<button class="btn small" data-a="install">📲 ' + esc(t('install_app')) + '</button>' : '') + '</div>' +
       '<p class="fine legal-links"><button class="linkbtn" data-a="legal" data-v="privacy">' + esc(t('legal_privacy')) + '</button> · <button class="linkbtn" data-a="legal" data-v="terms">' + esc(t('legal_terms')) + '</button> · <button class="linkbtn" data-a="legal" data-v="refund">' + esc(t('legal_refund')) + '</button>' +
       (a.state !== 'admin' ? ' · <button class="linkbtn danger-link" data-a="deleteme">' + esc(t('delete_account')) + '</button>' : '') + '</p></div>';
@@ -1546,6 +1547,34 @@ setInterval(function () {
 
 /* invite friends: a personal link; each friend who joins adds 7 free days (up to 28) */
 function inviteLink() { var u = JJ.account.user || {}; return 'https://jainjoy.com/' + (u.ref_code ? '?ref=' + u.ref_code : ''); }
+/* change password (any signed-in person, the owner too) */
+function viewChangePw() {
+  var c = ui.chpw || (ui.chpw = {errs: [], busy: false});
+  function fld(id, label, auto) {
+    var e = c.errs.filter(function (x) { return x.field === id; })[0];
+    return '<label class="field"><span class="flabel">' + esc(t(label)) + '</span><input class="input' + (e ? ' bad' : '') + '" id="chpw-' + id + '" type="password" autocomplete="' + auto + '">' + (e ? '<small class="ferr" role="alert">' + esc(t(e.key)) + '</small>' : '') + '</label>';
+  }
+  var g = c.errs.filter(function (x) { return !x.field; })[0], u = JJ.account.user || {};
+  var b = '<form id="chpw-form" class="card glass" novalidate>' +
+    '<p class="fine" style="margin-top:0">' + esc(t('acc_signed_in', {phone: u.phone || ''})) + '</p>' +
+    (g ? '<div class="alert" role="alert">' + esc(t(g.key)) + '</div>' : '') +
+    fld('old', 'chpw_old', 'current-password') + fld('new', 'chpw_new', 'new-password') +
+    '<p class="fine" style="margin:-4px 0 8px">' + esc(t('acc_pw_rule')) + '</p>' + fld('confirm', 'acc_confirm', 'new-password') +
+    '<button class="btn primary" type="submit" style="width:100%"' + (c.busy ? ' disabled' : '') + '>' + esc(t(c.busy ? 'chpw_saving' : 'chpw_save')) + '</button></form>';
+  return backBar(t('chpw_title')) + '<main class="scroll gx" id="scroll">' + b + '</main>';
+}
+function chpwSubmit() {
+  var c = ui.chpw || (ui.chpw = {errs: [], busy: false});
+  if (c.busy) return;
+  var v = function (id) { return (document.getElementById('chpw-' + id) || {}).value || ''; }, o = v('old'), n = v('new'), cf = v('confirm');
+  if (n && cf !== n) { c.errs = [{field: 'confirm', key: 'acc_err_confirm_match'}]; render(); return; }
+  c.busy = true; c.errs = []; render();
+  JJ.account.changePassword(o, n).then(function (r) {
+    c.busy = false;
+    if (r.ok) { ui.chpw = null; stack.pop(); render(); toast(t('chpw_done')); return; }
+    c.errs = r.errors || [{field: '', key: 'acc_err_generic'}]; render();
+  });
+}
 function viewInvite() {
   var u = JJ.account.user || {};
   var b = '<div class="hero-brand" style="margin-top:6px">' + lotus(56) + '<h1 class="h1" style="font-size:24px">' + esc(t('invite_title')) + '</h1><p class="sub" style="margin:0">' + esc(t('invite_sub')) + '</p></div>' +
@@ -1639,7 +1668,7 @@ function viewVisitors() {
     }).join('') : '<p class="fine">' + esc(t('vis_none')) + '</p>') + '</section>';
     b += '<p class="fine">' + esc(t('vis_privacy')) + '</p>';
   }
-  b += '<div class="row" style="gap:8px;justify-content:center;margin:12px 0"><button class="btn small" data-a="visrefresh">↻ ' + esc(t('vis_refresh')) + '</button><button class="btn small" data-a="ownerout">' + esc(t('acc_logout')) + '</button></div>';
+  b += '<div class="row" style="gap:8px;justify-content:center;margin:12px 0"><button class="btn small" data-a="visrefresh">↻ ' + esc(t('vis_refresh')) + '</button><button class="btn small" data-a="push" data-v="chpw">🔑 ' + esc(t('chpw_title')) + '</button><button class="btn small" data-a="ownerout">' + esc(t('acc_logout')) + '</button></div>';
   return backBar(t('vis_title')) + '<main class="scroll gx" id="scroll">' + b + '</main>';
 }
 function ownerSubmit() {
@@ -2156,6 +2185,7 @@ app.addEventListener('submit', function (e) {
   if (e.target.id === 'pay-form') submitPay();
   if (e.target.id === 'settings-form') saveSettingsForm();
   if (e.target.id === 'owner-form') ownerSubmit();
+  if (e.target.id === 'chpw-form') chpwSubmit();
   if (e.target.dataset && e.target.dataset.map != null) {
     var qi = +e.target.dataset.map, q = JJ.db.get('meta', 'ing_reviews') || {key: 'ing_reviews', names: []}, name = q.names[qi], val = (document.getElementById('map-' + qi).value || '').trim();
     var id = JJ.ING[val] ? val : JJ.resolveIngredient(val);

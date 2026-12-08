@@ -3,6 +3,14 @@
 'use strict';
 var K = {
 // navigation
+chpw_title:['Change password','पासवर्ड बदलें','પાસવર્ડ બદલો'],
+chpw_old:['Current password','मौजूदा पासवर्ड','હાલનો પાસવર્ડ'],
+chpw_new:['New password','नया पासवर्ड','નવો પાસવર્ડ'],
+chpw_save:['Save new password','नया पासवर्ड सेव करें','નવો પાસવર્ડ સેવ કરો'],
+chpw_saving:['Saving…','सेव हो रहा है…','સેવ થઈ રહ્યું છે…'],
+chpw_done:['Password changed. Use the new one next time you sign in.','पासवर्ड बदल गया। अगली बार नए पासवर्ड से साइन इन करें।','પાસવર્ડ બદલાઈ ગયો. હવે પછી નવા પાસવર્ડથી સાઇન ઇન કરો.'],
+chpw_wrong_old:['The current password is not correct.','मौजूदा पासवर्ड सही नहीं है।','હાલનો પાસવર્ડ સાચો નથી.'],
+chpw_same:['The new password must be different from the current one.','नया पासवर्ड मौजूदा पासवर्ड से अलग होना चाहिए।','નવો પાસવર્ડ હાલના પાસવર્ડથી અલગ હોવો જોઈએ.'],
 ins_title:['Install <em>JainJoy</em>','<em>JainJoy</em> इंस्टॉल करें','<em>JainJoy</em> ઇન્સ્ટૉલ કરો'],
 ins_sub:['Add it to your home screen. It opens like an app with the lotus logo, in one tap.','इसे होम स्क्रीन पर जोड़ें। कमल वाले लोगो के साथ, एक टैप में ऐप की तरह खुलेगा।','તેને હોમ સ્ક્રીન પર ઉમેરો. કમળના લોગો સાથે, એક ટૅપમાં ઍપની જેમ ખુલશે.'],
 ins_p1:['Opens in one tap','एक टैप में खुले','એક ટૅપમાં ખુલે'],
