@@ -1,0 +1,22 @@
+{
+  "name": "jainjoy-ios",
+  "version": "1.0.0",
+  "description": "JainJoy iPhone app",
+  "scripts": {
+    "build": "sh build-www.sh",
+    "sync": "npx cap sync ios"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0",
+    "@capacitor/local-notifications": "^9.0.0",
+    "@capacitor/splash-screen": "^9.0.2",
+    "astronomy-engine": "^2.1.19"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0"
+  }
+}
