@@ -715,3 +715,57 @@ details.fold[open] .fold-chev{transform:rotate(90deg)}
 .news-row{width:100%;display:flex;align-items:center;gap:12px;padding:8px 2px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer}
 .news-row:last-child{border-bottom:0}
 .news-row small{display:block;color:var(--muted);font-weight:600}
+
+/* ===================== 3D depth layer (Dec 2026) =====================
+   Same colours and layout; adds raised cards, pressable buttons, plates with depth and a floating tab bar.
+   To switch it off, delete this block. */
+:root{
+  --d3-hi:rgba(255,255,255,.95);
+  --d3-lo:rgba(43,42,110,.16);
+  --d3-card:0 1px 0 var(--d3-hi) inset,0 -2px 0 rgba(43,42,110,.05) inset,0 2px 3px rgba(43,42,110,.08),0 10px 22px -10px rgba(43,42,110,.30),0 22px 40px -28px rgba(43,42,110,.35);
+  --d3-btn:0 1px 0 var(--d3-hi) inset,0 -3px 0 rgba(43,42,110,.10) inset,0 3px 0 rgba(43,42,110,.12),0 8px 16px -8px rgba(43,42,110,.35);
+  --d3-sheen:rgba(255,255,255,.55);--d3-sheen2:rgba(255,255,255,.7);--d3-emb:rgba(255,255,255,.8);
+  --d3-press:0 2px 6px rgba(43,42,110,.22) inset,0 1px 0 rgba(43,42,110,.06);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--d3-hi:rgba(255,255,255,.08);--d3-lo:rgba(0,0,0,.5);--d3-sheen:rgba(255,255,255,.035);--d3-sheen2:rgba(255,255,255,.06);--d3-emb:rgba(0,0,0,.6)}}
+:root[data-theme="dark"]{--d3-hi:rgba(255,255,255,.08);--d3-lo:rgba(0,0,0,.5);--d3-sheen:rgba(255,255,255,.035);--d3-sheen2:rgba(255,255,255,.06);--d3-emb:rgba(0,0,0,.6)}
+
+/* raised cards with a soft top light and layered shadow */
+.card,.glass,.meal,.lrow,.titem,.tcard,.calwrap,.gsec,.about,.frow,.opt-card{box-shadow:var(--d3-card)!important;border-color:var(--line)}
+.meal,.lrow,.titem,.opt-card{background-image:linear-gradient(180deg,var(--d3-sheen),transparent 55%)}
+.meal,.lrow,.titem,.special,.opt-card{transition:transform .18s cubic-bezier(.2,.8,.3,1.2),box-shadow .18s}
+.meal:hover,.lrow:hover,.titem:hover{transform:translateY(-2px)}
+.meal:active,.lrow:active,.titem:active,.opt-card:active{transform:translateY(2px) scale(.99)!important;box-shadow:var(--d3-press)!important}
+
+/* the dish plates sit up off the card like real plates */
+.plate,.dish{filter:drop-shadow(0 6px 6px rgba(43,42,110,.22)) drop-shadow(0 2px 1px rgba(43,42,110,.12))}
+.meal .plate{transform:perspective(300px) rotateX(10deg);transition:transform .25s}
+.meal:hover .plate{transform:perspective(300px) rotateX(0deg) translateY(-2px)}
+
+/* buttons: raised, and they press in when tapped */
+.btn,.gbtn,.opt,.chip,.icon-btn,.sheet .row button,.lang-chip,.seg{box-shadow:var(--d3-btn);background-image:linear-gradient(180deg,var(--d3-sheen2),transparent)}
+.btn:active,.gbtn:active,.opt:active,.chip:active,.icon-btn:active,.sheet .row button:active{transform:translateY(2px);box-shadow:var(--d3-press)}
+.btn.primary,.btn-primary,.sheet .row .go,.chip[aria-pressed="true"],.opt[aria-pressed="true"]{background-image:linear-gradient(180deg,rgba(255,255,255,.28),rgba(0,0,0,.08));box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 -3px 0 rgba(0,0,0,.18) inset,0 4px 0 color-mix(in srgb,var(--crimson) 70%,#000),0 10px 18px -8px color-mix(in srgb,var(--crimson) 70%,transparent)}
+.btn.primary:active,.btn-primary:active,.sheet .row .go:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--crimson) 70%,#000),0 2px 6px rgba(0,0,0,.25) inset}
+.btn.wa,.gbtn.wa{box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 -3px 0 rgba(0,0,0,.15) inset,0 4px 0 #179c4a,0 10px 18px -8px rgba(37,211,102,.6)}
+.seg button[aria-pressed="true"]{box-shadow:var(--d3-btn)}
+
+/* day strip: selected day pops out */
+.dstrip button{box-shadow:var(--d3-btn);transition:transform .18s}
+.dstrip button[aria-selected="true"],.dstrip button[aria-current]{transform:translateY(-3px);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 -3px 0 rgba(0,0,0,.18) inset,0 5px 0 color-mix(in srgb,var(--crimson) 65%,#000),0 14px 22px -10px color-mix(in srgb,var(--crimson) 75%,transparent)}
+
+/* wisdom card and today's special get more depth */
+.wisdom-card{box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 -3px 0 rgba(217,120,0,.10) inset,0 12px 26px -12px rgba(217,120,0,.45)!important}
+.special{box-shadow:0 18px 34px -14px rgba(120,40,0,.55),0 4px 0 rgba(120,40,0,.25)}
+.special:active{transform:translateY(3px) scale(.995)}
+
+/* floating tab bar */
+.tabbar{margin:0 10px calc(10px + env(safe-area-inset-bottom,0px));border:1px solid var(--line);border-radius:24px;box-shadow:0 1px 0 var(--d3-hi) inset,0 -8px 24px -12px rgba(43,42,110,.25),0 14px 30px -12px rgba(43,42,110,.45)}
+.tab[aria-current="page"] .pill{box-shadow:0 1px 0 var(--d3-hi) inset,0 3px 8px -2px color-mix(in srgb,var(--crimson) 45%,transparent);transform:translateY(-2px)}
+.tab .pill{transition:transform .2s}
+
+/* headings get a soft embossed shadow */
+.h1,.sheet h2{text-shadow:0 1px 0 var(--d3-emb),0 3px 8px rgba(43,42,110,.15)}
+
+/* respect people who turn motion off */
+@media (prefers-reduced-motion: reduce){.meal,.lrow,.titem,.plate,.tab .pill{transition:none!important}.meal:hover,.lrow:hover,.titem:hover{transform:none}}
