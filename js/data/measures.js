@@ -6,7 +6,7 @@
 var K = {};
 function set(g, ids) { ids.split(' ').forEach(function (id) { K[id] = g; }); }
 set(75, 'atta bhakriatta maida jowar bajra ragi makai riceflour besan handvoflour');
-set(110, 'rava dalia sevai');
+set(110, 'rava dalia sevai'); set(90, 'pasta'); set(70, 'noodles'); set(100, 'cornflour');
 set(125, 'rice basmati bajragrain samo rajgira moongdal moongchilka moong toor chanadal masoor urad wholeurad rajma chole kalachana chawla matki val');
 set(45, 'poha'); set(20, 'mamra'); set(60, 'oats'); set(15, 'makhana');
 set(150, 'milk cream water curd'); set(90, 'paneer'); set(100, 'khoya almonds cashews');

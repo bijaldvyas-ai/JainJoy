@@ -42,6 +42,7 @@ JJ.SYNONYMS = {
   coriander:['coriander leaves','cilantro','kothmir','kothimbir','dhania patta','हरा धनिया','कोथिंबीर','કોથમીર'], curry:['curry leaves','kadi patta','mitho limdo','कढ़ी पत्ता','कढीपत्ता','મીઠો લીમડો'],
   mint:['mint','pudina','phudino','पुदीना','ફુદીનો'], suva:['dill','suva','shepu','सोआ','शेपू','સુવા'], chawli:['amaranth leaves','chawli','tandalja','chaulai','चौलाई','તાંદળજો'],
   sarson:['mustard greens','sarson saag','सरसों का साग'], kasurimethi:['kasuri methi','dried fenugreek leaves','कसूरी मेथी','કસૂરી મેથી'],
+  pasta:['pasta','penne','macaroni','fusilli','spaghetti','पास्ता','પાસ્તા'], noodles:['noodles','hakka noodles','chowmein','नूडल्स','નૂડલ્સ'], cornflour:['cornflour','corn starch','cornstarch','कॉर्नफ्लोर','કોર્નફ્લોર'], oregano:['oregano','mixed herbs','italian seasoning','ओरेगैनो','ઓરેગાનો'],
   coconut:['fresh coconut','grated coconut','nariyal','naral','नारियल','ओला नारळ','લીલું નાળિયેર'], paneer:['paneer','cottage cheese','chhena','पनीर','પનીર'],
   curd:['curd','dahi','yogurt','yoghurt','दही','दहीं','દહીં'], besan:['besan','gram flour','chickpea flour','chana atta','बेसन','ચણાનો લોટ'],
   atta:['wheat flour','atta','gehun ka atta','kanik','गेहूं का आटा','કણક','ઘઉંનો લોટ'], toor:['toor dal','tuvar dal','arhar dal','pigeon pea','तुअर दाल','अरहर','તુવેર દાળ']

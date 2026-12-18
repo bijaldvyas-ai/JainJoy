@@ -199,6 +199,9 @@ function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^=
    A real photo wins when one is listed here: PHOTOS['recipe_id'] = 'img/recipes/recipe_id.webp' */
 var PHOTOS = {};
 var DISH_RULES = [
+  ['upma', /pasta|noodles|chow ?mein/],
+  ['idli', /momo|sushi/],
+  ['fritter', /manchurian|spring roll|vada pav/],
   ['drink', /doodh|ragi malt|jaljeera|panna\b/],
   ['sweetbowl', /kheer \(small cup\)/],
   ['sweet', /laddoo|ladoo|ladu|goli|revdi|til papdi|bites\b|\bpak\b|chikki/],
