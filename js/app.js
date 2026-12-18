@@ -2012,8 +2012,19 @@ function exResults(q) {
     .map(function (id) { return '<button class="lrow" data-a="addex" data-v="' + id + '"><span class="mtxt grow"><b>' + esc(ingName(id)) + '</b></span>' + ic('plus') + '</button>'; }).join('');
 }
 
+/* ---------------- what's new: a one-time pop-up when new recipes are added ----------------
+   Change NEWS.key and NEWS.ids whenever a batch of recipes is added; everyone who already has a plan sees it once. */
+var NEWS = {key: '2026-12-18', ids: ['d110','d109','s078','s073','d107','d105','s080','s079','d106','s075','s076','s077','d108','d111','d112','d113','s081','s082','s083','s074']};
+function newsSeen() { try { return localStorage.getItem('jainjoy.news') === NEWS.key; } catch (e) { return true; } }
+function markNewsSeen() { try { localStorage.setItem('jainjoy.news', NEWS.key); } catch (e) {} }
+function newsSheetHTML() {
+  var list = NEWS.ids.map(function (id) { return JJ.catalog.byId[id]; }).filter(Boolean);
+  var rows = list.map(function (r) { return '<button class="lrow news-row" data-a="newsopen" data-id="' + r.id + '">' + plate(r, 44) + '<span class="mtxt grow"><b>' + esc(rName(r)) + '</b><small>' + esc(t('meal_' + r.meal)) + '</small></span>' + ic('next', 'chev') + '</button>'; }).join('');
+  return '<div class="scrim" data-a="sheetclose"><div class="sheet gx news-sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" data-stop="1"><h2 id="sh-t">🎉 ' + esc(t('news_title', {n: list.length})) + '</h2><p>' + esc(t('news_sub')) + '</p><div class="news-list">' + rows + '</div><div class="row"><button data-a="sheetclose">' + esc(t('news_later')) + '</button><button class="go" data-a="newsexplore">' + esc(t('news_explore')) + '</button></div></div></div>';
+}
 /* ---------------- sheet ---------------- */
 function sheetHTML() {
+  if (sheet === 'news') return newsSheetHTML();
   if (sheet !== 'reset') return '';
   return '<div class="scrim" data-a="sheetclose"><div class="sheet gx" role="dialog" aria-modal="true" aria-labelledby="sh-t" data-stop="1"><h2 id="sh-t">' + esc(t('reset_q')) + '</h2><p>' + esc(t('reset_text')) + '</p><div class="row"><button data-a="sheetclose">' + esc(t('cancel')) + '</button><button class="go" data-a="resetdo">' + esc(t('reset')) + '</button></div></div></div>';
 }
@@ -2140,7 +2151,9 @@ app.addEventListener('click', function (e) {
       P = Object.assign({}, draft, keep); delete P.cuisineSet; applyProfileChange(); JJ.account.saveProfile(P); draft = null; openField = null; stack.pop(); render(); toast(t('saved_from_tomorrow')); break;
     }
     case 'resetask': sheet = 'reset'; render(); break;
-    case 'sheetclose': sheet = null; render(); break;
+    case 'sheetclose': if (sheet === 'news') markNewsSeen(); sheet = null; render(); break;
+    case 'newsopen': markNewsSeen(); sheet = null; stack.push({k: 'recipe', id: el.dataset.id}); render(); break;
+    case 'newsexplore': markNewsSeen(); sheet = null; stack = []; tab = 'explore'; render(); break;
     case 'resetdo': ['profiles', 'daily_menus', 'monthly_menus', 'grocery_lists', 'menu_history'].forEach(function (s) { JJ.db.clear(s); }); JJ.db.put('meta', {key: 'frozen', upto: null}); JJ.db.put('meta', {key: 'ticks', v: {}});
       P = null; draft = null; sheet = null; stack = []; tab = 'today'; previewCache.clear(); render(); break;
     case 'export': exportData(); break;
@@ -2280,6 +2293,7 @@ JJ.boot = function () {
     try { LANG = (P && P.lang) || localStorage.getItem('jainjoy.lang') || phoneLang(); } catch (e) { LANG = (P && P.lang) || 'en'; }
     if (P && !P.obsProfile) { P.obsProfile = 'strict'; P.parvaFruit = false; JJ.app.applyProfileChange(); }
     if (P) { lastDay = today(); freezeHistory(); maybeEveningReminder(); }
+    if (P && !newsSeen() && !sheet) sheet = 'news'; else if (!P) markNewsSeen();
     render();
     try { if (localStorage.getItem('jainjoy.owner') === '1') JJ.account.ownerMode(); } catch (e) {}
     JJ.account.init(function () { render(); }); // optional customer account (only when Supabase is set up)

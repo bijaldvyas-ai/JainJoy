@@ -708,3 +708,10 @@ details.fold[open] .fold-chev{transform:rotate(90deg)}
 .phone[data-view="today"] .scroll,.phone[data-view="day"] .scroll{grid-auto-rows:max-content}
 .wisdom-card{min-height:max-content;flex-shrink:0;background-color:#fff4e6;border-color:#f3d9b8}
 .dash-top>div{background-color:#fff4e6}
+
+/* what's-new pop-up */
+.news-sheet{max-height:86vh;display:flex;flex-direction:column}
+.news-list{overflow:auto;margin:0 0 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.news-row{width:100%;display:flex;align-items:center;gap:12px;padding:8px 2px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer}
+.news-row:last-child{border-bottom:0}
+.news-row small{display:block;color:var(--muted);font-weight:600}
