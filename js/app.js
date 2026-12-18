@@ -200,6 +200,8 @@ function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^=
 var PHOTOS = {};
 var DISH_RULES = [
   ['upma', /pasta|noodles|chow ?mein/],
+  ['bread', /pizza|quesadilla|burger|dabeli/],
+  ['crispy', /nachos/],
   ['idli', /momo|sushi/],
   ['fritter', /manchurian|spring roll|vada pav/],
   ['drink', /doodh|ragi malt|jaljeera|panna\b/],
