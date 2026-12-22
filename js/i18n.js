@@ -4,7 +4,7 @@
 var K = {
 // navigation
 news_title:['{n} new Jain recipes!','{n} नई जैन रेसिपी!','{n} નવી જૈન વાનગીઓ!'],
-news_sub:['Pizza, pasta, momos, vada pav, noodles and more, all with no onion, garlic, potato, ginger or root vegetables. Tap one to see the recipe.','पिज़्ज़ा, पास्ता, मोमो, वड़ा पाव, नूडल्स और भी बहुत कुछ, बिना प्याज़, लहसुन, आलू, अदरक या जमीकंद के। रेसिपी देखने के लिए किसी पर टैप करें।','પિઝા, પાસ્તા, મોમોઝ, વડાપાઉં, નૂડલ્સ અને ઘણું બધું, ડુંગળી, લસણ, બટાકા, આદુ કે કંદમૂળ વગર. રેસિપી જોવા કોઈ પર ટેપ કરો.'],
+news_sub:['High-protein Jain salads: paneer, chana, rajma, moong, chawli and makhana, all with no onion, garlic, potato, ginger or root vegetables, and never sprouted. Tap one to see the recipe.','हाई-प्रोटीन जैन सलाद: पनीर, चना, राजमा, मूंग, चवली और मखाना, बिना प्याज़, लहसुन, आलू, अदरक या जड़ वाली सब्ज़ियों के, और कभी अंकुरित नहीं। रेसिपी देखने के लिए किसी पर टैप करें।','હાઈ-પ્રોટીન જૈન સલાડ: પનીર, ચણા, રાજમા, મગ, ચોળા અને મખાણા, ડુંગળી, લસણ, બટાકા, આદુ કે કંદમૂળ વગર, અને ક્યારેય ફણગાવેલા નહીં. રેસિપી જોવા કોઈ પર ટેપ કરો.'],
 news_later:['Later','बाद में','પછી'],
 news_explore:['See all recipes','सभी रेसिपी देखें','બધી વાનગીઓ જુઓ'],
 chpw_title:['Change password','पासवर्ड बदलें','પાસવર્ડ બદલો'],
