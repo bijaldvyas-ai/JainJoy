@@ -199,7 +199,7 @@ function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^=
    A real photo wins when one is listed here: PHOTOS['recipe_id'] = 'img/recipes/recipe_id.webp' */
 var PHOTOS = {};
 var DISH_RULES = [
-  ['salad', /\bsalad\b/],
+  ['salad', /\bsalad\b|chaat|dahi puri|ragda|jhalmuri|masala puri/],
   ['upma', /pasta|noodles|chow ?mein/],
   ['bread', /pizza|quesadilla|burger|dabeli/],
   ['crispy', /nachos/],
@@ -2024,7 +2024,7 @@ function exResults(q) {
 
 /* ---------------- what's new: a one-time pop-up when new recipes are added ----------------
    Change NEWS.key and NEWS.ids whenever a batch of recipes is added; everyone who already has a plan sees it once. */
-var NEWS = {key: '2026-12-22c', ids: ['d120','d121','d122','d123','d124','d125','d126','w44','d119','w45','w46','w47','w48','d114','d115','d117','d116','d118','l166','l162','l161','l163','l170','l167','l171','l164','l165','l168','l169','l172']};
+var NEWS = {key: '2026-12-22d', ids: ['s084','s085','s086','s087','s088','s089','s090','s091','s092','s093','s094','d120','d121','d122','d123','d124','d125','d126','w44','d119','w45','w46','w47','w48','d114','d115','d117','d116','d118','l166','l162','l161','l163','l170','l167','l171','l164','l165','l168','l169','l172']};
 function newsSeen() { try { return localStorage.getItem('jainjoy.news') === NEWS.key; } catch (e) { return true; } }
 function markNewsSeen() { try { localStorage.setItem('jainjoy.news', NEWS.key); } catch (e) {} }
 function newsSheetHTML() {
