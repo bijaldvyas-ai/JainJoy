@@ -162,6 +162,7 @@ function menuStatus(iso, m) {
 
 /* ---------------- art ---------------- */
 var IC = {
+  bell: '<path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
  today:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 1.5-3.2 4.2-3.2 7.5H17"/>',
  cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
  cart:'<path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H6.4"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
@@ -453,7 +454,7 @@ function plateArt(r, size) {
 /* ---------------- shell ---------------- */
 function langChip() { return '<div class="lang-chip" role="group" aria-label="' + esc(t('language')) + '">' + [['en', 'EN'], ['hi', 'हि'], ['gu', 'ગુ']].map(function (l) { return '<button data-a="lang" data-v="' + l[0] + '" aria-pressed="' + (LANG === l[0]) + '">' + l[1] + '</button>'; }).join('') + '</div>'; }
 /* Zomato-style header: your city on the left, language and profile on the right */
-function brandBar() { return '<header class="appbar gx"><button class="loc-btn" data-a="tab" data-v="prof" aria-label="' + esc(t('change_city')) + '">' + lotus(28) + '<span class="loc-txt"><small>' + esc(t('your_city')) + '</small><b>' + ic('pin') + '<span>' + esc(cityLabel()) + '</span></b></span></button>' + '<a class="site-link" href="welcome/' + (LANG !== 'en' ? '?lang=' + LANG : '') + '">' + ic('globe') + '<span>' + esc(t('website')) + '</span></a>' + langChip() + '<button class="avatar" data-a="tab" data-v="prof" aria-label="' + esc(t('tab_profile')) + '">' + ic('user') + '</button></header>'; }
+function brandBar() { return '<header class="appbar gx"><button class="loc-btn" data-a="tab" data-v="prof" aria-label="' + esc(t('change_city')) + '">' + lotus(28) + '<span class="loc-txt"><small>' + esc(t('your_city')) + '</small><b>' + ic('pin') + '<span>' + esc(cityLabel()) + '</span></b></span></button>' + '<a class="site-link" href="welcome/' + (LANG !== 'en' ? '?lang=' + LANG : '') + '">' + ic('globe') + '<span>' + esc(t('website')) + '</span></a>' + langChip() + newsBell() + '<button class="avatar" data-a="tab" data-v="prof" aria-label="' + esc(t('tab_profile')) + '">' + ic('user') + '</button></header>'; }
 function backBar(title, sub, extra) { return '<header class="appbar gx"><button class="icon-btn" data-a="back" aria-label="' + esc(t('back')) + '">' + ic('back') + '</button><div class="ab-title"><b>' + esc(title) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</div>' + (extra || '') + '</header>'; }
 function tabbar() {
   var cur = tab === 'chog' || tab === 'pk' ? 'pan' : tab; // Choghadiya lives under Panchang; Profile opens from the header
@@ -475,7 +476,7 @@ function render() {
   else if (locked()) body = viewPaywall(false); // trial over and not paid: only the subscription page
   else if (!P) body = viewProfile(true);
   else if (top) body = ({day: viewDayPushed, recipe: viewRecipe, thali: viewThali, profile: function () { return viewProfile(false); }, library: viewLibrary, glossary: viewGlossary,
-    admin: viewAdmin, edit: viewEdit, about: viewAbout, glists: viewSavedLists, glist: viewSavedList, pantry: viewPantry, account: viewAccount, subscribe: function () { return viewPaywall(true); }, legal: viewLegal, chpw: viewChangePw, wisdom: viewWisdom, invite: viewInvite, visitors: viewVisitors})[top.k](top);
+    admin: viewAdmin, edit: viewEdit, about: viewAbout, news: viewNews, glists: viewSavedLists, glist: viewSavedList, pantry: viewPantry, account: viewAccount, subscribe: function () { return viewPaywall(true); }, legal: viewLegal, chpw: viewChangePw, wisdom: viewWisdom, invite: viewInvite, visitors: viewVisitors})[top.k](top);
   else body = tab === 'today' ? viewToday() : tab === 'explore' ? viewExplore() : tab === 'cal' ? viewCal() : tab === 'pan' ? viewPan() : tab === 'chog' ? viewChog() : tab === 'pk' ? viewPachkhan() : tab === 'shop' ? viewShop() : viewProfileHome();
   var view = !P ? 'onb' : top ? top.k : tab, hasNav = P && !gate && !locked() && JJ.account.known;
   app.innerHTML = '<div class="phone' + (hasNav ? ' has-nav' : '') + '" data-view="' + view + '">' + withCredit(body) + (P && !gate && !locked() && JJ.account.known ? tabbar() : '') + sheetHTML() + '</div>';
@@ -2022,16 +2023,67 @@ function exResults(q) {
     .map(function (id) { return '<button class="lrow" data-a="addex" data-v="' + id + '"><span class="mtxt grow"><b>' + esc(ingName(id)) + '</b></span>' + ic('plus') + '</button>'; }).join('');
 }
 
-/* ---------------- what's new: a one-time pop-up when new recipes are added ----------------
-   Change NEWS.key and NEWS.ids whenever a batch of recipes is added; everyone who already has a plan sees it once. */
-var NEWS = {key: '2026-12-22d', ids: ['s084','s085','s086','s087','s088','s089','s090','s091','s092','s093','s094','d120','d121','d122','d123','d124','d125','d126','w44','d119','w45','w46','w47','w48','d114','d115','d117','d116','d118','l166','l162','l161','l163','l170','l167','l171','l164','l165','l168','l169','l172']};
-function newsSeen() { try { return localStorage.getItem('jainjoy.news') === NEWS.key; } catch (e) { return true; } }
-function markNewsSeen() { try { localStorage.setItem('jainjoy.news', NEWS.key); } catch (e) {} }
-function newsSheetHTML() {
-  var list = NEWS.ids.map(function (id) { return JJ.catalog.byId[id]; }).filter(Boolean);
-  var rows = list.map(function (r) { return '<button class="lrow news-row" data-a="newsopen" data-id="' + r.id + '">' + plate(r, 44) + '<span class="mtxt grow"><b>' + esc(rName(r)) + '</b><small>' + esc(t('meal_' + r.meal)) + '</small></span>' + ic('next', 'chev') + '</button>'; }).join('');
-  return '<div class="scrim" data-a="sheetclose"><div class="sheet gx news-sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" data-stop="1"><h2 id="sh-t">🎉 ' + esc(t('news_title', {n: list.length})) + '</h2><p>' + esc(t('news_sub')) + '</p><div class="news-list">' + rows + '</div><div class="row"><button data-a="sheetclose">' + esc(t('news_later')) + '</button><button class="go" data-a="newsexplore">' + esc(t('news_explore')) + '</button></div></div></div>';
+/* ---------------- what's new: pop-up, bell and phone notifications ----------------
+   Everything comes from news.json (newest first). To announce something, add an entry at the top of news.json:
+   people who already have a plan see it once as a pop-up, it stays listed under the bell, and phones that
+   turned on notifications get an alert from the service worker (sw.js). */
+var NEWS = {list: [], loaded: false};
+function newsLastSeen() { try { return localStorage.getItem('jainjoy.news') || ''; } catch (e) { return 'zzzz'; } }
+function newsUnseen() { var seen = newsLastSeen(); return NEWS.list.filter(function (u) { return u.id > seen; }); }
+function newsSeen() { return !newsUnseen().length; }
+function markNewsSeen() { if (!NEWS.list.length) return; try { localStorage.setItem('jainjoy.news', NEWS.list[0].id); } catch (e) {} tellSW(); }
+function newsText(o) { return o ? (o[LANG] || o.en || '') : ''; }
+function loadNews(done) {
+  fetch('news.json', {cache: 'no-cache'}).then(function (r) { return r.json(); }).then(function (d) {
+    NEWS.list = (d.updates || []).filter(function (u) { return u && u.id; }).sort(function (x, y) { return x.id < y.id ? 1 : -1; });
+    NEWS.loaded = true; done && done();
+  }).catch(function () { NEWS.loaded = true; });
 }
+function newsRecipes(u) { return (u.recipes || []).map(function (id) { return JJ.catalog.byId[id]; }).filter(Boolean); }
+function newsRow(r) { return '<button class="lrow news-row" data-a="newsopen" data-id="' + r.id + '">' + plate(r, 44) + '<span class="mtxt grow"><b>' + esc(rName(r)) + '</b><small>' + esc(t('meal_' + r.meal)) + '</small></span>' + ic('next', 'chev') + '</button>'; }
+function newsNotifyBtn(cls) {
+  if (!('Notification' in window)) return '';
+  return newsNotifyOn() ? '<p class="fine news-on">🔔 ' + esc(t('newsn_on_short')) + '</p>' : '<button class="' + (cls || 'btn') + '" data-a="newsnotify">🔔 ' + esc(t('newsn_turn_on')) + '</button>';
+}
+function newsSheetHTML() {
+  var un = newsUnseen(), u = un[0] || NEWS.list[0]; if (!u) return '';
+  var list = [], seenIds = {};
+  un.forEach(function (x) { newsRecipes(x).forEach(function (r) { if (!seenIds[r.id]) { seenIds[r.id] = 1; list.push(r); } }); });
+  var head = u.kind === 'recipes' || (list.length && un.length > 1) ? '🎉 ' + (list.length ? t('news_title', {n: list.length}) : newsText(u.title)) : '✨ ' + newsText(u.title);
+  var more = un.length > 1 ? '<p class="fine">' + esc(t('newsn_more', {n: un.length})) + '</p>' : '';
+  return '<div class="scrim" data-a="sheetclose"><div class="sheet gx news-sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" data-stop="1"><h2 id="sh-t">' + esc(head) + '</h2><p>' + esc(newsText(u.body)) + '</p>' + more +
+    (list.length ? '<div class="news-list">' + list.map(newsRow).join('') + '</div>' : '') +
+    (newsNotifyOn() ? '' : '<div class="news-cta">' + newsNotifyBtn('btn') + '</div>') +
+    '<div class="row"><button data-a="sheetclose">' + esc(t('news_later')) + '</button><button class="go" data-a="' + (list.length ? 'newsexplore' : 'newsall') + '">' + esc(t(list.length ? 'news_explore' : 'newsn_all')) + '</button></div></div></div>';
+}
+function viewNews() {
+  var b = backBar(t('newsn_title'), t('newsn_sub'));
+  b += '<main class="scroll" id="scroll"><div class="pad">';
+  b += '<section class="card glass news-notify"><b>🔔 ' + esc(t('newsn_card')) + '</b><p class="fine">' + esc(t(newsNotifyOn() ? 'newsn_on_long' : 'newsn_off_long')) + '</p>' + (newsNotifyOn() ? '<button class="btn small" data-a="newsnotify">' + esc(t('newsn_turn_off')) + '</button>' : newsNotifyBtn('btn primary')) + '</section>';
+  if (!NEWS.list.length) b += '<p class="fine">' + esc(t('newsn_empty')) + '</p>';
+  NEWS.list.forEach(function (u) {
+    var rs = newsRecipes(u);
+    b += '<section class="card glass news-item"><small class="news-date">' + esc(dShort(u.date)) + '</small><h3>' + (u.kind === 'recipes' ? '🎉 ' : '✨ ') + esc(newsText(u.title)) + '</h3><p>' + esc(newsText(u.body)) + '</p>' +
+      (rs.length ? '<details><summary>' + esc(t('newsn_show', {n: rs.length})) + '</summary><div class="news-list">' + rs.map(newsRow).join('') + '</div></details>' : '') + '</section>';
+  });
+  return b + '</div></main>';
+}
+/* phone notifications for new updates: the service worker checks news.json when the phone lets it
+   (periodic background sync on Android, and whenever the app updates) and shows an alert for anything new. */
+function newsNotifyOn() { try { return localStorage.getItem('jainjoy.notifynew') === '1' && window.Notification && Notification.permission === 'granted'; } catch (e) { return false; } }
+function tellSW() {
+  if (!('serviceWorker' in navigator)) return;
+  navigator.serviceWorker.ready.then(function (reg) {
+    var msg = {type: 'jj-news', on: newsNotifyOn(), lang: LANG, seen: newsLastSeen()};
+    (reg.active || navigator.serviceWorker.controller) && (reg.active || navigator.serviceWorker.controller).postMessage(msg);
+    if (newsNotifyOn() && reg.periodicSync) {
+      (navigator.permissions ? navigator.permissions.query({name: 'periodic-background-sync'}) : Promise.resolve({state: 'granted'})).then(function (st) {
+        if (st.state === 'granted') return reg.periodicSync.register('jainjoy-news', {minInterval: 12 * 60 * 60 * 1000});
+      }).catch(function () {});
+    } else if (!newsNotifyOn() && reg.periodicSync) reg.periodicSync.unregister('jainjoy-news').catch(function () {});
+  }).catch(function () {});
+}
+function newsBell() { var n = NEWS.list.length ? newsUnseen().length : 0; return '<button class="icon-btn bell" data-a="news" aria-label="' + esc(t('newsn_title')) + (n ? ' (' + n + ')' : '') + '">' + ic('bell') + (n ? '<i class="bell-dot">' + (n > 9 ? '9+' : n) + '</i>' : '') + '</button>'; }
 /* ---------------- sheet ---------------- */
 function sheetHTML() {
   if (sheet === 'news') return newsSheetHTML();
@@ -2165,6 +2217,17 @@ app.addEventListener('click', function (e) {
     case 'sheetclose': if (sheet === 'news') markNewsSeen(); sheet = null; render(); break;
     case 'newsopen': markNewsSeen(); sheet = null; stack.push({k: 'recipe', id: el.dataset.id}); render(); break;
     case 'newsexplore': markNewsSeen(); sheet = null; stack = []; tab = 'explore'; render(); break;
+    case 'newsall': case 'news': markNewsSeen(); sheet = null; stack.push({k: 'news'}); render(); break;
+    case 'newsnotify': {
+      if (!('Notification' in window)) { toast(t('notify_unsupported')); break; }
+      if (newsNotifyOn()) { try { localStorage.removeItem('jainjoy.notifynew'); } catch (e) {} tellSW(); render(); toast(t('newsn_off_toast')); break; }
+      Notification.requestPermission().then(function (perm) {
+        if (perm === 'granted') { try { localStorage.setItem('jainjoy.notifynew', '1'); } catch (e) {} tellSW(); toast(t('newsn_on_toast')); }
+        else toast(t('notify_denied'));
+        render();
+      });
+      break;
+    }
     case 'resetdo': ['profiles', 'daily_menus', 'monthly_menus', 'grocery_lists', 'menu_history'].forEach(function (s) { JJ.db.clear(s); }); JJ.db.put('meta', {key: 'frozen', upto: null}); JJ.db.put('meta', {key: 'ticks', v: {}});
       P = null; draft = null; sheet = null; stack = []; tab = 'today'; previewCache.clear(); render(); break;
     case 'export': exportData(); break;
@@ -2304,8 +2367,12 @@ JJ.boot = function () {
     try { LANG = (P && P.lang) || localStorage.getItem('jainjoy.lang') || phoneLang(); } catch (e) { LANG = (P && P.lang) || 'en'; }
     if (P && !P.obsProfile) { P.obsProfile = 'strict'; P.parvaFruit = false; JJ.app.applyProfileChange(); }
     if (P) { lastDay = today(); freezeHistory(); maybeEveningReminder(); }
-    if (P && !newsSeen() && !sheet) sheet = 'news'; else if (!P) markNewsSeen();
     render();
+    loadNews(function () {
+      if (P && !newsSeen() && !sheet) sheet = 'news'; else if (!P) markNewsSeen();
+      if (new URLSearchParams(location.search).get('news') === '1' && P) { markNewsSeen(); sheet = null; stack.push({k: 'news'}); }
+      render(); tellSW();
+    });
     try { if (localStorage.getItem('jainjoy.owner') === '1') JJ.account.ownerMode(); } catch (e) {}
     JJ.account.init(function () { render(); }); // optional customer account (only when Supabase is set up)
     JJ.visits.log(P); // one visit for the owner's visitor counter (no personal data)

@@ -773,3 +773,13 @@ details.fold[open] .fold-chev{transform:rotate(90deg)}
 .kvar{margin:6px 0 10px}
 .kvar-label{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .kvar .seg button{font-size:14px;padding:10px}
+/* bell + what's new */
+.icon-btn.bell{position:relative;flex:none}
+.bell-dot{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--crimson);color:#fff;font:800 11px/18px system-ui,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--surface),0 3px 6px rgba(229,25,91,.45)}
+.news-cta{margin:4px 0 12px}.news-cta .btn{width:100%}
+.news-on{margin:4px 0 10px}
+.news-item h3{margin:2px 0 6px}.news-item p{margin:0 0 8px}
+.news-date{color:var(--muted);font-weight:700;font-size:12px;letter-spacing:.04em}
+.news-item details summary{cursor:pointer;font-weight:700;color:var(--crimson);padding:6px 0}
+.news-notify p{margin:6px 0 10px}
+@media (max-width:420px){.site-link span{display:none}.site-link{padding-left:9px;padding-right:9px}}

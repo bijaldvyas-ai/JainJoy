@@ -1,0 +1,36 @@
+{
+  "note": "JainJoy updates feed, newest first. Add a new entry at the top whenever recipes or features are added: the app shows it once as a pop-up, lists it under the bell, and phones with notifications on get an alert. Each id must sort after the previous one (date + letter).",
+  "updates": [
+    {
+      "id": "2026-12-23a",
+      "date": "2026-12-23",
+      "kind": "feature",
+      "action": "notify",
+      "title": {"en": "Never miss a new recipe", "hi": "कोई नई रेसिपी न छूटे", "gu": "કોઈ નવી રેસિપી ચૂકશો નહીં"},
+      "body": {"en": "Tap the bell at the top to see everything we add. Turn on notifications and JainJoy will tell you when new recipes or features arrive.", "hi": "ऊपर घंटी पर टैप करके हर नई चीज़ देखें। सूचनाएँ चालू करें, नई रेसिपी या सुविधा आने पर जैनजॉय आपको बताएगा।", "gu": "ઉપર ઘંટડી પર ટેપ કરી દરેક નવી વસ્તુ જુઓ. સૂચનાઓ ચાલુ કરો, નવી રેસિપી કે સુવિધા આવે ત્યારે જૈનજોય તમને જણાવશે."}
+    },
+    {
+      "id": "2026-12-22d",
+      "date": "2026-12-22",
+      "kind": "recipes",
+      "title": {"en": "41 new Jain recipes", "hi": "41 नई जैन रेसिपी", "gu": "41 નવી જૈન રેસિપી"},
+      "body": {"en": "Chaats (dahi puri, papdi, ragda pattice, tikki, jhalmuri and more), khichdi (simple or with vegetables), dal shorba and high-protein salads. All with no onion, garlic, potato, carrot, beetroot, radish, turnip or ginger, and never sprouted.", "hi": "चाट (दही पूरी, पापड़ी, रगड़ा पैटीस, टिक्की, झालमुड़ी और भी), खिचड़ी (सादी या सब्ज़ियों वाली), दाल शोरबा और हाई-प्रोटीन सलाद। सब बिना प्याज़, लहसुन, आलू, गाजर, चुकंदर, मूली, शलगम या अदरक के, और कभी अंकुरित नहीं।", "gu": "ચાટ (દહીંપૂરી, પાપડી, રગડા પેટીસ, ટિક્કી, ઝાલમુરી અને વધુ), ખીચડી (સાદી કે શાકભાજીવાળી), દાળ શોરબા અને હાઈ-પ્રોટીન સલાડ. બધું ડુંગળી, લસણ, બટાકા, ગાજર, બીટ, મૂળા, સલગમ કે આદુ વગર, અને ક્યારેય ફણગાવેલું નહીં."},
+      "recipes": ["s084","s085","s086","s087","s088","s089","s090","s091","s092","s093","s094","d120","d121","d122","d123","d124","d125","d126","w44","d119","w45","w46","w47","w48","d114","d115","d117","d116","d118","l166","l162","l161","l163","l170","l167","l171","l164","l165","l168","l169","l172"]
+    },
+    {
+      "id": "2026-12-18b",
+      "date": "2026-12-18",
+      "kind": "feature",
+      "title": {"en": "A fresh 3D look", "hi": "नया 3D रूप", "gu": "નવો 3D દેખાવ"},
+      "body": {"en": "Cards now look raised, buttons press in when you tap them, dish plates have depth and the bottom menu floats.", "hi": "कार्ड अब उभरे दिखते हैं, बटन दबाने पर अंदर जाते हैं, थालियों में गहराई है और नीचे का मेनू तैरता है।", "gu": "કાર્ડ હવે ઊપસેલાં દેખાય છે, બટન દબાવતાં અંદર જાય છે, થાળીઓમાં ઊંડાણ છે અને નીચેનું મેનૂ તરે છે."}
+    },
+    {
+      "id": "2026-12-18",
+      "date": "2026-12-18",
+      "kind": "recipes",
+      "title": {"en": "20 new Jain recipes", "hi": "20 नई जैन रेसिपी", "gu": "20 નવી જૈન રેસિપી"},
+      "body": {"en": "Pasta, momos, Indo-Chinese, vada pav, pav bhaji, pizza and more, all made Jain.", "hi": "पास्ता, मोमोज़, इंडो-चाइनीज़, वड़ा पाव, पाव भाजी, पिज़्ज़ा और भी, सब जैन तरीके से।", "gu": "પાસ્તા, મોમોઝ, ઈન્ડો-ચાઈનીઝ, વડાપાઉં, પાઉંભાજી, પિઝા અને વધુ, બધું જૈન રીતે."},
+      "recipes": ["d110","d109","s078","s073","d107","d105","s080","s079","d106","s075","s076","s077","d108","d111","d112","d113","s081","s082","s083","s074"]
+    }
+  ]
+}

@@ -3,6 +3,20 @@
 'use strict';
 var K = {
 // navigation
+newsn_title:['What’s new','नया क्या है','શું નવું છે'],
+newsn_sub:['Every recipe and feature we add','हर नई रेसिपी और सुविधा','દરેક નવી રેસિપી અને સુવિધા'],
+newsn_card:['Notify me about new recipes','नई रेसिपी की सूचना दें','નવી રેસિપીની સૂચના આપો'],
+newsn_off_long:['Get an alert on your phone when we add new recipes or features.','नई रेसिपी या सुविधा जुड़ने पर फ़ोन पर सूचना पाएँ।','નવી રેસિપી કે સુવિધા ઉમેરાય ત્યારે ફોન પર સૂચના મેળવો.'],
+newsn_on_long:['On. Your phone will show an alert when we add something new (Android checks about twice a day; you always see it here when you open JainJoy).','चालू। कुछ नया जुड़ने पर फ़ोन पर सूचना आएगी (एंड्रॉइड दिन में लगभग दो बार देखता है; जैनजॉय खोलने पर यहाँ हमेशा दिखेगा)।','ચાલુ. કંઈ નવું ઉમેરાય ત્યારે ફોન પર સૂચના આવશે (એન્ડ્રોઇડ દિવસમાં લગભગ બે વાર તપાસે છે; જૈનજોય ખોલો ત્યારે અહીં હંમેશાં દેખાશે).'],
+newsn_turn_on:['Turn on notifications','सूचनाएँ चालू करें','સૂચનાઓ ચાલુ કરો'],
+newsn_turn_off:['Turn off','बंद करें','બંધ કરો'],
+newsn_on_short:['Notifications are on for new recipes.','नई रेसिपी की सूचनाएँ चालू हैं।','નવી રેસિપીની સૂચનાઓ ચાલુ છે.'],
+newsn_on_toast:['Done! We’ll let you know when new recipes arrive.','हो गया! नई रेसिपी आने पर हम बताएँगे।','થઈ ગયું! નવી રેસિપી આવશે ત્યારે અમે જણાવીશું.'],
+newsn_off_toast:['New recipe notifications turned off.','नई रेसिपी की सूचनाएँ बंद।','નવી રેસિપીની સૂચનાઓ બંધ.'],
+newsn_more:['{n} updates since your last visit.','पिछली बार के बाद {n} अपडेट।','છેલ્લી મુલાકાત પછી {n} અપડેટ.'],
+newsn_all:['See all updates','सभी अपडेट देखें','બધી અપડેટ જુઓ'],
+newsn_show:['Show the {n} recipes','{n} रेसिपी देखें','{n} રેસિપી જુઓ'],
+newsn_empty:['No updates yet.','अभी कोई अपडेट नहीं।','હજી કોઈ અપડેટ નથી.'],
 kv_label:['Choose your khichdi','अपनी खिचड़ी चुनें','તમારી ખીચડી પસંદ કરો'],
 kv_simple:['Simple','सादी','સાદી'],
 kv_veg:['With vegetables','सब्ज़ियों के साथ','શાકભાજી સાથે'],
