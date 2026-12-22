@@ -2041,8 +2041,9 @@ function loadNews(done) {
 }
 function newsRecipes(u) { return (u.recipes || []).map(function (id) { return JJ.catalog.byId[id]; }).filter(Boolean); }
 function newsRow(r) { return '<button class="lrow news-row" data-a="newsopen" data-id="' + r.id + '">' + plate(r, 44) + '<span class="mtxt grow"><b>' + esc(rName(r)) + '</b><small>' + esc(t('meal_' + r.meal)) + '</small></span>' + ic('next', 'chev') + '</button>'; }
+function nativeApp() { return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); }
 function newsNotifyBtn(cls) {
-  if (!('Notification' in window)) return '';
+  if (!('Notification' in window) || nativeApp()) return ''; // iPhone app: new updates show in the pop-up and under the bell
   return newsNotifyOn() ? '<p class="fine news-on">🔔 ' + esc(t('newsn_on_short')) + '</p>' : '<button class="' + (cls || 'btn') + '" data-a="newsnotify">🔔 ' + esc(t('newsn_turn_on')) + '</button>';
 }
 function newsSheetHTML() {
@@ -2053,13 +2054,13 @@ function newsSheetHTML() {
   var more = un.length > 1 ? '<p class="fine">' + esc(t('newsn_more', {n: un.length})) + '</p>' : '';
   return '<div class="scrim" data-a="sheetclose"><div class="sheet gx news-sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" data-stop="1"><h2 id="sh-t">' + esc(head) + '</h2><p>' + esc(newsText(u.body)) + '</p>' + more +
     (list.length ? '<div class="news-list">' + list.map(newsRow).join('') + '</div>' : '') +
-    (newsNotifyOn() ? '' : '<div class="news-cta">' + newsNotifyBtn('btn') + '</div>') +
+    (newsNotifyOn() || nativeApp() ? '' : '<div class="news-cta">' + newsNotifyBtn('btn') + '</div>') +
     '<div class="row"><button data-a="sheetclose">' + esc(t('news_later')) + '</button><button class="go" data-a="' + (list.length ? 'newsexplore' : 'newsall') + '">' + esc(t(list.length ? 'news_explore' : 'newsn_all')) + '</button></div></div></div>';
 }
 function viewNews() {
   var b = backBar(t('newsn_title'), t('newsn_sub'));
   b += '<main class="scroll" id="scroll"><div class="pad">';
-  b += '<section class="card glass news-notify"><b>🔔 ' + esc(t('newsn_card')) + '</b><p class="fine">' + esc(t(newsNotifyOn() ? 'newsn_on_long' : 'newsn_off_long')) + '</p>' + (newsNotifyOn() ? '<button class="btn small" data-a="newsnotify">' + esc(t('newsn_turn_off')) + '</button>' : newsNotifyBtn('btn primary')) + '</section>';
+  if (!nativeApp()) b += '<section class="card glass news-notify"><b>🔔 ' + esc(t('newsn_card')) + '</b><p class="fine">' + esc(t(newsNotifyOn() ? 'newsn_on_long' : 'newsn_off_long')) + '</p>' + (newsNotifyOn() ? '<button class="btn small" data-a="newsnotify">' + esc(t('newsn_turn_off')) + '</button>' : newsNotifyBtn('btn primary')) + '</section>';
   if (!NEWS.list.length) b += '<p class="fine">' + esc(t('newsn_empty')) + '</p>';
   NEWS.list.forEach(function (u) {
     var rs = newsRecipes(u);

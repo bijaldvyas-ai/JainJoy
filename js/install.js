@@ -8,7 +8,8 @@ var evt = null, shown = false;
 function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
-if (standalone) { set(KEY, '1'); return; }
+var nativeApp = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); // the iPhone App Store app
+if (standalone || nativeApp) { set(KEY, '1'); return; }
 var ua = navigator.userAgent || '';
 var chromeIOS = /CriOS|FxiOS|EdgiOS/.test(navigator.userAgent || '');
 var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
