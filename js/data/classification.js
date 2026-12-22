@@ -12,7 +12,7 @@ JJ.SYNONYMS = {
   garlic:['garlic','lahsun','lasun','lehsun','lasan','लहसुन','लसूण','લસણ'],
   potato:['potato','aloo','alu','batata','बटाटा','आलू','બટાકા','બટેટા'],
   sweetpotato:['sweet potato','shakarkand','ratalu','sakkariya','शकरकंद','રતાળુ','શક્કરિયાં'],
-  carrot:['carrot','gajar','गाजर','ગાજર'], radish:['radish','mooli','mula','मूली','मुळा','મૂળા'], beetroot:['beetroot','beet','chukandar','चुकंदर','બીટ'],
+  carrot:['carrot','gajar','गाजर','ગાજર'], radish:['radish','mooli','mula','मूली','मुळा','મૂળા'], turnip:['turnip','shalgam','shalgum','शलगम','સલગમ'], beetroot:['beetroot','beet','chukandar','चुकंदर','બીટ'],
   ginger:['ginger','adrak','aadu','ale','fresh ginger','अदरक','आलं','આદુ'], turmericfresh:['fresh turmeric','kachi haldi','amba haldi','lili haldar','कच्ची हल्दी','લીલી હળદર'],
   arbi:['alavi','alvi','arbi','arvi','taro','colocasia','eddoe','ghuiyan','kesuvu','arbi root','अळवी','अरबी','अरवी','घुइयां','અળવી','અરબી'],
   alavileaves:['alavi leaves','patra','patra leaves','alu leaves','aluchi pane','arbi leaves','colocasia leaves','pathrode','अळूची पाने','अरबी के पत्ते','अळू','અળવીનાં પાન','પાતરાં'],
