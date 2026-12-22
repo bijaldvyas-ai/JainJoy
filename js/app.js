@@ -217,7 +217,7 @@ var DISH_RULES = [
   ['idli', /paniyaram|appe\b/],
   ['sweet', /laddoo|ladoo|ladu|sukhdi/],
   ['porridge', /dalia|daliya/],
-  ['soup', /\bstew\b|saaru|charu|rasam/],
+  ['soup', /\bstew\b|saaru|charu|rasam|shorba/],
   ['crepe', /dhirde|ghavan|dosa|uttapam|uthappam|chill?a\b|cheela|pudla|puda\b|panki|pesarattu|crepe|pancake|\badai\b/],
   ['dhokla', /dhokla|khaman|handvo|ondhvo|muthia|khandvi|idada|pandoli/],
   ['idli', /idli/],
@@ -984,6 +984,15 @@ function viewThali(top) {
   if (menu.rules && menu.rules.noGreen) b += '<div class="note info">' + esc(t('thali_green_note')) + '</div>';
   return backBar(t('meal_l'), dLong(top.date)) + '<main class="scroll gx" id="scroll">' + b + '</main>';
 }
+/* khichdi pairs: [simple, with vegetables]; the recipe page shows a switch between the two */
+var KHICHDI_PAIRS = [['d042','d041'],['d002','d120'],['d121','d004'],['d080','d122'],['d079','d123'],['d124','d074'],['d026','d125'],['d126','d078']];
+function khichdiSwitch(id) {
+  var pr = null; KHICHDI_PAIRS.forEach(function (x) { if (x.indexOf(id) >= 0) pr = x; });
+  if (!pr || !JJ.catalog.byId[pr[0]] || !JJ.catalog.byId[pr[1]]) return '';
+  return '<div class="kvar"><p class="kvar-label">' + esc(t('kv_label')) + '</p><div class="seg" role="group">' + [[pr[0], 'kv_simple'], [pr[1], 'kv_veg']].map(function (o) {
+    return '<button aria-pressed="' + (o[0] === id) + '"' + (o[0] === id ? '' : ' data-a="kvar" data-id="' + o[0] + '"') + '>' + esc(t(o[1])) + '</button>';
+  }).join('') + '</div></div>';
+}
 function viewRecipe(top) {
   var menu = top.date ? menuFor(top.date) : null, r = menu ? JJ.recipeFor(menu, top.id) : JJ.catalog.byId[top.id];
   if (!r) return backBar(t('recipe')) + '<main class="scroll gx" id="scroll"><div class="empty">' + esc(t('unknown_recipe')) + '</div></main>';
@@ -995,7 +1004,7 @@ function viewRecipe(top) {
   var mealKey = r.meal === 'l' ? (JJ.SLOT_NAMES[r.comp] ? nm(JJ.SLOT_NAMES[r.comp]) : t('meal_l')) : t('meal_' + r.meal);
   var ph = photoOf(r);
   var b = ph ? '<div class="rhero-photo">' + plateArt(r, 150) + '<img src="' + esc(ph.big || ph.src) + '" alt="' + esc(rName(r)) + '" onerror="this.parentNode.classList.add(\'nophoto\');this.remove()"></div>' : '<div class="rhero mt-' + r.meal + '">' + plate(r, 140) + '</div>';
-  b += '<h1 class="h1 rname">' + esc(rName(r)) + '</h1>';
+  b += '<h1 class="h1 rname">' + esc(rName(r)) + '</h1>' + khichdiSwitch(r.id);
   if (ph && ph.author) b += '<p class="photo-credit">' + esc(t('photo_by', {a: ph.author, l: ph.license})) + ' · <a href="' + esc(ph.page) + '" target="_blank" rel="noopener">Wikimedia Commons</a></p>';
   if (r.orig) b += '<p class="origname">' + esc(t('original_name')) + ': ' + esc(r.orig) + '</p>';
   if (LANG !== 'en') b += '<p class="origname">' + esc(r.en) + '</p>';
@@ -2015,7 +2024,7 @@ function exResults(q) {
 
 /* ---------------- what's new: a one-time pop-up when new recipes are added ----------------
    Change NEWS.key and NEWS.ids whenever a batch of recipes is added; everyone who already has a plan sees it once. */
-var NEWS = {key: '2026-12-22', ids: ['d114','d115','d117','d116','d118','l166','l162','l161','l163','l170','l167','l171','l164','l165','l168','l169','l172']};
+var NEWS = {key: '2026-12-22c', ids: ['d120','d121','d122','d123','d124','d125','d126','w44','d119','w45','w46','w47','w48','d114','d115','d117','d116','d118','l166','l162','l161','l163','l170','l167','l171','l164','l165','l168','l169','l172']};
 function newsSeen() { try { return localStorage.getItem('jainjoy.news') === NEWS.key; } catch (e) { return true; } }
 function markNewsSeen() { try { localStorage.setItem('jainjoy.news', NEWS.key); } catch (e) {} }
 function newsSheetHTML() {
@@ -2066,6 +2075,7 @@ app.addEventListener('click', function (e) {
     case 'day': stack.push({k: 'day', date: v}); render(); break;
     case 'shift': if (top) { top.date = JJ.addDays(top.date, +v); render(); } break;
     case 'recipe': stack.push({k: 'recipe', date: el.dataset.d, id: el.dataset.id}); render(); break;
+    case 'kvar': stack[stack.length - 1] = {k: 'recipe', id: el.dataset.id}; render(); break;
     case 'thali': stack.push({k: 'thali', date: el.dataset.d, opt: el.dataset.o != null ? +el.dataset.o : undefined}); render(); break;
     case 'librecipe': stack.push({k: 'recipe', id: v}); render(); break;
     case 'libmeal': ui.lib.meal = v; render(); break;

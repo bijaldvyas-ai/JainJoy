@@ -769,3 +769,7 @@ details.fold[open] .fold-chev{transform:rotate(90deg)}
 
 /* respect people who turn motion off */
 @media (prefers-reduced-motion: reduce){.meal,.lrow,.titem,.plate,.tab .pill{transition:none!important}.meal:hover,.lrow:hover,.titem:hover{transform:none}}
+/* khichdi simple / with-vegetables switch */
+.kvar{margin:6px 0 10px}
+.kvar-label{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kvar .seg button{font-size:14px;padding:10px}
