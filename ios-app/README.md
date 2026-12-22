@@ -10,3 +10,6 @@ This is the iPhone (App Store) version of JainJoy, built with Capacitor.
 ## Updating the app later
 1. On this branch, merge the latest `main`, then run `sh build-www.sh` inside `ios-app/` (it copies the app from the folder above).
 2. Commit and push. Start a new build in Codemagic.
+
+## Live updates (version 1.1)
+The app loads https://jainjoy.com, so new recipes and features reach iPhones without a new App Store build. A new build is needed only to change native parts (icon, splash, plugins, this config).

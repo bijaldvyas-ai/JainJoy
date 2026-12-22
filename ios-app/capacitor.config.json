@@ -2,9 +2,24 @@
   "appId": "com.jainjoy.app",
   "appName": "JainJoy",
   "webDir": "www",
-  "ios": { "contentInset": "never", "backgroundColor": "#f6f3fb", "scheme": "JainJoy" },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#f6f3fb",
+    "scheme": "JainJoy",
+    "limitsNavigationsToAppBoundDomains": true
+  },
   "plugins": {
-    "SplashScreen": { "launchShowDuration": 800, "backgroundColor": "#f6f3fb", "showSpinner": false },
-    "LocalNotifications": { "iconColor": "#e5195b" }
+    "SplashScreen": {
+      "launchShowDuration": 800,
+      "backgroundColor": "#f6f3fb",
+      "showSpinner": false
+    },
+    "LocalNotifications": {
+      "iconColor": "#e5195b"
+    }
+  },
+  "server": {
+    "url": "https://jainjoy.com",
+    "errorPath": "offline.html"
   }
 }
