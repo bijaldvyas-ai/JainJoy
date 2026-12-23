@@ -8,6 +8,7 @@
 (function (JJ) {
 'use strict';
 var DAY = 864e5, RATE = 12.190749; // mean elongation speed, degrees per day
+var PARVA_T = {5: 1, 8: 1, 14: 1, 15: 1, 23: 1, 29: 1, 30: 1}; // Sud Pancham, Aatham (Sud/Vad), Chaudas (Sud/Vad), Poonam, Amas
 function mod(a, n) { return ((a % n) + n) % n; }
 function tithiAt(ms) { return Math.floor(JJ.astro.elong(ms) / 12) + 1; } // 1..30
 
@@ -111,6 +112,25 @@ JJ.panchang = function (iso, c, prof) {
   var observed = [];
   if (!vriddhiFirst) observed.push(t);
   if (skipped) observed.push(skipped);
+  /* Shwetambar Jain panchang (Tapagachh rule, as printed in Gujarati Jain calendars): Poonam and Amas
+     are never merged with Chaudas. If Poonam/Amas is kshaya, the Chaudas-at-sunrise day becomes
+     Poonam/Amas and the Terash-at-sunrise day becomes Chaudas (Terash is the tithi that drops).
+     If Poonam/Amas is vriddhi, Terash repeats instead: Terash, Terash, Chaudas, Poonam/Amas.
+     jt is the tithi the day is shown and observed as; t stays the astronomical sunrise tithi. */
+  var jt = t, shift = null, sunT = t;
+  if (prof.trad !== 'Digambar') {
+    var next2 = sunDay(addDays(iso, 2), c);
+    var full = function (x) { return x === 15 || x === 30; };
+    if (skipped && full(skipped) && (t === 14 || t === 29)) { jt = skipped; observed = [skipped]; shift = 'kshaya'; }
+    else if ((t === 13 || t === 28) && next.t === t + 1 && mod(next2.t - next.t, 30) === 2 && full(next.t + 1)) { jt = t + 1; observed = [jt]; shift = 'moved'; }
+    else if (full(t) && next.t === t) { jt = t - 1; observed = [jt]; shift = 'vriddhi'; }
+    else if ((t === 14 || t === 29) && next.t === t + 1 && next2.t === t + 1) { jt = t - 1; observed = [jt]; shift = 'vriddhi'; }
+    // any other Parva tithi: kshaya -> the day before is shown and kept as that Parva tithi;
+    // vriddhi -> the first of the two days is shown as the tithi before it (that tithi repeats)
+    else if (skipped && PARVA_T[skipped] && !PARVA_T[t]) { jt = skipped; observed = [skipped]; shift = 'kshaya'; }
+    else if (PARVA_T[t] && next.t === t && !PARVA_T[t - 1]) { jt = t - 1; observed = [jt]; shift = 'vriddhi'; }
+  }
+  if (jt !== t) { t = jt; n = ((t - 1) % 15) + 1; paksha = t <= 15 ? 'S' : 'K'; }
   function isN(list, k) { return list.some(function (x) { return ((x - 1) % 15) + 1 === k; }); }
   var lm = lunarMonth(today.rise);
   var monthIdx = lm.m;
@@ -141,7 +161,7 @@ JJ.panchang = function (iso, c, prof) {
   var res = {
     iso: iso, rise: today.rise, set: today.set, mid: today.mid,
     t: t, n: n, paksha: paksha, tithiEnd: tithiEnd(today.rise),
-    observed: observed, skipped: skipped, vriddhi: vriddhiFirst || vriddhiSecond, vriddhiFirst: vriddhiFirst,
+    observed: observed, skipped: skipped, vriddhi: vriddhiFirst || vriddhiSecond || shift === 'vriddhi', vriddhiFirst: vriddhiFirst, shift: shift, sunT: sunT,
     aatham: isN(observed, 8), chaudas: isN(observed, 14),
     pancham: isN(observed, 5), shuklaPancham: observed.some(function (x) { return x === 5; }),
     beej: isN(observed, 2), agiyaras: isN(observed, 11), punam: observed.indexOf(15) >= 0, amas: observed.indexOf(30) >= 0,

@@ -3,6 +3,9 @@
 'use strict';
 var K = {
 // navigation
+jain_shift_kshaya:['{name} is kshaya this month (it ends before tomorrow’s sunrise), so as per Jain panchang it is observed today; Chaudas was yesterday','इस बार {name} का क्षय है (कल सूर्योदय से पहले समाप्त), इसलिए जैन पंचांग अनुसार आज {name} मानी जाती है; चौदस कल थी','આ વખતે {name}નો ક્ષય છે (કાલે સૂર્યોદય પહેલાં પૂરી), તેથી જૈન પંચાંગ મુજબ આજે {name} ગણાય છે; ચૌદસ ગઈકાલે હતી'],
+jain_shift_moved:['{name} is kshaya tomorrow, so as per Jain panchang today is Chaudas (sunrise tithi: {sun})','कल {name} का क्षय है, इसलिए जैन पंचांग अनुसार आज चौदस है (सूर्योदय तिथि: {sun})','કાલે {name}નો ક્ષય છે, તેથી જૈન પંચાંગ મુજબ આજે ચૌદસ છે (સૂર્યોદય તિથિ: {sun})'],
+jain_shift_vriddhi:['{name} repeats this month, so as per Jain panchang Terash is counted twice (sunrise tithi: {sun})','इस बार {name} की वृद्धि है, इसलिए जैन पंचांग अनुसार तेरस दो बार गिनी जाती है (सूर्योदय तिथि: {sun})','આ વખતે {name}ની વૃદ્ધિ છે, તેથી જૈન પંચાંગ મુજબ તેરસ બે વાર ગણાય છે (સૂર્યોદય તિથિ: {sun})'],
 newsn_title:['What’s new','नया क्या है','શું નવું છે'],
 newsn_sub:['Every recipe and feature we add','हर नई रेसिपी और सुविधा','દરેક નવી રેસિપી અને સુવિધા'],
 newsn_card:['Notify me about new recipes','नई रेसिपी की सूचना दें','નવી રેસિપીની સૂચના આપો'],

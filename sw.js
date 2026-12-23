@@ -1,6 +1,6 @@
 // JainJoy offline support: the app shell, data and the astronomy library are cached so it opens without internet.
-const CACHE = 'jainjoy-v3.9.21';
-const V = '?v=3.9.21';
+const CACHE = 'jainjoy-v3.9.22';
+const V = '?v=3.9.22';
 const PHOTOS = 'jainjoy-photos';
 const META = 'jainjoy-meta'; // notification settings and the last update already announced (kept across versions)
 const SHELL = ['./', './index.html', './manifest.webmanifest', './news.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './css/app.css' + V,

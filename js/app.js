@@ -537,10 +537,11 @@ function tithiTags(iso) {
   var pk = JJ.parvaKeys(p), title = pk.length ? pk.map(function (k) { return t(k); }).join(' · ') : JJ.tithiName(p.t, LANG);
   var mo = JJ.MONTHS[p.month][{en: 0, hi: 1, gu: 2}[LANG]];
   // the tithi itself is shown beside the date at the top; this card keeps the month, the end time and the day's rules
-  var h = '', tags = [(p.adhik ? t('adhik') + ' ' : '') + mo + ' ' + t(p.paksha === 'S' ? 'shukla' : 'krishna') + ' · ' + t('ends_at', {time: hm(p.tithiEnd)})];
+  var h = '', tags = [(p.adhik ? t('adhik') + ' ' : '') + mo + ' ' + t(p.paksha === 'S' ? 'shukla' : 'krishna') + (p.shift ? '' : ' · ' + t('ends_at', {time: hm(p.tithiEnd)}))];
   if (p.shuklaPancham) tags.push(t('shukla_pancham'));
-  if (p.vriddhi) tags.push(t('vriddhi'));
-  if (p.skipped) tags.push(t('kshaya', {name: JJ.tithiName(p.skipped, LANG)}));
+  if (p.shift) tags.push(t('jain_shift_' + p.shift, {name: JJ.tithiName(p.shift === 'moved' ? p.t + 1 : p.shift === 'vriddhi' ? (p.t <= 15 ? 15 : 30) : p.t, LANG), sun: JJ.tithiName(p.sunT, LANG)}));
+  else if (p.vriddhi) tags.push(t('vriddhi'));
+  if (p.skipped && !p.shift) tags.push(t('kshaya', {name: JJ.tithiName(p.skipped, LANG)}));
   p.observances.forEach(function (o) { tags.push(nm(o)); });
   if (tags.length) h += '<div class="obs">' + tags.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>';
   return h;
