@@ -782,4 +782,4 @@ details.fold[open] .fold-chev{transform:rotate(90deg)}
 .news-date{color:var(--muted);font-weight:700;font-size:12px;letter-spacing:.04em}
 .news-item details summary{cursor:pointer;font-weight:700;color:var(--crimson);padding:6px 0}
 .news-notify p{margin:6px 0 10px}
-@media (max-width:420px){.site-link span{display:none}.site-link{padding-left:9px;padding-right:9px}}
+@media (max-width:480px){.site-link span{display:none}.site-link{padding-left:9px;padding-right:9px}}
