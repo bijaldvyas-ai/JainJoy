@@ -168,6 +168,7 @@ var IC = {
  cart:'<path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H6.4"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
  more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
  moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+ chat:'<path d="M4.5 5.5h15a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H10l-4.5 3.5v-3.5h-1a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z" stroke-linejoin="round"/><path d="M8 10h8M8 13h5"/>',
  back:'<path d="M15 5l-7 7 7 7"/>', next:'<path d="M9 5l7 7-7 7"/>', check:'<path d="M5.5 12.5l4 4 9-9.5"/>',
  lock:'<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
  home:'<path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>',
@@ -1292,7 +1293,7 @@ function viewProfileHome() {
     '</div><button class="btn primary" style="margin-top:12px;width:100%" data-a="push" data-v="profile">' + esc(t('edit_profile_btn')) + '</button></div>';
   b += '<div class="card glass"><h3>' + esc(t('language')) + '</h3>' + langChip() + '</div><div class="list">' +
     row('push', 'library', 'book', 'recipe_library', 'recipe_library_sub') +
-    row('push', 'glossary', 'leaf', 'glossary', 'glossary_sub') + (!JJ.account.configured() || JJ.account.isAdmin ? row('push', 'admin', 'edit', 'admin', 'admin_sub') : '') +
+    row('push', 'glossary', 'leaf', 'glossary', 'glossary_sub') + '<a class="lrow" href="feedback/" style="text-decoration:none;color:inherit"><span class="ficon">' + ic('chat') + '</span><span class="mtxt grow"><b>' + esc(t('fb_row')) + '</b><small>' + esc(t('fb_row_sub')) + '</small></span>' + ic('next', 'chev') + '</a>' + (!JJ.account.configured() || JJ.account.isAdmin ? row('push', 'admin', 'edit', 'admin', 'admin_sub') : '') +
     row('push', 'glists', 'cart', 'saved_lists', 'saved_lists_sub') + row('push', 'about', 'db', 'about', 'about_sub') + row('push', 'visitors', 'users', 'vis_title', 'vis_row_sub') + '</div>';
   b += '<button class="btn-danger" data-a="resetask">' + esc(t('reset')) + '</button>';
   return brandBar() + '<main class="scroll gx" id="scroll">' + b + '</main>';

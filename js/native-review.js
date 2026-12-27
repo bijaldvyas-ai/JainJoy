@@ -49,6 +49,7 @@
     b.className = 'lrow'; b.id = 'jj-rate'; b.type = 'button';
     b.innerHTML = '<span class="ficon" style="font-size:18px">⭐</span><span class="mtxt grow"><b></b><small></small></span>';
     b.querySelector('b').textContent = L[0]; b.querySelector('small').textContent = L[1];
+    var chev = g.querySelector('.chev'); if (chev) b.appendChild(chev.cloneNode(true));
     b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); window.location.href = STORE; });
     g.parentNode.insertBefore(b, g.nextSibling);
   }
