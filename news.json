@@ -2,6 +2,13 @@
   "note": "JainJoy updates feed, newest first. Add a new entry at the top whenever recipes or features are added: the app shows it once as a pop-up, lists it under the bell, and phones with notifications on get an alert. Each id must sort after the previous one (date + letter).",
   "updates": [
     {
+      "id": "2026-12-27a",
+      "date": "2026-12-27",
+      "kind": "feature",
+      "title": {"en": "Tell us what you think", "hi": "हमें अपनी राय बताइए", "gu": "અમને તમારો અભિપ્રાય જણાવો"},
+      "body": {"en": "New Feedback button in the bottom menu: answer 4 quick questions in 1 minute. On iPhone, Profile also has Rate JainJoy to give us stars on the App Store. Thank you!", "hi": "नीचे मेनू में नया फ़ीडबैक बटन: 1 मिनट में 4 आसान सवालों के जवाब दें। iPhone पर प्रोफ़ाइल में 'जैनजॉय को रेटिंग दें' से App Store पर स्टार भी दे सकते हैं। धन्यवाद!", "gu": "નીચેના મેનૂમાં નવું પ્રતિસાદ બટન: 1 મિનિટમાં 4 સરળ પ્રશ્નોના જવાબ આપો. iPhone પર પ્રોફાઇલમાં 'જૈનજોયને રેટિંગ આપો'થી App Store પર સ્ટાર પણ આપી શકો છો. આભાર!"}
+    },
+    {
       "id": "2026-12-23a",
       "date": "2026-12-23",
       "kind": "feature",
