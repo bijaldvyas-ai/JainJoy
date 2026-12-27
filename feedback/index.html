@@ -102,8 +102,18 @@ button:disabled{opacity:.6}
 </div>
 </fieldset>
 
+<fieldset id="q5">
+<legend><p class="qt"><span class="qn">3</span>Would you pay a small amount (₹49–99/month) for extra features?</p></legend>
+<p class="gu qg">વધારાની સુવિધાઓ માટે શું તમે નાની રકમ (₹49–99/મહિને) ચૂકવશો?</p>
+<div class="two" style="grid-template-columns:1fr 1fr 1fr">
+<label class="opt"><input type="radio" name="pay" value="Yes"><span>Yes <span class="gu" style="display:inline">/ હા</span></span></label>
+<label class="opt"><input type="radio" name="pay" value="Maybe"><span>Maybe <span class="gu" style="display:inline">/ કદાચ</span></span></label>
+<label class="opt"><input type="radio" name="pay" value="No"><span>No <span class="gu" style="display:inline">/ ના</span></span></label>
+</div>
+</fieldset>
+
 <fieldset id="q6">
-<legend><p class="qt"><span class="qn">3</span>Would you rate JainJoy on the App Store / Google Play?</p></legend>
+<legend><p class="qt"><span class="qn">4</span>Would you rate JainJoy on the App Store / Google Play?</p></legend>
 <p class="gu qg">શું તમે App Store / Google Play પર JainJoy ને રેટિંગ આપશો?</p>
 <p class="hint">Select one / એક પસંદ કરો</p>
 <label class="opt"><input type="radio" name="storerate" value="Already rated"><span>Yes, I have already rated it ⭐<span class="gu">હા, મેં રેટિંગ આપી દીધું છે</span></span></label>
@@ -144,12 +154,13 @@ form.addEventListener('submit', function (e) {
   if (!/^[6-9]\d{9}$/.test(mob)) return showErr('Please enter your 10-digit mobile number. / કૃપા કરીને 10 અંકનો મોબાઇલ નંબર લખો.', 'mobile');
   if (!fd.get('rating')) return showErr('Please choose the stars in question 1. / કૃપા કરીને પ્રશ્ન 1 માં સ્ટાર પસંદ કરો.', 'q1');
   if (!fd.get('recommend')) return showErr('Please answer question 2. / કૃપા કરીને પ્રશ્ન 2 નો જવાબ આપો.', 'q3');
-  if (!fd.get('storerate')) return showErr('Please answer question 3. / કૃપા કરીને પ્રશ્ન 3 નો જવાબ આપો.', 'q6');
+  if (!fd.get('pay')) return showErr('Please answer question 3. / કૃપા કરીને પ્રશ્ન 3 નો જવાબ આપો.', 'q5');
+  if (!fd.get('storerate')) return showErr('Please answer question 4. / કૃપા કરીને પ્રશ્ન 4 નો જવાબ આપો.', 'q6');
   if (!SHEET_URL) return showErr('The feedback form is not connected yet. Please try again later. / ફોર્મ હજુ તૈયાર નથી, થોડી વાર પછી ફરી પ્રયાસ કરો.');
   var body = new URLSearchParams({
     name: fd.get('name') || '', city: fd.get('city') || '', mobile: mob, contactok: fd.get('contactok') ? 'Yes' : 'No', rating: fd.get('rating'),
     recommend: fd.get('recommend'),
-    'App Store rating': fd.get('storerate') || '',
+    'Would pay ₹49-99/month': fd.get('pay'), 'App Store rating': fd.get('storerate') || '',
     comments: fd.get('comments') || '', device: navigator.userAgent.slice(0, 120)
   });
   btn.disabled = true; btn.textContent = 'Sending… / મોકલી રહ્યા છીએ…';
