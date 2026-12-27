@@ -460,7 +460,7 @@ function backBar(title, sub, extra) { return '<header class="appbar gx"><button 
 function tabbar() {
   var cur = tab === 'chog' || tab === 'pk' ? 'pan' : tab; // Choghadiya lives under Panchang; Profile opens from the header
   function b(v, i, l) { return '<button class="tab" data-a="tab" data-v="' + v + '"' + (cur === v ? ' aria-current="page"' : '') + '><span class="pill">' + ic(i) + '</span>' + esc(t(l)) + '</button>'; }
-  return '<nav class="tabbar gx" aria-label="' + esc(t('main_nav')) + '">' + b('today', 'today', 'tab_today') + b('explore', 'grid', 'tab_explore') + b('cal', 'cal', 'tab_calendar') + b('pan', 'moon', 'tab_panchang') + b('shop', 'cart', 'tab_grocery') + '</nav>';
+  return '<nav class="tabbar gx" aria-label="' + esc(t('main_nav')) + '">' + b('today', 'today', 'tab_today') + b('explore', 'grid', 'tab_explore') + b('cal', 'cal', 'tab_calendar') + b('pan', 'moon', 'tab_panchang') + b('shop', 'cart', 'tab_grocery') + '<a class="tab" href="feedback/" style="text-decoration:none"><span class="pill">' + ic('chat') + '</span>' + esc(t('tab_feedback')) + '</a></nav>';
 }
 /* signature shown at the end of every screen */
 var CREDIT = '<p class="credit">' + '<svg class="lotus" width="18" height="15" viewBox="0 0 64 52" aria-hidden="true"><use href="#jjLotus"/></svg> Made by <span>BiNaiSa</span></p>';
