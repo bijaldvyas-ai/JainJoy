@@ -1,5 +1,5 @@
-/* JainJoy install sheet: on phones and tablets, once the menu is on screen, invite the visitor to add JainJoy
-   to the home screen. Android/Chrome: one tap opens the system install dialog. iPhone/iPad: shows the two Safari steps.
+/* JainJoy app sheet: on phones and tablets in the browser, once the menu is on screen, invite the visitor to get
+   the JainJoy app: iPhone/iPad go to the App Store, Android to Google Play.
    Never shown inside the installed app, never again once installed, and "Not now" waits a few days before asking again. */
 (function (JJ) {
 'use strict';
@@ -14,6 +14,7 @@ var ua = navigator.userAgent || '';
 var chromeIOS = /CriOS|FxiOS|EdgiOS/.test(navigator.userAgent || '');
 var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 var mobile = ios || /Android|Mobi|Tablet/i.test(ua) || (window.matchMedia && matchMedia('(pointer: coarse)').matches);
+var STORE = ios ? 'https://apps.apple.com/app/id6849743778' : 'https://play.google.com/store/apps/details?id=com.jainjoy.app';
 function lang() { var l = document.documentElement.lang || get('jainjoy.lang') || 'en'; return /^(hi|gu)$/.test(l) ? l : 'en'; }
 function t(k) { var I = JJ.I18N || {}; return (I[lang()] && I[lang()][k]) || (I.en && I.en[k]) || k; }
 function blocked() { if (get(KEY) === '1') return true; var s = +get(SNOOZE) || 0; return s > Date.now(); }
@@ -47,20 +48,15 @@ var bg, el;
 function open(force) {
   if (document.querySelector('.jj-ins')) return;
   if (!force && (shown || blocked())) return;
-  if (!ios && !evt) return;
   shown = true;
   if (!document.getElementById('jj-ins-css')) { var s = document.createElement('style'); s.id = 'jj-ins-css'; s.textContent = CSS; document.head.appendChild(s); }
   bg = document.createElement('div'); bg.className = 'jj-ins-bg';
   el = document.createElement('div'); el.className = 'jj-ins'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'jj-ins-h');
   var head = '<div class="grab"></div><img class="ico" src="icon-192.png" alt="" width="84" height="84">' +
     '<h2 id="jj-ins-h">' + t('ins_title') + '</h2><p class="sub">' + t('ins_sub') + '</p>';
-  var body = ios
-    ? '<ol class="jj-steps"><li><b class="n">1</b><span>' + t(chromeIOS ? 'ins_ios1c' : 'ins_ios1').split('{icon}').join(SHARE) + '</span></li>' +
-      '<li><b class="n">2</b><span>' + t('ins_ios2').split('{icon}').join(ADD) + '</span></li>' +
-      '<li><b class="n">3</b><span>' + t('ins_ios3') + '</span></li></ol>' +
-      '<button class="go" data-i="done">' + t('ins_done') + '</button>'
-    : '<ul class="pts"><li>' + t('ins_p1') + '</li><li>' + t('ins_p2') + '</li><li>' + t('ins_p3') + '</li></ul>' +
-      '<button class="go" data-i="go"><span aria-hidden="true">📲</span>' + t('ins_btn') + '</button>';
+  // JainJoy is on the App Store and Google Play: send each phone to its own store
+  var body = '<ul class="pts"><li>' + t('ins_p1') + '</li><li>' + t('ins_p2') + '</li><li>' + t('ins_p3') + '</li></ul>' +
+      '<button class="go" data-i="store"><span aria-hidden="true">' + (ios ? '🍏' : '▶️') + '</span>' + t(ios ? 'ins_btn_ios' : 'ins_btn_and') + '</button>';
   el.innerHTML = head + body + '<button class="later" data-i="later">' + t('ins_later') + '</button>';
   document.body.appendChild(bg); document.body.appendChild(el);
   requestAnimationFrame(function () { requestAnimationFrame(function () { bg.classList.add('on'); el.classList.add('on'); }); });
@@ -71,6 +67,7 @@ function open(force) {
     var a = b.getAttribute('data-i');
     if (a === 'later') later();
     else if (a === 'done') { set(KEY, '1'); close(); placeBtn(); }
+    else if (a === 'store') { snooze(); close(); window.open(STORE, '_blank'); }
     else if (a === 'go' && evt) {
       var ev = evt; evt = null; JJ.installEvt = null;
       ev.prompt();
@@ -93,7 +90,6 @@ function close() {
 var timer = null;
 function wait() {
   if (!mobile || blocked() || shown || timer) return;
-  if (!ios && !evt) return;
   timer = setInterval(function () {
     if (document.querySelector('.appbar') && !document.querySelector('.scrim')) {
       clearInterval(timer); setTimeout(open, 4000);
@@ -102,7 +98,7 @@ function wait() {
 }
 
 /* Install button kept on the Today screen, above "Share on WhatsApp", until JainJoy is installed. */
-function canInstall() { return get(KEY) !== '1' && (ios || !!evt); }
+function canInstall() { return mobile && get(KEY) !== '1'; }
 var BTN_CSS = '.jj-stack{display:flex;flex-direction:column;align-items:stretch;gap:6px}' +
   '.jj-inst{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;padding:7px 12px;border-radius:999px;font:inherit;font-size:13px;font-weight:800;color:#fff;border:0;cursor:pointer;background:linear-gradient(135deg,#ff4f8b,#e5195b 60%,#c80f4c);box-shadow:0 3px 10px rgba(229,25,91,.3)}' +
   '.jj-inst svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}' +
@@ -118,8 +114,7 @@ function placeBtn() {
   var b = document.createElement('button'); b.type = 'button'; b.className = 'jj-inst'; b.innerHTML = DL + '<span>' + t('install_app') + '</span>';
   b.addEventListener('click', function (e) {
     e.stopPropagation();
-    if (evt) { var ev = evt; evt = null; JJ.installEvt = null; ev.prompt(); ev.userChoice.then(function (c) { if (c && c.outcome === 'accepted') set(KEY, '1'); placeBtn(); }); }
-    else open(true);
+    window.open(STORE, '_blank');
   });
   wa.parentNode.insertBefore(stack, wa); stack.appendChild(b); stack.appendChild(wa);
 }
@@ -127,5 +122,5 @@ var root = document.getElementById('app');
 if (root && window.MutationObserver) new MutationObserver(function () { placeBtn(); }).observe(root, {childList: true, subtree: true});
 window.addEventListener('beforeinstallprompt', function () { setTimeout(placeBtn, 0); });
 window.addEventListener('appinstalled', function () { setTimeout(placeBtn, 0); });
-if (ios) { if (document.readyState === 'complete') wait(); else window.addEventListener('load', wait); }
+if (document.readyState === 'complete') wait(); else window.addEventListener('load', wait);
 })(window.JJ = window.JJ || {});

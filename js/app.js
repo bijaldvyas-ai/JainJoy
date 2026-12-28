@@ -1293,7 +1293,7 @@ function viewProfileHome() {
     '</div><button class="btn primary" style="margin-top:12px;width:100%" data-a="push" data-v="profile">' + esc(t('edit_profile_btn')) + '</button></div>';
   b += '<div class="card glass"><h3>' + esc(t('language')) + '</h3>' + langChip() + '</div><div class="list">' +
     row('push', 'library', 'book', 'recipe_library', 'recipe_library_sub') +
-    row('push', 'glossary', 'leaf', 'glossary', 'glossary_sub') + '<a class="lrow" href="feedback/" style="text-decoration:none;color:inherit"><span class="ficon">' + ic('chat') + '</span><span class="mtxt grow"><b>' + esc(t('fb_row')) + '</b><small>' + esc(t('fb_row_sub')) + '</small></span>' + ic('next', 'chev') + '</a>' + (!JJ.account.configured() || JJ.account.isAdmin ? row('push', 'admin', 'edit', 'admin', 'admin_sub') : '') +
+    row('push', 'glossary', 'leaf', 'glossary', 'glossary_sub') + '<a class="lrow" href="feedback/" style="text-decoration:none;color:inherit"><span class="ficon">' + ic('chat') + '</span><span class="mtxt grow"><b>' + esc(t('fb_row')) + '</b><small>' + esc(t('fb_row_sub')) + '</small></span>' + ic('next', 'chev') + '</a>' + storeRows() + (!JJ.account.configured() || JJ.account.isAdmin ? row('push', 'admin', 'edit', 'admin', 'admin_sub') : '') +
     row('push', 'glists', 'cart', 'saved_lists', 'saved_lists_sub') + row('push', 'about', 'db', 'about', 'about_sub') + row('push', 'visitors', 'users', 'vis_title', 'vis_row_sub') + '</div>';
   b += '<button class="btn-danger" data-a="resetask">' + esc(t('reset')) + '</button>';
   return brandBar() + '<main class="scroll gx" id="scroll">' + b + '</main>';
@@ -2044,6 +2044,17 @@ function loadNews(done) {
 function newsRecipes(u) { return (u.recipes || []).map(function (id) { return JJ.catalog.byId[id]; }).filter(Boolean); }
 function newsRow(r) { return '<button class="lrow news-row" data-a="newsopen" data-id="' + r.id + '">' + plate(r, 44) + '<span class="mtxt grow"><b>' + esc(rName(r)) + '</b><small>' + esc(t('meal_' + r.meal)) + '</small></span>' + ic('next', 'chev') + '</button>'; }
 function nativeApp() { return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); }
+/* JainJoy is on both stores. The iPhone App Store app never mentions Google Play (Apple's rules); the Android app
+   (opens jainjoy.com full screen) offers a Google Play rating; the website and the home-screen web app show both stores. */
+var STORE_IOS = 'https://apps.apple.com/app/id6849743778', STORE_PLAY = 'https://play.google.com/store/apps/details?id=com.jainjoy.app';
+function standaloneWeb() { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; }
+function androidApp() { return !nativeApp() && standaloneWeb() && /Android/i.test(navigator.userAgent || ''); }
+function storeLink(href, icon, k) { return '<a class="lrow" href="' + href + '" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="ficon" style="font-size:18px">' + icon + '</span><span class="mtxt grow"><b>' + esc(t(k)) + '</b><small>' + esc(t(k + '_sub')) + '</small></span>' + ic('next', 'chev') + '</a>'; }
+function storeRows() {
+  if (nativeApp()) return '';
+  if (androidApp()) return storeLink(STORE_PLAY, '\u2b50', 'rate_gp');
+  return storeLink(STORE_IOS, '\ud83c\udf4f', 'get_ios') + storeLink(STORE_PLAY, '\u25b6\ufe0f', 'get_and');
+}
 function newsNotifyBtn(cls) {
   if (!('Notification' in window) || nativeApp()) return ''; // iPhone app: new updates show in the pop-up and under the bell
   return newsNotifyOn() ? '<p class="fine news-on">🔔 ' + esc(t('newsn_on_short')) + '</p>' : '<button class="' + (cls || 'btn') + '" data-a="newsnotify">🔔 ' + esc(t('newsn_turn_on')) + '</button>';
