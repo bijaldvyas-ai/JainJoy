@@ -890,6 +890,17 @@ function menuText(iso) {
   s += '\n' + t('navkarsi') + ' ' + hm(tm.navkarsi) + ' · ' + t('chauvihar') + ' ' + hm(tm.chauvihar) + '\n\nhttps://jainjoy.com/?s=wa';
   return s;
 }
+/* A recipe as a WhatsApp message: name, ingredients for this family's size, method, and a link */
+function recipeText(id, date) {
+  var menu = date ? menuFor(date) : null, r = menu ? JJ.recipeFor(menu, id) : JJ.catalog.byId[id];
+  if (!r) return '';
+  var hh = menu ? (menu.hh || P.hh) : P.hh, f = hh / (r.serves || 4);
+  var steps = r.steps.map(function (st) { return JJ.renderStep(st, LANG, JJ.ING, {}); }).filter(Boolean);
+  var s = '*' + rName(r) + '*' + (LANG !== 'en' ? ' (' + r.en + ')' : '') + '\n' + t('jain_recipe_line') + ' · ' + t('for_members', {n: hh}) + ' · ' + ((r.prep || 0) + (r.cook || 0)) + ' ' + t('min_short') + '\n\n';
+  s += '*' + t('ingredients') + '*\n' + r.ings.map(function (x) { return '• ' + ingName(x.id) + ' – ' + qtyText(x.id, x.q * f) + (x.opt ? ' (' + t('optional') + ')' : ''); }).join('\n') + '\n\n';
+  s += '*' + t('method') + '*\n' + steps.map(function (x, i) { return (i + 1) + '. ' + x; }).join('\n');
+  return s + '\n\n' + t('recipe_from_jainjoy') + '\nhttps://jainjoy.com/?s=wa';
+}
 /* WhatsApp: the phone's share sheet where available, otherwise WhatsApp's own link */
 function shareText(txt) {
   if (!txt) return;
@@ -1008,6 +1019,7 @@ function viewRecipe(top) {
   var ph = photoOf(r);
   var b = ph ? '<div class="rhero-photo">' + plateArt(r, 150) + '<img src="' + esc(ph.big || ph.src) + '" alt="' + esc(rName(r)) + '" onerror="this.parentNode.classList.add(\'nophoto\');this.remove()"></div>' : '<div class="rhero mt-' + r.meal + '">' + plate(r, 140) + '</div>';
   b += '<h1 class="h1 rname">' + esc(rName(r)) + '</h1>' + khichdiSwitch(r.id);
+  b += '<div class="row share-row recipe-share"><button class="btn small wa" data-a="warecipe" data-v="' + esc(r.id) + '"' + (top.date ? ' data-d="' + top.date + '"' : '') + '>' + WA_ICON + esc(t('share_recipe')) + '</button></div>';
   if (ph && ph.author) b += '<p class="photo-credit">' + esc(t('photo_by', {a: ph.author, l: ph.license})) + ' · <a href="' + esc(ph.page) + '" target="_blank" rel="noopener">Wikimedia Commons</a></p>';
   if (r.orig) b += '<p class="origname">' + esc(t('original_name')) + ': ' + esc(r.orig) + '</p>';
   if (LANG !== 'en') b += '<p class="origname">' + esc(r.en) + '</p>';
@@ -2143,6 +2155,7 @@ app.addEventListener('click', function (e) {
     case 'recipe': stack.push({k: 'recipe', date: el.dataset.d, id: el.dataset.id}); render(); break;
     case 'kvar': stack[stack.length - 1] = {k: 'recipe', id: el.dataset.id}; render(); break;
     case 'thali': stack.push({k: 'thali', date: el.dataset.d, opt: el.dataset.o != null ? +el.dataset.o : undefined}); render(); break;
+    case 'warecipe': shareText(recipeText(v, el.dataset.d)); break;
     case 'librecipe': stack.push({k: 'recipe', id: v}); render(); break;
     case 'libmeal': ui.lib.meal = v; render(); break;
     case 'choose': {
