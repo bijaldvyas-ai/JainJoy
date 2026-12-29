@@ -616,7 +616,7 @@ deleteTestDb().then(function () { return JJ.boot(); }).then(function () {
   test('N1', 'No recipe is repeated within 30 days', function () {
     var w = run(Pg, today, 90), su = run(Pg, '2026-04-01', 60), pa = run(Pg, '2026-08-01', 60);
     var dw = dup30(w), ds = dup30(su), dp = dup30(pa), told = pa.every(function (m) { return true; }), rp = pa.reduce(function (a, m) { return a + m.repeats.length; }, 0);
-    return {ok: !dw.length && !ds.length && dp.length === rp, details: 'Nov–Feb (90 days) repeats: ' + dw.length + '; Apr–May (60 days): ' + ds.length + '; Aug–Sep with Paryushan: ' + dp.length + ' (every one shown on that day: ' + (dp.length === rp) + '). Counted: everything cooked plus option 2 of breakfast and dinner; daily rotli, bhakri, plain rice and kachumber are staples.'};
+    return {ok: !dw.length && !ds.length && dp.length === rp, details: 'Nov–Feb (90 days) repeats: ' + dw.length + (dw.length ? ' (' + dw.slice(0, 3).join('; ') + ')' : '') + '; Apr–May (60 days): ' + ds.length + '; Aug–Sep with Paryushan: ' + dp.length + ' (every one shown on that day: ' + (dp.length === rp) + '). Counted: everything cooked plus option 2 of breakfast and dinner; daily rotli, bhakri, plain rice and kachumber are staples.'};
   });
   test('N2', 'Menus follow summer, monsoon and winter', function () {
     var ahd = JJ.CITIES['in-ahmedabad'], bad = [];
