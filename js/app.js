@@ -1048,7 +1048,7 @@ function viewRecipe(top) {
   b += '<h2 class="h2">' + esc(t('method')) + '</h2><ol class="steps">' + steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>';
   var src = r.src || JJ.db.get('recipe_sources', r.id);
   b += '<h2 class="h2">' + esc(t('source')) + '</h2><div class="card glass"><div class="kv"><b>' + esc(t('recipe_id')) + '</b><span>' + esc(r.id) + '</span><b>' + esc(t('source')) + '</b><span>' + esc(src ? src.name : '—') + '</span><b>URL</b><span>' + (src && src.url ? '<a href="' + esc(src.url) + '" target="_blank" rel="noopener">' + esc(src.url) + '</a>' : esc(t('no_url'))) + '</span><b>' + esc(t('review')) + '</b><span>' + esc(src && src.verified ? t('verified') : t('auto_checked')) + '</span></div></div>';
-  return backBar(mealKey, top.date ? dLong(top.date) : t('recipe_library')) + '<main class="scroll gx" id="scroll">' + b + '</main>';
+  return backBar(mealKey, top.date ? dLong(top.date) : t('recipe_library'), langChip()) + '<main class="scroll gx" id="scroll">' + b + '</main>';
 }
 
 /* ---------------- Calendar ---------------- */
@@ -1843,7 +1843,7 @@ function viewLibrary() {
   var seg = '<div class="seg">' + MEALS.map(function (m) { return '<button data-a="libmeal" data-v="' + m + '" aria-pressed="' + (ui.lib.meal === m) + '">' + esc(t('meal_' + m)) + '</button>'; }).join('') + '</div>';
   var b = seg + '<div class="field"><input class="input" id="lib-q" value="' + esc(ui.lib.q) + '" placeholder="' + esc(t('search_recipes')) + '" aria-label="' + esc(t('search_recipes')) + '"></div><p class="fine">' + esc(t('n_recipes', {n: list.length})) + '</p><div class="list">' +
     list.map(function (r) { return '<button class="lrow" data-a="librecipe" data-v="' + r.id + '">' + plate(r, 40) + '<span class="mtxt grow"><b>' + esc(rName(r)) + '</b><small>' + esc(r.cu.map(function (c) { return JJ.CUISINES[c] ? nm(JJ.CUISINES[c]) : c; }).join(', ') + (r.meal === 'l' ? ' · ' + nm(JJ.SLOT_NAMES[r.comp] || {en: r.comp}) : '')) + '</small></span>' + ic('next', 'chev') + '</button>'; }).join('') + '</div>';
-  return backBar(t('recipe_library')) + '<main class="scroll gx" id="scroll">' + b + '</main>';
+  return backBar(t('recipe_library'), '', langChip()) + '<main class="scroll gx" id="scroll">' + b + '</main>';
 }
 function viewAbout() {
   var all = JJ.catalog.list, ok = all.filter(function (r) { return r.valid && r.status === 'approved'; });
