@@ -729,7 +729,7 @@ function replanAfter(iso, ids) {
   for (var k = 1; k < JJ.NO_REPEAT_DAYS; k++) {
     var d = JJ.addDays(iso, k); if (d <= td) continue;
     var m = JJ.db.get('daily_menus', d); if (!m || m.pv !== P.version) continue;
-    if (!JJ.menuRecipeIds(m).some(function (id) { return ids.indexOf(id) >= 0 && !JJ.isStaple(JJ.catalog.byId[id]); })) continue;
+    if (!JJ.menuRecipeIds(m).some(function (id) { return !JJ.isStaple(JJ.catalog.byId[id]) && JJ.dishFamily(id).some(function (f) { return ids.indexOf(f) >= 0; }); })) continue;
     JJ.db.put('daily_menus', Object.assign(generate(d), {status: 'planned', month: ym(d), savedAt: Date.now()}));
   }
 }

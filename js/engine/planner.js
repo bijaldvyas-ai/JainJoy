@@ -113,8 +113,29 @@ JJ.NO_REPEAT_DAYS = 30;
 JJ.STAPLE_IDS = {l115: 1, l116: 1, l124: 1, l129: 1};
 JJ.isStaple = function (r) { return !!r && (r.comp === 'bread' || !!JJ.STAPLE_IDS[r.id]); };
 var SIDE_SLOTS = {salad: 1, raita: 1, rasam: 1};
+/* The same dish served two ways counts as one dish for the 30-day rule: a lunch sabzi and the dinner
+   that pairs it with a bread (Sev Tameta nu Shaak / Bhakhri with Sev Tameta Shaak), a breakfast and its
+   dinner plate, a Parva version of a dish, and the simple and with-vegetables versions of a khichdi. */
+JJ.DISH_FAMILIES = [
+  ['l016', 'd006'], ['l025', 'd015'], ['l039', 'l045', 'd027'], ['l042', 'd029'], ['l047', 'd037'], ['l046', 'd038'],
+  ['l052', 'd039'], ['l048', 'd040'], ['l062', 'd059'], ['l070', 'd069'], ['l069', 'd070'], ['l015', 'd081'],
+  ['l033', 'd084'], ['l053', 'd089'], ['l049', 'd096'], ['l050', 'd097'], ['l071', 'd098'], ['l023', 'l099'],
+  ['b012', 'd008'], ['b090', 'd085'], ['b006', 'd088'], ['b040', 'd060'], ['b079', 'b098', 'd100'], ['l032', 'l168'],
+  ['l110', 'p14'], ['l112', 'p15'], ['s005', 's046'], ['s037', 'm24'], ['b101', 's090'], ['b022', 'b088'], ['b083', 'b084'],
+  ['d042', 'd041'], ['d002', 'd120'], ['d121', 'd004'], ['d080', 'd122'], ['d079', 'd123'], ['d124', 'd074'], ['d026', 'd125'], ['d126', 'd078']
+];
+var FAMILY = {};
+JJ.DISH_FAMILIES.forEach(function (f) { f.forEach(function (id) { FAMILY[id] = f; }); });
+JJ.dishFamily = function (id) { return FAMILY[id] || [id]; };
+/* the last day this dish (or another way of serving it) was used */
+function lastUsed(id, recent) {
+  var last = null;
+  JJ.dishFamily(id).forEach(function (m) { var d = recent[m]; if (d != null && (last == null || d > last)) last = d; });
+  return last;
+}
+JJ.lastUsed = lastUsed;
 function freshOnly(cands, ctx) {
-  return cands.filter(function (c) { var last = ctx.recent[c.r.id]; return JJ.isStaple(c.r) || last == null || ctx.dn - last >= JJ.NO_REPEAT_DAYS; });
+  return cands.filter(function (c) { var last = lastUsed(c.r.id, ctx.recent); return JJ.isStaple(c.r) || last == null || ctx.dn - last >= JJ.NO_REPEAT_DAYS; });
 }
 /* ---------------- one day ---------------- */
 function cuisineOrder(cu) { return [cu].concat(JJ.CUISINE_FALLBACK[cu] || ['gen']); }
@@ -179,7 +200,7 @@ function pick(cands, ctx, iso, salt) {
   var best = null, bs = Infinity;
   cands.forEach(function (c) {
     var r = c.r, s = c.base || 0;
-    var last = ctx.recent[r.id];
+    var last = lastUsed(r.id, ctx.recent);
     // among recipes that are all allowed, the one used longest ago wins (only matters when the pool ran out)
     if (last != null) s += 2000 + (JJ.NO_REPEAT_DAYS - Math.min(JJ.NO_REPEAT_DAYS, ctx.dn - last)) * 50;
     // dishes with a real photo are slightly preferred, so the day looks as good as it tastes
@@ -291,7 +312,7 @@ JJ.genDay = function (iso, prof, ctx) {
     if (!fresh.length) {
       if (side || !c.length) { if (c.length) menu.skipped.push(slot); return [null, null]; }
       var lru = pick(c, ctx, iso, salt);
-      menu.repeats.push({slot: slot, id: lru.r.id, days: ctx.dn - ctx.recent[lru.r.id]});
+      menu.repeats.push({slot: slot, id: lru.r.id, days: ctx.dn - lastUsed(lru.r.id, ctx.recent)});
       return [lru, null];
     }
     var first = pick(fresh, ctx, iso, salt);
