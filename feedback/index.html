@@ -143,6 +143,7 @@ button:disabled{opacity:.6}
 <p>Your feedback has been saved. Jai Jinendra!</p>
 <p class="gu">તમારા પ્રતિસાદ બદલ આભાર! જય જિનેન્દ્ર</p>
 <p id="rateit" style="display:none"><a href="https://apps.apple.com/app/id6849743778?action=write-review">⭐ Rate JainJoy on the App Store ›</a><span class="gu">App Store પર રેટિંગ આપો</span></p>
+<p id="wanote" style="display:none;font-weight:700;color:#1E8A4C">Opening WhatsApp so you can share with friends… / WhatsApp ખુલી રહ્યું છે…</p>
 <a class="wa full share-wa" href="https://wa.me/?text=Jai%20Jinendra%20%F0%9F%99%8F%20Please%20share%20your%20feedback%20on%20JainJoy%20%E2%80%93%20it%20takes%20just%201%20minute.%0Ahttps%3A%2F%2Fjainjoy.com%2Ffeedback%2F" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>Share this form on WhatsApp</a>
 <p class="gu" style="margin-top:6px">WhatsApp પર મિત્રોને મોકલો</p>
 <p><a href="../">Back to Today ›</a></p>
@@ -173,7 +174,11 @@ form.addEventListener('submit', function (e) {
   });
   btn.disabled = true; btn.textContent = 'Sending… / મોકલી રહ્યા છીએ…';
   fetch(SHEET_URL, {method: 'POST', mode: 'no-cors', body: body}).then(function () {
-    form.style.display = 'none'; document.getElementById('done').style.display = 'block'; if (fd.get('storerate') === 'Will rate now (iPhone)') document.getElementById('rateit').style.display = 'block'; window.scrollTo(0, 0);
+    form.style.display = 'none'; document.getElementById('done').style.display = 'block'; if (fd.get('storerate') === 'Will rate now (iPhone)') document.getElementById('rateit').style.display = 'block';
+    else { // open WhatsApp by itself with the share message ready (the buttons stay as a fallback)
+      var waNote = document.getElementById('wanote'); if (waNote) waNote.style.display = 'block';
+      setTimeout(function () { location.href = document.querySelector('.wa.full').href; }, 1800);
+    } window.scrollTo(0, 0);
   }).catch(function () {
     btn.disabled = false; btn.textContent = 'Submit / મોકલો';
     showErr('Could not send. Please check your internet and try again. / મોકલી શકાયું નહીં, ઇન્ટરનેટ ચેક કરી ફરી પ્રયાસ કરો.');
