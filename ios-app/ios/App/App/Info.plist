@@ -9,6 +9,12 @@
 	</array>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>hi</string>
+		<string>gu</string>
+	</array>
 	<key>CFBundleDisplayName</key>
 	<string>JainJoy</string>
 	<key>CFBundleExecutable</key>
