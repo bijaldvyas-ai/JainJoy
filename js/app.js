@@ -464,6 +464,7 @@ function tabbar() {
 }
 /* signature shown at the end of every screen */
 var CREDIT = '<p class="credit">' + '<svg class="lotus" width="18" height="15" viewBox="0 0 64 52" aria-hidden="true"><use href="#jjLotus"/></svg> Made by <span>BiNaiSa</span></p>';
+function LOGO(w) { return '<img class="brand-logo" src="img/jainjoy-logo.webp" width="' + w + '" height="' + Math.round(w * 1.0625) + '" alt="JainJoy" decoding="async">'; }
 function withCredit(html) { var i = html.lastIndexOf('</main>'); return i < 0 ? html : html.slice(0, i) + CREDIT + html.slice(i); }
 var lastKey = '';
 function render() {
@@ -1336,7 +1337,7 @@ function inviteCard() {
     '<div class="row" style="gap:8px"><button class="btn small primary" data-a="acc" data-v="signup">' + esc(t('acc_signup')) + '</button><button class="btn small" data-a="acc" data-v="login">' + esc(t('acc_login')) + '</button><button class="linkbtn" data-a="invitedone">' + esc(t('acc_not_now')) + '</button></div></section>';
 }
 /* ---------------- first page: Sign Up (account + household) and Sign In ---------------- */
-function viewLoading() { return '<main class="scroll gx" id="scroll"><div class="hero-brand" style="margin-top:18vh">' + lotus(72) + WORDMARK + '<p class="sub">' + esc(t('loading')) + '</p></div></main>'; }
+function viewLoading() { return '<main class="scroll gx" id="scroll"><div class="hero-brand" style="margin-top:18vh">' + LOGO(200) + '<p class="sub">' + esc(t('loading')) + '</p></div></main>'; }
 function accErr(field) { var e = ui.acc.errs.filter(function (x) { return x.field === field; })[0]; return e ? '<small class="ferr" role="alert">' + esc(t(e.key)) + '</small>' : ''; }
 function accInput(id, type, label, extra) {
   var bad = ui.acc.errs.some(function (x) { return x.field === id; });
@@ -1345,7 +1346,7 @@ function accInput(id, type, label, extra) {
 function accGeneral() { var g = ui.acc.errs.filter(function (x) { return !x.field; })[0]; return g ? '<div class="alert" role="alert">' + esc(t(g.key)) + '</div>' : ''; }
 function viewGate() {
   if (ui.acc.mode === 'signin') {
-    var b = '<div class="hero-brand">' + lotus(72) + WORDMARK + '<h1 class="h1">' + esc(t('signin_title')) + '</h1><p class="sub" style="margin:0">' + esc(t('acc_login_sub')) + '</p></div>' + (ui.acc.notice && !ui.acc.errs.length ? '<div class="note ok">' + esc(t(ui.acc.notice)) + '</div>' : '') + accGeneral() +
+    var b = '<div class="hero-brand">' + LOGO(200) + '<h1 class="h1">' + esc(t('signin_title')) + '</h1><p class="sub" style="margin:0">' + esc(t('acc_login_sub')) + '</p></div>' + (ui.acc.notice && !ui.acc.errs.length ? '<div class="note ok">' + esc(t(ui.acc.notice)) + '</div>' : '') + accGeneral() +
       '<form id="signin-form" class="card glass" autocomplete="on" novalidate>' +
       accInput('phone', 'tel', 'acc_phone', ' inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="98XXXXXXXX"') +
       accInput('password', 'password', 'acc_password', ' autocomplete="current-password"') +
@@ -1537,7 +1538,7 @@ function viewPaywall(pushed) {
   var a = JJ.account.access(), c = JJ.CONFIG, u = JJ.account.user || {}, pays = ui.pays || [];
   var pending = pays.filter(function (p) { return p.status === 'pending'; })[0];
   var head = a.state === 'expired' ? t(a.wasPaid ? 'sub_expired_paid' : 'sub_trial_over', {n: c.trialDays}) : a.state === 'paid' ? t('sub_active_until', {date: dLong(new Date(a.until).toISOString().slice(0, 10))}) : t('trial_days_left', {n: a.daysLeft});
-  var b = '<div class="hero-brand" style="margin-top:6px">' + lotus(56) + WORDMARK + '<h1 class="h1" style="font-size:24px">' + esc(head) + '</h1><p class="sub" style="margin:0">' + esc(t('sub_pitch')) + '</p></div>' +
+  var b = '<div class="hero-brand" style="margin-top:6px">' + LOGO(150) + '<h1 class="h1" style="font-size:24px">' + esc(head) + '</h1><p class="sub" style="margin:0">' + esc(t('sub_pitch')) + '</p></div>' +
     '<section class="card glass price-card"><div class="price"><b>' + esc(rupees(c.price)) + '</b><span>' + esc(t('per_year')) + '</span></div><ul class="tlist">' +
     ['sub_f1', 'sub_f2', 'sub_f3', 'sub_f4'].map(function (k) { return '<li>✓ ' + esc(t(k)) + '</li>'; }).join('') + '</ul></section>';
   if (a.state === 'paid') b += '<div class="note ok">' + esc(t('sub_thanks')) + '</div>';
@@ -1607,7 +1608,7 @@ function chpwSubmit() {
 }
 function viewInvite() {
   var u = JJ.account.user || {};
-  var b = '<div class="hero-brand" style="margin-top:6px">' + lotus(56) + '<h1 class="h1" style="font-size:24px">' + esc(t('invite_title')) + '</h1><p class="sub" style="margin:0">' + esc(t('invite_sub')) + '</p></div>' +
+  var b = '<div class="hero-brand" style="margin-top:6px">' + LOGO(150) + '<h1 class="h1" style="font-size:24px">' + esc(t('invite_title')) + '</h1><p class="sub" style="margin:0">' + esc(t('invite_sub')) + '</p></div>' +
     '<section class="card glass"><p class="fine">' + esc(t('invite_your_link')) + '</p><p style="word-break:break-all;font-weight:800">' + esc(inviteLink()) + '</p>' +
     '<button class="btn wa" style="width:100%" data-a="invitewa">' + WA_ICON + ' ' + esc(t('invite_wa')) + '</button>' +
     (u.bonus_days ? '<div class="note ok" style="margin-top:10px">' + esc(t('invite_earned', {n: u.bonus_days})) + '</div>' : '') + '</section>';
@@ -2011,7 +2012,7 @@ function viewProfile(onboard) {
   });
   var head, top = '', bottom;
   if (signup) {
-    top = '<div class="hero-brand">' + lotus(72) + WORDMARK + '<h1 class="h1">' + esc(t('signup_title')) + '</h1><p class="sub" style="margin:0">' + esc(t('signup_sub')) + '</p></div>' + accGeneral() +
+    top = '<div class="hero-brand">' + LOGO(200) + '<h1 class="h1">' + esc(t('signup_title')) + '</h1><p class="sub" style="margin:0">' + esc(t('signup_sub')) + '</p></div>' + accGeneral() +
       '<form id="signup-form" class="card glass" autocomplete="on" novalidate>' + accInput('name', 'text', 'acc_name', ' autocomplete="name" maxlength="80"') +
       accInput('phone', 'tel', 'acc_phone', ' inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="98XXXXXXXX"') +
       accInput('password', 'password', 'acc_password', ' autocomplete="new-password"') + '<p class="fine" style="margin:-4px 0 8px">' + esc(t('acc_pw_rule')) + '</p>' +
@@ -2019,7 +2020,7 @@ function viewProfile(onboard) {
     head = '';
     bottom = '<div class="cta-bar gx"><button class="btn-primary" data-a="signupsubmit"' + (ready(d) && !ui.acc.busy ? '' : ' disabled') + '>' + esc(t(ui.acc.busy ? 'acc_wait' : 'signup_cta')) + '</button><p>' + esc(t('have_account')) + ' <button class="linkbtn" data-a="gatemode" data-v="signin" style="padding:0">' + esc(t('acc_login')) + '</button></p></div>';
   } else if (onboard) {
-    top = '<div class="hero-brand">' + lotus(64) + WORDMARK +
+    top = '<div class="hero-brand">' + LOGO(180) +
       '<section class="benefit" aria-label="' + esc(t('benefit_title')) + '"><h2>' + esc(t('benefit_title')) + '</h2><ul>' + ['benefit_1', 'benefit_2', 'benefit_3'].map(function (k) { return '<li>' + ic('check') + '<span>' + esc(t(k)) + '</span></li>'; }).join('') + '</ul></section>' +
       '<h1 class="h1">' + esc(t('your_profile')) + '</h1><p class="sub" style="margin:0">' + esc(t('setup_why')) + '</p></div>';
     head = '';

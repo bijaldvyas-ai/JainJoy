@@ -788,3 +788,6 @@ details.fold[open] .fold-chev{transform:rotate(90deg)}
 .recipe-share .btn.wa{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;font-size:13.5px;line-height:1.2}
 .gbtn{white-space:nowrap;padding:0 8px;min-width:0}
 @media (max-width:430px){.gbtn{font-size:12.5px;gap:4px}.gbtn .ic{width:16px;height:16px}.loc-txt b{font-size:13.5px;letter-spacing:-.01em}}
+
+/* v3.9.31 new JainJoy logo on welcome, sign-in, sign-up, loading and plan screens */
+.hero-brand .brand-logo{display:block;height:auto;max-width:62vw;filter:drop-shadow(0 6px 14px rgba(120,40,20,.12))}
