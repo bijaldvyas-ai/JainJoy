@@ -48,3 +48,22 @@ M.split(' ').forEach(function (p) {
 var SAME = {"a13": "b008", "b026": "d024", "b030": "b023", "b085": "b023", "b088": "b022", "d031": "l088", "d088": "b006", "l091": "d033", "l100": "d010", "l157": "w17", "s030": "w01", "b003": "b001"};
 Object.keys(SAME).forEach(function (id) { if (!JJ.PHOTO_INFO[id] && JJ.PHOTO_INFO[SAME[id]]) JJ.PHOTO_INFO[id] = JJ.PHOTO_INFO[SAME[id]]; });
 })(window.JJ = window.JJ || {});
+
+/* Photo review, 1 Jan 2027: every photo was looked at again, full size. These were taken off because something
+   non-Jain is visible, or the photo is not really the dish; those recipes show their own drawing instead. Any other
+   recipe that used the same photo is taken off with it.
+   onion: b009 Jain Poha, b022 Rava Upma, b023 Thalipeeth, b073 Indori Poha, d028 Missi Roti, d040 Kadai Paneer,
+          l066 Vazhakkai Poriyal, l060 Dahi Bhindi, l106 Drumstick Sambar
+   carrot: b031 Rava Idli, b041 Semiya Upma, b044 Khara Bath, d057 Bisi Bele Bath, w06 Cauliflower Soup, l153 Puli Rasam
+   unsure roots or brinjal: l019 Jain Undhiyu, l073 Shukto
+   ketchup / yeast bread / rennet cheese: b025 Dhirde, b067 Rava Cheela, s007 Palak Pakoda, w09 Matar Shorba,
+          w21 Cream of Tomato, d096 Shahi Paneer (naan)
+   fresh ginger: s001 Masala Chai     guava, no makhana: b069 Fruit Plate     spices on an Ayambil dish: a13 Khichu */
+(function (JJ) {
+'use strict';
+var OUT = ['b009', 'b022', 'b023', 'b073', 'd028', 'd040', 'l066', 'l060', 'l106', 'b031', 'b041', 'b044', 'd057', 'w06', 'l153',
+  'l019', 'l073', 'b025', 'b067', 's007', 'w09', 'w21', 'd096', 's001', 'b069', 'a13'];
+var pages = {};
+OUT.forEach(function (id) { if (JJ.PHOTO_INFO[id]) pages[JJ.PHOTO_INFO[id].page] = 1; });
+Object.keys(JJ.PHOTO_INFO).forEach(function (id) { if (pages[JJ.PHOTO_INFO[id].page]) delete JJ.PHOTO_INFO[id]; });
+})(window.JJ = window.JJ || {});

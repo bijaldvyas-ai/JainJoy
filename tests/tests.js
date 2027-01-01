@@ -645,9 +645,9 @@ deleteTestDb().then(function () { return JJ.boot(); }).then(function () {
   test('N6', 'Real food photos replace the drawing where available; the drawing stays as fallback', function () {
     var ids = Object.keys(JJ.PHOTO_INFO), missing = ids.filter(function (id) { return !cat.byId[id]; });
     var lic = ids.every(function (id) { return /^(CC0|CC BY|CC BY-SA|Public domain)/.test(JJ.PHOTO_INFO[id].license) && /wikimedia\.org/.test(JJ.PHOTO_INFO[id].src) && JJ.PHOTO_INFO[id].author; });
-    var poha = JJ.dish.plate(cat.byId.b073, 64), noPhoto = approved.filter(function (r) { return !JJ.PHOTO_INFO[r.id]; })[0], np = JJ.dish.plate(noPhoto, 64);
-    var fallback = /<svg[^>]*dish-poha/.test(poha) && /<img class="dishphoto"[^>]*Indori_Poha/.test(poha) && /onerror="this.remove\(\)"/.test(poha);
-    return {ok: ids.length >= 85 && !missing.length && lic && fallback && !/<img/.test(np), details: ids.length + ' recipes with a checked, freely licensed real photo (credit shown on the recipe page); unknown ids: ' + missing.length + '; Indori Poha shows its photo over its drawing, drawing shown if the photo cannot load: ' + fallback + '; recipes without a photo keep their own drawing (' + noPhoto.en + ')'};
+    var poha = JJ.dish.plate(cat.byId.b004, 64), noPhoto = approved.filter(function (r) { return !JJ.PHOTO_INFO[r.id]; })[0], np = JJ.dish.plate(noPhoto, 64);
+    var fallback = /<svg[^>]*dish-dhokla/.test(poha) && /<img class="dishphoto"[^>]*KHAMAN_DHOKLA/.test(poha) && /onerror="this.remove\(\)"/.test(poha);
+    return {ok: ids.length >= 85 && !missing.length && lic && fallback && !/<img/.test(np), details: ids.length + ' recipes with a checked, freely licensed real photo (credit shown on the recipe page); unknown ids: ' + missing.length + '; Khaman Dhokla shows its photo over its drawing, drawing shown if the photo cannot load: ' + fallback + '; recipes without a photo keep their own drawing (' + noPhoto.en + ')'};
   });
   test('N7', 'Responsive layout: phone unchanged; tablet fills the screen; computer has a side rail and Today side by side', function () {
     var x = new XMLHttpRequest(); x.open('GET', '../css/app.css', false); x.send(); var css = x.responseText.replace(/\s+/g, ' ');
