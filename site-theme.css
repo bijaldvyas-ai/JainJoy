@@ -366,3 +366,8 @@ a.soc:hover{transform:translateY(-3px) rotate(-4deg)}
 .brand .bname{display:flex;flex-direction:column;gap:3px;line-height:1}
 .brand .bname small{font:700 11.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#0f6b3a;white-space:nowrap}
 @media (max-width:700px){.brand > img{width:36px;height:36px}.brand .bname small{font-size:9.5px;letter-spacing:.05em}}
+
+/* Header: Bijal's full logo top left, lotus + tagline beside it */
+.brand > img.blogo{border:0;border-radius:0;background:none;width:66px;height:auto;margin:8px 0;filter:drop-shadow(0 3px 6px rgba(120,40,20,.18))}
+.brand .bname .bl{display:block;border:0;border-radius:0;background:none;width:34px;height:auto;margin-bottom:2px}
+@media (max-width:700px){.brand > img.blogo{width:54px;height:auto}.brand .bname .bl{width:28px}}
