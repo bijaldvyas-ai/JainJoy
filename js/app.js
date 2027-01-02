@@ -464,7 +464,7 @@ function tabbar() {
 }
 /* signature shown at the end of every screen */
 var CREDIT = '<p class="credit">' + '<svg class="lotus" width="18" height="15" viewBox="0 0 64 52" aria-hidden="true"><use href="#jjLotus"/></svg> Made by <span>BiNaiSa</span></p>';
-function LOGO(w) { return '<div class="brand-combo">' + lotus(Math.round(w * 0.3)) + '<img class="brand-logo" src="img/jainjoy-logo.webp" width="' + w + '" height="' + Math.round(w * 1.0625) + '" alt="JainJoy" decoding="async"></div>'; }
+function LOGO(w) { var f = Math.round(w * 0.78); return '<div class="brand-combo"><img class="brand-logo" src="img/jainjoy-logo.webp" width="' + f + '" height="' + Math.round(f * 1.0625) + '" alt="JainJoy" decoding="async"><div class="brand-lotus">' + lotus(Math.round(w * 0.36)) + WORDMARK + '</div></div>'; }
 function withCredit(html) { var i = html.lastIndexOf('</main>'); return i < 0 ? html : html.slice(0, i) + CREDIT + html.slice(i); }
 var lastKey = '';
 function render() {
