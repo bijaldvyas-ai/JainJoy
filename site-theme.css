@@ -28,7 +28,7 @@ p{margin:0}
 .top{position:sticky;top:0;z-index:50;background:rgba(255,248,236,.94);backdrop-filter:blur(6px);border-bottom:2px dashed rgba(47,42,40,.2)}
 .bar{display:flex;align-items:center;gap:18px;min-height:70px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 28px/1 "Kalam",cursive}
-.brand img{border-radius:12px;border:2px solid var(--ink);background:#fff}
+.brand > img{border-radius:12px;border:2px solid var(--ink);background:#fff}
 .brand b{color:var(--rose)}
 .links{display:flex;gap:22px;margin-left:auto}
 .links a{position:relative;text-decoration:none;color:var(--ink);font-weight:700;font-size:16px;padding:4px 0}
@@ -254,7 +254,7 @@ sup{font-size:11px;font-weight:800;color:var(--rose-dark)}
 }
 @media (max-width:520px){
   body{font-size:17px}
-  .brand{font-size:24px}.brand img{width:32px;height:32px}
+  .brand{font-size:24px}.brand > img{width:32px;height:32px}
   .right .btn-sm{padding:7px 12px;font-size:14px}
   .langs button{padding:3px 8px;font-size:14px}
   .links a{font-size:15px}
@@ -365,4 +365,4 @@ a.soc:hover{transform:translateY(-3px) rotate(-4deg)}
 /* Brand: JainJoy + "Everyday Meal Planner" */
 .brand .bname{display:flex;flex-direction:column;gap:3px;line-height:1}
 .brand .bname small{font:700 11.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#0f6b3a;white-space:nowrap}
-@media (max-width:700px){.brand img{width:36px;height:36px}.brand .bname small{font-size:9.5px;letter-spacing:.05em}}
+@media (max-width:700px){.brand > img{width:36px;height:36px}.brand .bname small{font-size:9.5px;letter-spacing:.05em}}

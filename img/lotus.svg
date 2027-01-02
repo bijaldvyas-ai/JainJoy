@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 52" width="64" height="52"><defs><linearGradient id="jjPetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff79a8"/><stop offset="1" stop-color="#d4105a"/></linearGradient><linearGradient id="jjPetal2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9cc0"/><stop offset="1" stop-color="#e5195b"/></linearGradient></defs>
+      <path d="M30 41C19 42 9 36 3 26C14 23 24 29 30 41Z" fill="url(#jjPetal2)"/>
+      <path d="M34 41C45 42 55 36 61 26C50 23 40 29 34 41Z" fill="url(#jjPetal2)"/>
+      <path d="M32 40C21 36 14 26 15 12C25 16 31 26 32 40Z" fill="url(#jjPetal)"/>
+      <path d="M32 40C43 36 50 26 49 12C39 16 33 26 32 40Z" fill="url(#jjPetal)"/>
+      <path d="M32 3C24 13 23 28 32 40C41 28 40 13 32 3Z" fill="url(#jjPetal)"/>
+      <path d="M13 47C21 41 29 42 32 45C24 50 18 50 13 47Z" fill="#3fa34d"/>
+      <path d="M51 47C43 41 35 42 32 45C40 50 46 50 51 47Z" fill="#2f8f46"/>
+    </svg>
